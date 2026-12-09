@@ -130,12 +130,12 @@ def main():
         for nmax in (1000,) for s in SEEDS)
     ks_c = [float(stats.ks_2samp(
         observer_stream("torus", 4.0, 3.0, SIGMA, 1000, "C", s)[:, 0],
-        observer_stream("torus", 4.0, 7.0, SIGMA, 1000, "C", s + 1000)[:, 0]).pvalue
-        for s in SEEDS)]
+        observer_stream("torus", 4.0, 7.0, SIGMA, 1000, "C", s + 1000)[:, 0]).pvalue)
+        for s in SEEDS]
     sens = [float(stats.ks_2samp(
         observer_stream("torus", 3.0, 5.0, SIGMA, 1000, "C", s)[:, 0],
-        observer_stream("torus", 7.0, 5.0, SIGMA, 1000, "C", s + 1000)[:, 0]).pvalue
-        for s in SEEDS)]
+        observer_stream("torus", 7.0, 5.0, SIGMA, 1000, "C", s + 1000)[:, 0]).pvalue)
+        for s in SEEDS]
     sep = []
     for s in SEEDS:
         ya = observer_stream("torus", 4.0, 3.0, SIGMA, 1000, "B", s)[:, 1]
@@ -148,7 +148,7 @@ def main():
                    for r in sep)
     n_pass_c = sum((isinstance(r["b"], float) and r["b"] >= 0.10) or r["b"] == "DECISIVE"
                    for r in sep)
-    h3 = dict(exact_equal_C=all(exact),
+    h3 = dict(exact_equal_C=exact,
               C_ks_ge005=sum(p >= 0.05 for p in ks_c), C_ks_min=min(ks_c),
               sens_reject=sum(p < 0.05 for p in sens),
               B_sep_a_pass=n_pass_b, B_sep_b_pass=n_pass_c,
@@ -208,8 +208,17 @@ def main():
                manifest=manifest(), calibration_sha=sha(cal_path),
                h1_h2_grid=rows, h3=h3, h4=h4, controls=ctrl)
     path = os.path.join(ROOT, "results", f"registered_{datetime.date.today().isoformat()}.json")
+    def _json_default(o):
+        import numpy as _np
+        if isinstance(o, _np.integer):
+            return int(o)
+        if isinstance(o, _np.floating):
+            return float(o)
+        if isinstance(o, _np.bool_):
+            return bool(o)
+        return str(o)
     with open(path, "w") as f:
-        json.dump(out, f, indent=1)
+        json.dump(out, f, indent=1, default=_json_default)
     print(f"\nwrote {path}")
     return 0
 
