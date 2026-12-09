@@ -22,9 +22,14 @@ from v3_common import (SIGMA, GRID_NAME, L_of, wilson_ci, reserve,
                        mark_consumed, write_new)
 import statistics as _st
 
-FIT_NS, VAL_NS = 990000, 1000000   # attempt 2 (amendment 2; 980000-989999 consumed by crashed attempt 1)
+FIT_NS, VAL_NS = 1010000, 1000000  # attempt 3 fit (amendment 3); val as planned
 REPS_FIT = {1000: 6000, 10000: 4000}     # amended PREREG v3 Part A
 VAL_R = {1000: 5000, 10000: 5000}
+QA = bool(os.environ.get("V3_QA_MODE"))   # QA: ns 800000+, no registry, scratch artifact
+if QA:
+    FIT_NS, VAL_NS = 800000, 810000
+    REPS_FIT = {1000: 400, 10000: 300}
+    VAL_R = {1000: 300, 10000: 300}
 GRID = np.exp(np.linspace(np.log(1.0), np.log(32.0), 40))
 assert GRID_NAME == "exp-linspace(1,32,40)"
 CELLS = [(E, n) for E in (1, 3, 5, 10) for n in (1000, 10000)]
@@ -65,12 +70,16 @@ def pool(ns, counts, label):
 def cond_q95(rows, n, key):
     vals = [s[key] for (nn, s) in rows if nn == n and s[key] is not None]
     inv = sum(1 for (nn, s) in rows if nn == n and s[key] is None)
+    if not vals:
+        return None, 0, inv
     return float(np.quantile(vals, 0.95)), len(vals), inv
 
 
 def main():
-    mark_consumed("calib-v3-fit")  # attempt-1 pool consumed (amendment 2)
-    reserve("calib-v3-fit-attempt2", FIT_NS, FIT_NS + sum(REPS_FIT.values()) - 1)
+    if not QA:
+        mark_consumed("calib-v3-fit")      # attempt-1 pool consumed (amendment 2)
+        mark_consumed("calib-v3-fit-attempt2")  # attempt-2 pool consumed (amendment 3)
+        reserve("calib-v3-fit-attempt3", FIT_NS, FIT_NS + sum(REPS_FIT.values()) - 1)
     fit = pool(FIT_NS, REPS_FIT, "fit")
 
     tau, strat = {}, []
@@ -107,7 +116,7 @@ def main():
         qa1[n] = (float(np.mean(h2 >= np.quantile(h1, 0.95))),
                   float(np.mean(h1 >= np.quantile(h2, 0.95))))
 
-    out = dict(label="NULL-CALIBRATION-v3",
+    out = dict(label="NULL-CALIBRATION-v3" + ("-QA" if QA else ""),
                generated=datetime.datetime.now().isoformat(timespec="seconds"),
                sigma=SIGMA, grid=GRID_NAME,
                fit_namespace=f"{FIT_NS}-{FIT_NS+sum(REPS_FIT.values())-1}",
@@ -116,12 +125,15 @@ def main():
                qa1_x_fpr_diag=qa1,
                validation=dict(namespace=f"{VAL_NS}-{VAL_NS+sum(VAL_R.values())-1}",
                                status="PENDING"))
-    path = os.path.join(HERE, "..", "results", "calibration_tau_v3.json")
+    path = os.path.join(HERE, "..", "results",
+                        "calibration_tau_v3_QA.json" if QA else "calibration_tau_v3.json")
     write_new(path, out)
-    mark_consumed("calib-v3-fit")
+    if not QA:
+        mark_consumed("calib-v3-fit-attempt3")
 
     # ---- Stage 3: independent validation gate VAL (fresh seeds) ----
-    reserve("calib-v3-validation", VAL_NS, VAL_NS + sum(VAL_R.values()) - 1)
+    if not QA:
+        reserve("calib-v3-validation", VAL_NS, VAL_NS + sum(VAL_R.values()) - 1)
     val = pool(VAL_NS, VAL_R, "val")
     results, all_pass = [], True
     for key, t in tau.items():
@@ -152,13 +164,16 @@ def main():
         rule="Wilson95 CI contains 0.05 AND empirical FPR in [0.03,0.07], ALL strata",
         strata=results, verdict="PASS" if all_pass else "FAIL",
         qa1_x_fpr_diag=qa1)
-    mark_consumed("calib-v3-validation")
+    if not QA:
+        mark_consumed("calib-v3-validation")
     write_new(path.replace(".json", "_validated.json"), out)
-    print("VAL VERDICT:", "PASS" if all_pass else "FAIL")
-    if not all_pass:
+    print("VAL VERDICT:", "PASS" if all_pass else "FAIL",
+          "(QA informational)" if QA else "")
+    if not all_pass and not QA:
         for r in results:
             if not r["pass_"]:
                 print("  FAIL stratum:", r)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,136 @@
+{
+ "label": "NULL-CALIBRATION-v3-QA",
+ "generated": "2026-12-08T21:46:04",
+ "sigma": 2.0,
+ "grid": "exp-linspace(1,32,40)",
+ "fit_namespace": "800000-800699",
+ "prereg": "docs/PREREG_v3.md @ de5b6e9 + amendment",
+ "tau": {
+  "x|1000": 0.0021607202840895697,
+  "S|1000": 15.769490663016803,
+  "LR|1000|13.162107": 0.0016425366820420311,
+  "x|10000": 0.0001718549410362541,
+  "S|10000": 18.36497716124806,
+  "LR|10000|15.562368": 0.00016796031798156034
+ },
+ "strata": [
+  {
+   "key": "x|1000",
+   "n": 1000,
+   "reps": 400,
+   "invalid": 0,
+   "tau": 0.0021607202840895697,
+   "rule": "conditional-95th-pct"
+  },
+  {
+   "key": "S|1000",
+   "n": 1000,
+   "reps": 400,
+   "invalid": 0,
+   "tau": 15.769490663016803,
+   "rule": "unconditional-95th-pct"
+  },
+  {
+   "key": "LR|1000|10.303317",
+   "n": 1000,
+   "L": 10.3033172141956,
+   "reps": 0,
+   "invalid": 400,
+   "tau": null,
+   "rule": "NA_CELL (valid nulls <100); structural P(null stream inside domain)=4.317e-05"
+  },
+  {
+   "key": "LR|1000|11.228135",
+   "n": 1000,
+   "L": 11.228135073375245,
+   "reps": 6,
+   "invalid": 394,
+   "tau": null,
+   "rule": "NA_CELL (valid nulls <100); structural P(null stream inside domain)=6.654e-03"
+  },
+  {
+   "key": "LR|1000|11.870952",
+   "n": 1000,
+   "L": 11.870951701367177,
+   "reps": 21,
+   "invalid": 379,
+   "tau": null,
+   "rule": "NA_CELL (valid nulls <100); structural P(null stream inside domain)=4.956e-02"
+  },
+  {
+   "key": "LR|1000|13.162107",
+   "n": 1000,
+   "L": 13.162106925967702,
+   "reps": 140,
+   "invalid": 260,
+   "tau": 0.0016425366820420311,
+   "rule": "conditional-95th-pct; decision=lam>=tau, invalid=>non-detect"
+  },
+  {
+   "key": "x|10000",
+   "n": 10000,
+   "reps": 300,
+   "invalid": 0,
+   "tau": 0.0001718549410362541,
+   "rule": "conditional-95th-pct"
+  },
+  {
+   "key": "S|10000",
+   "n": 10000,
+   "reps": 300,
+   "invalid": 0,
+   "tau": 18.36497716124806,
+   "rule": "unconditional-95th-pct"
+  },
+  {
+   "key": "LR|10000|13.162107",
+   "n": 10000,
+   "L": 13.162106925967702,
+   "reps": 0,
+   "invalid": 300,
+   "tau": null,
+   "rule": "NA_CELL (valid nulls <100); structural P(null stream inside domain)=4.517e-05"
+  },
+  {
+   "key": "LR|10000|13.923026",
+   "n": 10000,
+   "L": 13.923025617384969,
+   "reps": 1,
+   "invalid": 299,
+   "tau": null,
+   "rule": "NA_CELL (valid nulls <100); structural P(null stream inside domain)=6.730e-03"
+  },
+  {
+   "key": "LR|10000|14.461200",
+   "n": 10000,
+   "L": 14.461200027698764,
+   "reps": 15,
+   "invalid": 285,
+   "tau": null,
+   "rule": "NA_CELL (valid nulls <100); structural P(null stream inside domain)=4.976e-02"
+  },
+  {
+   "key": "LR|10000|15.562368",
+   "n": 10000,
+   "L": 15.56236754565248,
+   "reps": 109,
+   "invalid": 191,
+   "tau": 0.00016796031798156034,
+   "rule": "conditional-95th-pct; decision=lam>=tau, invalid=>non-detect"
+  }
+ ],
+ "qa1_x_fpr_diag": {
+  "1000": [
+   0.095,
+   0.015
+  ],
+  "10000": [
+   0.04666666666666667,
+   0.06
+  ]
+ },
+ "validation": {
+  "namespace": "810000-810599",
+  "status": "PENDING"
+ }
+}
