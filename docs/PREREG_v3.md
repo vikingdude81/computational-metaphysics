@@ -61,13 +61,23 @@ Machine-readable registry: results/seed_registry.json lists every consumed
 seed range ever used; runner ASSERTS no collision before drawing and records
 consumed ranges. Ranges 900000–979999 are consumed by v2.1/v2.2 (including
 the disclosed overlap, ERRATA E2). New v3 fit namespace: **980000–989999**.
-New v3 independent-validation namespace: **990000–994999**.
+New v3 independent-validation namespace: **990000–999999** (amended, see note).
 
 Stage 1 fit: null streams = class-B plane environments (x column iid N(0,2));
-REPS: n=1,000: 8,000; n=10,000: 6,000 per statistic. τ = 95th percentile
+REPS: n=1,000: 6,000; n=10,000: 4,000 per statistic. τ = 95th percentile
 CONDITIONAL on valid fit; null invalid-fit rate recorded and GATED at ≤1%
 (per stratum) — invalid fits never silently enter the denominator.
 τ_Λ(n, L) fitted for each cell L. QA1 split-half retained as DIAGNOSTIC only.
+
+> AMENDMENT (dated 2026-12-09, written BEFORE any v3 seed consumed): the
+> original REPS 8,000/6,000 (14,000 pooled streams) exceed the 10,000 slots
+> of the declared fit namespace 980000–989999 (streams are SHARED across
+> statistic families at equal n — same null x-column feeds s_x, τ_Λ, τ_S, so
+> pool size = ΣR, not ΣR×statistics). Corrected to 6,000/4,000 = exactly
+> 10,000 slots; validation namespace extended to 990000–999999 (5,000 per n,
+> shared across strata). τ quantile SE at R=4,000 ≈ 0.007 — adequate.
+> No seed consumed at time of amendment; this note + corrected numbers are
+> committed before calibration code executes.
 
 Stage 2 freeze: commit τ artifact (label NULL-CALIBRATION-v3) with SHA-256,
 full schema validation: exact expected stratum set, finite values, correct
@@ -145,5 +155,5 @@ the scientifically valuable middle outcome flagged by the reviewer.
 selftest 0–9; pilot 0–4; VOID v2 100–119; v2.1 200–219 (consumed);
 v2.2 follow-up 300–319 (consumed); calib v2.1 ≥900000; calib v2.2
 901000–976999 (overlap disclosed); **v3 fit 980000–989999; v3 validation
-990000–994999; v3 dose 400–3599; v3 paired 3600–4199** (reserved here).
+990000–999999; v3 dose 400–3599; v3 paired 3600–4199** (reserved here).
 QA/smoke 800000+ only, never registered statistics.
