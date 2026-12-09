@@ -79,7 +79,7 @@ def main():
     for L1 in L_GRID:
         for n in NS:
             bx, by, cx = [], [], []
-            detB = detC = invB = 0
+            detB = detC = invB = detBx = detCx = 0
             for s in SEEDS:
                 b = observer_stream("torus", L1, 5.0, SIGMA, n, "B", s)
                 Lx, Ly, _, _ = estimate_2d(b, SIGMA, GRID)
