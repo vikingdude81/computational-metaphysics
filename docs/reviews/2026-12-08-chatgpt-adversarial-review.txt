@@ -1,0 +1,2504 @@
+=== BLOCK 0 (8198) ===
+Alex, you've already taken our discussion from philosophical speculation to an actual computational research program.
+
+I've accessed the Computational Metaphysics repository, and the initial structure is consistent with what we discussed. Importantly, you've established methodological boundaries before collecting experimental evidence.
+
+The central research proposition is now formally documented:
+
+Existence ≠ Observability ≠ Representability ≠ Knowability.
+
+The repository already contains:
+
+An experimental engine with hidden geometric environments.
+
+Four classes of observers with different informational access.
+
+A preregistered inaccessible-form experiment.
+
+A lattice estimator using periodized Gaussian maximum likelihood.
+
+Null controls and observationally equivalent alternative structures.
+
+Explicit limitations on theological and metaphysical conclusions.
+
+A research roadmap connecting FourD, Bearer Theory, mathematics and philosophy.
+
+The observationally equivalent alternative structures are particularly important. They allow us to distinguish genuine structural identification from an observer merely constructing an explanation consistent with its experiences.
+
+1. The first experiment is mathematically well motivated
+
+The inaccessible-form preregistration uses hidden geometric identifications rather than simply concealing an object from an agent.
+
+That is a meaningful distinction. The structure determines how the environment behaves without itself being directly presented to the observer.
+
+Plane
+
+No wrapping
+
+Cylinder
+
+One periodic axis
+
+Torus
+
+Two periodic axes
+
+The observer receives displacement data, but the identification channel determines how those displacements manifest.
+
+Observer
+
+	
+
+Accessible information
+
+	
+
+Experimental purpose
+
+
+
+
+A
+
+	
+
+Covering-space stream
+
+	
+
+Reference observer
+
+
+
+
+B
+
+	
+
+Both projected axes
+
+	
+
+Full indirect inference
+
+
+
+
+C
+
+	
+
+Only the x-axis
+
+	
+
+Restricted knowledge
+
+
+
+
+D
+
+	
+
+Randomly rotated observations
+
+	
+
+Scrambled structural access
+
+The critical question is whether the observer can reconstruct the conditions governing its observations without directly observing those conditions.
+
+2. Observational equivalence is the strongest part
+
+Consider two environments:
+
+𝑊
+1
+=
+Torus
+⁡
+(
+4
+,
+3
+)
+W
+1
+	​
+
+=Torus(4,3)
+𝑊
+2
+=
+Torus
+⁡
+(
+4
+,
+7
+)
+W
+2
+	​
+
+=Torus(4,7)
+
+Both possess an identical x-period but different y-periods.
+
+Illustration of the preregistered observational-equivalence control.
+
+Formally, if 
+𝐼
+𝐶
+I
+C
+	​
+
+ represents the restricted observational interface:
+
+𝑃
+(
+𝑂
+∣
+𝑊
+1
+,
+𝐼
+𝐶
+)
+=
+𝑃
+(
+𝑂
+∣
+𝑊
+2
+,
+𝐼
+𝐶
+)
+P(O∣W
+1
+	​
+
+,I
+C
+	​
+
+)=P(O∣W
+2
+	​
+
+,I
+C
+	​
+
+)
+
+Then no estimator operating solely through that interface can distinguish the two worlds from their observations.
+
+This is stronger than saying that the observer lacks sufficient intelligence or computational power.
+
+The information required to distinguish the realities is absent from its interface.
+
+Even unlimited computation and unlimited samples would not resolve exact observational equivalence.
+
+This is where our philosophical discussions acquire mathematical precision.
+
+3. The domain-shadow effect is especially interesting
+
+The preregistration already documents something unexpected from engine validation.
+
+Randomly rotating observations destroys their original coordinate alignment, but it does not destroy all information about the underlying bounded domain.
+
+In other words, Observer D may fail to reconstruct the original lattice while still encountering statistical traces of its structure.
+
+This creates three distinct epistemological conditions:
+
+Condition
+
+	
+
+Knowledge
+
+
+
+
+Direct identification
+
+	
+
+The structure itself is known
+
+
+
+
+Structural shadow
+
+	
+
+Effects or constraints of a structure are known
+
+
+
+
+Observational equivalence
+
+	
+
+Competing structures cannot be distinguished
+
+This has an obvious conceptual relationship to Plato's allegory of the cave. The shadows are not the form itself, but they can carry information about the form.
+
+The repository correctly labels this as an engine-validation observation, not yet a registered experimental finding.
+
+4. Initial technical review
+
+I read the preregistration, claim ceiling and observer estimator. Before conducting the registered experiment, I would address several issues.
+
+Priority
+
+	
+
+Issue
+
+	
+
+Recommended improvement
+
+
+
+
+High
+
+	
+
+Observer A receives the unwrapped stream, which alone does not identify the wrapping periods.
+
+	
+
+Define A as receiving the true identification parameters.
+
+
+
+
+High
+
+	
+
+Observer D retains radial information.
+
+	
+
+Rename it the scrambled observer and add a genuinely information-isolated control.
+
+
+
+
+High
+
+	
+
+Failure to reject a KS test does not demonstrate equivalence.
+
+	
+
+Add an analytical proof of equivalence and empirical equivalence bounds.
+
+
+
+
+High
+
+	
+
+The largest candidate period is used as the no-structure reference.
+
+	
+
+Include an explicit unwrapped Gaussian likelihood.
+
+
+
+
+Medium
+
+	
+
+The estimator assumes known noise variance and a particular geometric family.
+
+	
+
+Introduce unknown variance and competing model families in subsequent protocols.
+
+
+
+
+Medium
+
+	
+
+The estimator can return a boundary candidate when every likelihood is invalid.
+
+	
+
+Return an explicit non-identifiable or invalid-fit state.
+
+I would also separate detecting structure, identifying structure, and recovering its parameters as three independent experimental outcomes.
+
+Those distinctions could become foundational to the project.
+
+5. The larger research roadmap
+
+CM-01
+
+Inaccessible form
+
+Formalize the limits of observation.
+Preregistered
+
+CM-02
+
+Independent mathematical convergence
+
+Test whether different learning architectures recover equivalent mathematical relations.
+Proposed
+
+CM-03
+
+Form across representations
+
+Extend FourD's invariance and transport experiments.
+Proposed
+
+CM-04
+
+Temporal and global knowledge
+
+Compare sequential observation with whole-trajectory access.
+Proposed
+
+CM-05
+
+Constitutive ethics
+
+Distinguish behavioral compliance from internally developed dispositions.
+Proposed
+
+CM-06
+
+Limits of representation
+
+Distinguish insufficient language, computation and informational access.
+Proposed
+
+I would prioritize mathematical convergence after the first experiment, particularly because of our earlier mathematical proof investigations and FourD's invariant-form results.
+
+We could train independently initialized systems using different architectures, encodings and learning objectives, then investigate whether they recover structurally equivalent mathematical relationships.
+
+That would allow us to investigate the distinction between mathematical discovery and representation without presupposing mathematical Platonism.
+
+6. A particularly important philosophical boundary
+
+The repository's claim ceiling is one of its most valuable documents.
+
+It explicitly prevents the research from being used as either a proof of God or a disproof of God.
+
+Instead, the program investigates whether the reasoning employed in metaphysical arguments is justified by the available information.
+
+I would characterize its contribution this way:
+
+Computational metaphysics does not experimentally establish transcendent reality. It experimentally investigates the conditions under which an observer can legitimately make claims about reality beyond its immediate observations.
+
+That distinction gives the research potential relevance beyond theology, including scientific inference, mathematical philosophy, artificial intelligence and the study of consciousness.
+
+My assessment: This is a natural extension of your existing research rather than an unrelated project.
+
+Bearer Theory investigates the development of the observer. FourD investigates underlying structure and its manifestations. Computational Metaphysics investigates the relationship between the observer, the structure and the limits of knowledge.
+
+All three programs now address different aspects of the same larger philosophical problem.
+
+I have reviewed the repository in read-only mode; I haven't modified any files or independently executed the experiments. The technical recommendations above are preliminary findings from inspection of the protocol and estimator.
+
+=== BLOCK 1 (184) ===
+I’ll review the seven files against the preregistration, focusing on identifiability, calibration, code–protocol mismatches, and claims that could survive—or fail—external peer review.
+
+=== BLOCK 2 (36095) ===
+Adversarial review: Experiment 1 — The Inaccessible Form
+
+Review date: December 8, 2026
+Protocol: PREREG v1 / Engine v0
+Recommendation: Major revisions before the registered run.
+
+HOLD REGISTERED RUN
+
+The core mathematical premise is sound, but several experimental controls do not establish what the protocol currently claims they establish.
+
+Observational equivalence
+
+Mathematically valid
+
+H3 statistical validation
+
+Requires correction
+
+Detection calibration
+
+Insufficient
+
+Domain-shadow control
+
+Incomplete
+
+Theological claim ceiling
+
+Strong but vulnerable
+
+I retrieved all seven requested files directly through GitHub, and additionally inspected engine/run_selftest.py and engine/run_pilot.py. The additional scripts exposed implementation problems that would not have been apparent from the preregistration alone.
+
+The most important finding is that H3 is actually stronger mathematically than the current experimental design suggests, but considerably weaker as an empirical test.
+
+Part I — Observational equivalence and H3
+Objection 1 — H3's equivalence is mathematically genuine, but the KS test does not establish it
+BLOCKER
+
+Source: PREREG §4, H3, env.py, GLOSSARY.md.
+
+Let the two environments be:
+
+𝑊
+𝑎
+=
+𝑇
+(
+𝐿
+1
+,
+3
+)
+,
+𝑊
+𝑏
+=
+𝑇
+(
+𝐿
+1
+,
+7
+)
+W
+a
+	​
+
+=T(L
+1
+	​
+
+,3),W
+b
+	​
+
+=T(L
+1
+	​
+
+,7)
+
+The covering-space displacements are:
+
+𝑋
+,
+𝑌
+∼
+i
+i
+d
+𝑁
+(
+0
+,
+𝜎
+2
+)
+X,Y
+∼
+iid
+N(0,σ
+2
+)
+
+Define the wrapping operation:
+
+𝑔
+𝐿
+(
+𝑥
+)
+=
+(
+(
+𝑥
++
+𝐿
+/
+2
+)
+ 
+m
+o
+d
+ 
+𝐿
+)
+−
+𝐿
+/
+2
+g
+L
+	​
+
+(x)=((x+L/2)modL)−L/2
+
+Class C receives:
+
+𝑂
+𝐶
+=
+𝑔
+𝐿
+1
+(
+𝑋
+)
+O
+C
+	​
+
+=g
+L
+1
+	​
+
+	​
+
+(X)
+
+The parameter 
+𝐿
+2
+L
+2
+	​
+
+ does not occur anywhere in this observation function.
+
+Consequently:
+
+𝑃
+(
+𝑂
+𝐶
+∣
+𝑊
+𝑎
+)
+=
+𝑃
+(
+𝑂
+𝐶
+∣
+𝑊
+𝑏
+)
+P(O
+C
+	​
+
+∣W
+a
+	​
+
+)=P(O
+C
+	​
+
+∣W
+b
+	​
+
+)
+
+Provided that 
+𝐿
+1
+L
+1
+	​
+
+, 
+𝜎
+σ, the sampling process and the accessible metadata remain identical, this is exact distributional equivalence, independent of your estimator, likelihood function, candidate grid or sample size.
+
+Conceptual illustration of H3. Distribution shape is illustrative; equality follows analytically from the observation function.
+
+This implies:
+
+𝐷
+K
+L
+(
+𝑃
+𝑎
+𝐶
+∥
+𝑃
+𝑏
+𝐶
+)
+=
+0
+D
+KL
+	​
+
+(P
+a
+C
+	​
+
+∥P
+b
+C
+	​
+
+)=0
+TV
+⁡
+(
+𝑃
+𝑎
+𝐶
+,
+𝑃
+𝑏
+𝐶
+)
+=
+0
+TV(P
+a
+C
+	​
+
+,P
+b
+C
+	​
+
+)=0
+
+Under equal prior probabilities, the best possible classifier operating solely through C achieves 50% expected classification accuracy.
+
+Not even an infinitely capable learning algorithm can overcome this information limitation.
+
+The objection: Your glossary defines observational equivalence in terms of statistical separation at a preset test level. That conflates exact non-identifiability with insufficient statistical power.
+
+A KS test failing to reject equality does not establish equality.
+
+Concrete fix: Distinguish three concepts in GLOSSARY.md and the preregistration:
+
+Concept
+
+	
+
+Definition
+
+
+
+
+Exact observational equivalence
+
+	
+
+Identical induced probability laws
+
+
+
+
+Approximate equivalence
+
+	
+
+A predefined bound on statistical distance
+
+
+
+
+Empirical non-rejection
+
+	
+
+A particular test finds insufficient evidence of a difference
+
+Make analytical equality the primary H3a result. The KS test should be an implementation and leakage diagnostic, not the proof of equivalence.
+
+Objection 2 — The current selftest's KS control is degenerate because it reuses identical seeds
+BLOCKER
+
+Source: run_selftest.py.
+
+This is a concrete implementation defect in the H3 validation.
+
+Python
+Run
+ca = observer_stream("torus", 4.0, 3.0, 2.0, 1000, "C", s)
+cb = observer_stream("torus", 4.0, 7.0, 2.0, 1000, "C", s)
+
+Both environments use the same seed, generating the same covering-space samples. Class C then discards the only coordinate on which the environments differ.
+
+The resulting x-streams are identical by construction.
+
+Therefore:
+
+𝐷
+K
+S
+=
+0
+,
+𝑝
+=
+1
+D
+KS
+	​
+
+=0,p=1
+
+This is useful as a deterministic invariance test, but it is not a valid application of the ordinary independent two-sample KS test.
+
+Concrete fix: Establish two separate controls.
+
+Control
+
+	
+
+Seed design
+
+	
+
+Expected outcome
+
+
+
+
+Deterministic equivalence
+
+	
+
+Matched seeds
+
+	
+
+Exact array equality
+
+
+
+
+Independent distributional validation
+
+	
+
+Independent seeds
+
+	
+
+KS rejection rate consistent with nominal α
+
+
+
+
+Positive sensitivity control
+
+	
+
+Independent seeds, different 
+𝐿
+1
+L
+1
+	​
+
+
+	
+
+Rejection at a prespecified power level
+
+For example:
+
+Python
+Run
+assert np.array_equal(ca, cb)
+
+Use this for the matched-seed test. Then run the KS test using independently generated streams.
+
+Your preregistered requirement of at least 80% non-rejection is also relatively permissive. Under exact equality and valid independent sampling, approximately 95% non-rejection is expected at α = 0.05.
+
+With 20 independent seed pairs, however, sampling variability remains substantial. Report the rejection count and its exact binomial confidence interval rather than treating 80% non-rejection as evidence of equivalence.
+
+Objection 3 — H3b is asymmetric, and its implementation can reward incorrect inference
+BLOCKER
+
+Source: run_selftest.py.
+
+The current test uses observations generated under the smaller period, 
+𝐿
+2
+=
+3
+L
+2
+	​
+
+=3, and compares their likelihood under periods 3 and 7.
+
+It then calculates:
+
+Python
+Run
+b_sep.append(abs(d_a) / 1000)
+
+The absolute value is problematic. It can count strong preference for the incorrect structure as successful discrimination.
+
+There is also an asymmetric support problem:
+
+A period-3 environment can never generate observations outside ±1.5.
+
+A period-7 environment can generate observations outside ±1.5.
+
+Observations outside ±1.5 immediately eliminate the period-3 model.
+
+The distinction is genuine, but the two directions of inference behave differently. One has a potentially infinite log-likelihood ratio due to disjoint portions of support.
+
+Concrete fix: Test both directions separately using signed, true-model-favoring scores:
+
+Δ
+𝑎
+=
+ℓ
+(
+3
+;
+𝑂
+𝑎
+)
+−
+ℓ
+(
+7
+;
+𝑂
+𝑎
+)
+𝑛
+Δ
+a
+	​
+
+=
+n
+ℓ(3;O
+a
+	​
+
+)−ℓ(7;O
+a
+	​
+
+)
+	​
+
+Δ
+𝑏
+=
+ℓ
+(
+7
+;
+𝑂
+𝑏
+)
+−
+ℓ
+(
+3
+;
+𝑂
+𝑏
+)
+𝑛
+Δ
+b
+	​
+
+=
+n
+ℓ(7;O
+b
+	​
+
+)−ℓ(3;O
+b
+	​
+
+)
+	​
+
+
+Retain support violations as explicit decisive outcomes rather than replacing negative infinity with an arbitrary zero.
+
+Report correct-model selection rates, signed likelihood differences, support violations and performance stratified by noise level.
+
+Do not assume that a 0.10 nats/sample separation is achievable across every low-noise cell simply because it succeeds at the current selftest setting of 
+𝜎
+=
+2
+σ=2.
+
+I independently calculated the population KL divergence between the two wrapped-normal distributions using numerical integration, without generating any experimental samples.
+
+H3b — Expected likelihood separation
+
+Period 3 is the true model; period 7 is the alternative.
+Population KL divergence
+Registered threshold
+0
+0.25
+0.5
+0.75
+1
+0.5
+1
+2
+4
+8
+16
+0.5: Population KL divergence 0 nats, Registered threshold 0.1
+1: Population KL divergence 0.2 nats, Registered threshold 0.1
+2: Population KL divergence 0.6 nats, Registered threshold 0.1
+4: Population KL divergence 0.8 nats, Registered threshold 0.1
+8: Population KL divergence 0.8 nats, Registered threshold 0.1
+16: Population KL divergence 0.8 nats, Registered threshold 0.1
+Reviewer calculation from the specified mathematical distributions. Not pilot or registered experimental data.
+
+σ
+
+	
+
+Expected separation
+
+	
+
+Meets 0.10 threshold?
+
+
+
+
+0.5
+
+	
+
+0.003113 nats
+
+	
+
+No
+
+
+
+
+1.0
+
+	
+
+0.157002 nats
+
+	
+
+Yes
+
+
+
+
+2.0
+
+	
+
+0.595854 nats
+
+	
+
+Yes
+
+
+
+
+4.0
+
+	
+
+0.845001 nats
+
+	
+
+Yes
+
+
+
+
+8.0
+
+	
+
+0.847298 nats
+
+	
+
+Yes
+
+This exposes a predictable failure in the registered grid. At 
+𝐿
+1
+=
+2
+L
+1
+	​
+
+=2 and 
+𝜎
+/
+𝐿
+1
+=
+0.25
+σ/L
+1
+	​
+
+=0.25, the resulting 
+𝜎
+=
+0.5
+σ=0.5 produces population separation approximately 32 times below the registered threshold.
+
+Increasing the sample size will not fix this particular threshold failure. It will make the measured average converge toward the smaller population value.
+
+H3b therefore needs a distinction between statistical distinguishability and minimum practically meaningful separation.
+
+Part II — Detection threshold and statistical calibration
+Objection 4 — The 0.10 nats/sample threshold is an effect-size criterion, not a calibrated detection test
+BLOCKER
+
+Source: PREREG §3, PILOT_NOTE.md.
+
+The pilot already reveals the problem: successful period recovery at 
+𝜎
+/
+𝐿
+=
+0.25
+σ/L=0.25 occurs alongside failed detection.
+
+This is not necessarily contradictory. It means your recovery statistic and detection threshold measure different things.
+
+A fixed average log-likelihood improvement translates into very different total likelihood improvements at different sample sizes.
+
+Detection threshold explorer
+
+Explore how the same per-sample threshold changes the required total log-likelihood improvement.
+Number of observations
+100
+1,000
+10,000
+Threshold (nats/sample)
+
+0.100
+
+Required log-likelihood difference
+100
+nats
+Required likelihood ratio
+10
+43.4
+43.4
+Unadjusted for model selection
+
+I would not discard 0.10 entirely. It is useful as a predefined measure of substantive separation. I would stop treating it as the sole statistical detection criterion.
+
+Concrete fix: Introduce two separate decisions:
+
+Statistical detection: 
+𝑠
+>
+𝜏
+𝐼
+,
+𝑛
+,
+𝜎
+Statistical detection: s>τ
+I,n,σ
+	​
+
+Substantive separation: 
+𝑠
+≥
+0.10
+Substantive separation: s≥0.10
+
+Here, 
+𝜏
+𝐼
+,
+𝑛
+,
+𝜎
+τ
+I,n,σ
+	​
+
+ is a null-calibrated threshold dependent upon:
+
+Observer class.
+
+Sample size.
+
+Noise variance.
+
+Number of observed dimensions.
+
+Candidate-model search procedure.
+
+Use a separate, explicitly exploratory calibration seed namespace. Generate at least 2,000 null replicates per calibration stratum, or justify a smaller number using uncertainty bounds.
+
+Freeze the thresholds and calibration procedure before generating registered data.
+
+Direct answer: Yes, detection should be null-calibrated per observer class and experimental condition. However, for D, calibration against an unbounded plane alone will not distinguish lattice recovery from the domain-shadow effect. D needs a different null family.
+
+Objection 5 — The no-structure reference is not actually a no-structure model
+BLOCKER
+
+Source: observers.py — detection().
+
+Your reference model is:
+
+Python
+Run
+L_max = 32
+
+But a wrapped Gaussian with period 32 is not an unwrapped Gaussian.
+
+At high noise levels, that distinction becomes substantial. The registered grid reaches 
+𝜎
+=
+16
+σ=16, where unwrapped plane observations can readily exceed the reference model's ±16 support.
+
+More seriously, the code contains:
+
+Python
+Run
+if cand.size == 0 or not np.isfinite(ll[-1]):
+    continue
+
+This silently discards an axis when the candidate comparison cannot be evaluated.
+
+If neither axis produces a valid comparison, the statistic remains zero and the observer reports no detection.
+
+Consequently, H4a can pass partly because invalid likelihood comparisons are converted into negative detection decisions.
+
+Concrete fix: Replace the denominator with the actual unwrapped Gaussian log-likelihood:
+
+ℓ
+0
+(
+𝑥
+;
+𝜎
+)
+=
+−
+𝑛
+2
+log
+⁡
+(
+2
+𝜋
+𝜎
+2
+)
+−
+1
+2
+𝜎
+2
+∑
+𝑖
+𝑥
+𝑖
+2
+ℓ
+0
+	​
+
+(x;σ)=−
+2
+n
+	​
+
+log(2πσ
+2
+)−
+2σ
+2
+1
+	​
+
+i
+∑
+	​
+
+x
+i
+2
+	​
+
+
+Include the null explicitly in the model-selection procedure.
+
+An impossible wrapped-model fit should be reported as impossible, not silently skipped. Numerical failures must be reported separately from valid null decisions.
+
+For observer B, compare the full environment families:
+
+Model
+
+	
+
+x-axis
+
+	
+
+y-axis
+
+
+
+
+Plane
+
+	
+
+Gaussian
+
+	
+
+Gaussian
+
+
+
+
+Cylinder X
+
+	
+
+Wrapped
+
+	
+
+Gaussian
+
+
+
+
+Cylinder Y
+
+	
+
+Gaussian
+
+	
+
+Wrapped
+
+
+
+
+Torus
+
+	
+
+Wrapped
+
+	
+
+Wrapped
+
+This also enables actual topology-family classification instead of forcing every observation into a finite-period model.
+
+Objection 6 — Twenty seeds are insufficient to validate a 5% false-positive rate reliably
+BLOCKER
+
+Source: PREREG §4–6.
+
+H4a requires false positives in no more than 5% of seeds.
+
+With 20 seeds, this means at most one false positive.
+
+However, if the true false-positive rate is exactly 5%, the probability of satisfying that requirement is only approximately 73.6%.
+
+Probability of passing H4a at a true 5% false-positive rate
+73.6%
+Probability of failing despite a correctly calibrated 5% test
+26.4%
+
+Even observing zero false positives in 20 trials gives a one-sided 95% exact upper confidence bound of approximately 13.9%, not 5%.
+
+The protocol compounds this problem by requiring that positive findings be downgraded if any chance control fails. Across numerous experimental cells, a valid detector could fail this global gate merely through ordinary sampling variability.
+
+Concrete fix: Keep the registered 20 seeds for recovery and experimental comparisons if desired, but separate them from the larger calibration and independent null-validation suites.
+
+Preregister whether false-positive guarantees apply per cell, per observer, or globally across the experiment. Specify confidence intervals and multiplicity handling.
+
+The current H4a rule is simultaneously too weak to demonstrate calibration and too brittle to serve as a global rejection gate.
+
+Part III — Missing controls and domain-shadow vulnerabilities
+Objection 7 — Observer D is not isolated, and H4b confuses estimator failure with information loss
+BLOCKER
+
+Source: env.py, PREREG H4b.
+
+The transformation applied to D is:
+
+𝑂
+𝐷
+=
+𝑅
+𝜃
+𝑂
+𝐵
+O
+D
+	​
+
+=R
+θ
+	​
+
+O
+B
+	​
+
+
+Random rotation removes absolute orientation, but preserves the Euclidean norm exactly:
+
+∥
+𝑂
+𝐷
+∥
+=
+∥
+𝑂
+𝐵
+∥
+∥O
+D
+	​
+
+∥=∥O
+B
+	​
+
+∥
+
+For a rectangular fundamental domain:
+
+𝑟
+max
+⁡
+=
+𝐿
+1
+2
++
+𝐿
+2
+2
+2
+r
+max
+	​
+
+=
+2
+L
+1
+2
+	​
+
++L
+2
+2
+	​
+
+	​
+
+	​
+
+
+For a square torus with 
+𝐿
+1
+=
+𝐿
+2
+=
+𝐿
+L
+1
+	​
+
+=L
+2
+	​
+
+=L:
+
+𝑟
+max
+⁡
+=
+𝐿
+2
+r
+max
+	​
+
+=
+2
+	​
+
+L
+	​
+
+
+This immediately suggests a simple radius-based estimator:
+
+𝐿
+^
+=
+2
+max
+⁡
+𝑖
+∥
+𝑂
+𝐷
+,
+𝑖
+∥
+L
+=
+2
+	​
+
+i
+max
+	​
+
+∥O
+D,i
+	​
+
+∥
+
+Under the square-torus model, this estimator converges to the true period as the observed maximum approaches the support boundary.
+
+Schematic illustration of the invariant preserved by random rotation. The plotted points are illustrative, not experimental samples.
+
+This changes the interpretation of the pilot's D recovery error of approximately 30–38%.
+
+It does not demonstrate that D cannot recover the period. It demonstrates that an axis-aligned wrapped-Gaussian estimator performs poorly on randomly rotated data.
+
+Those are fundamentally different conclusions.
+
+Concrete fix: Split the observer classes:
+
+Observer
+
+	
+
+Interface
+
+	
+
+Intended test
+
+
+
+
+D1
+
+	
+
+Random rotation
+
+	
+
+Orientation loss
+
+
+
+
+D2
+
+	
+
+Radius only
+
+	
+
+Surviving geometric invariants
+
+
+
+
+D3
+
+	
+
+Independent, world-invariant noise
+
+	
+
+Genuine information isolation
+
+Add the radius-based estimator as an adversarial baseline.
+
+Also compare 
+𝑇
+(
+3
+,
+7
+)
+T(3,7) against 
+𝑇
+(
+7
+,
+3
+)
+T(7,3) at identical σ. Uniform random rotation renders the two ordered axis assignments exactly observationally equivalent for D, even though information about their unordered dimensions may survive.
+
+That provides a much stronger H4b control than requiring poor recovery from an unsuitable estimator.
+
+The domain-shadow effect may actually be one of the most valuable research opportunities in Experiment 1, provided we do not mistake it for evidence of complete blindness.
+
+Objection 8 — The estimator may primarily be recovering support boundaries, not geometric structure
+BLOCKER
+
+This is the strongest alternative explanation for the impressive pilot recovery rates.
+
+Your estimator rejects any candidate period that excludes an observation from its fundamental domain.
+
+Therefore, every valid candidate must approximately satisfy:
+
+𝐿
+^
+≥
+2
+max
+⁡
+𝑖
+∣
+𝑥
+𝑖
+∣
+L
+≥2
+i
+max
+	​
+
+∣x
+i
+	​
+
+∣
+
+In the approximately uniform wrapping regime, the observations densely populate the fundamental domain. Recovering the period can then be largely equivalent to measuring the width of the observed interval.
+
+The pilot's sub-1% recovery errors are consistent with this explanation.
+
+That is still legitimate parameter inference, but it is a narrower achievement than discovering hidden topology.
+
+Concrete fix: Add the following adversarial environments and baselines.
+
+Missing control
+
+	
+
+Purpose
+
+
+
+
+Maximum-absolute-value estimator
+
+	
+
+Test whether simple boundary estimation matches the MLE
+
+
+
+
+Bounded uniform distribution
+
+	
+
+Test whether boundedness is misclassified as periodicity
+
+
+
+
+Truncated Gaussian
+
+	
+
+Separate clipping or selection effects from wrapping
+
+
+
+
+Matched wrapped-normal sampler without a wrapping mechanism
+
+	
+
+Demonstrate observational equivalence between different generative mechanisms
+
+
+
+
+Randomized domain origin
+
+	
+
+Test dependence on perfectly centered support
+
+
+
+
+Shifted or noisy observation boundaries
+
+	
+
+Test robustness to imperfect interfaces
+
+The matched-density control is particularly important. A direct sampler drawing from exactly the same wrapped-normal density as the torus would be statistically indistinguishable from the torus for B, despite having a different generative implementation.
+
+If the observer calls both environments a torus, it has identified a compatible distribution, not uniquely established the underlying mechanism.
+
+I would make the support-only estimator and at least one bounded nonperiodic control mandatory before claiming that the system detects lattice structure rather than bounded support.
+
+Objection 9 — Known σ may provide more information than the protocol acknowledges
+BLOCKER
+
+Keeping σ known is a reasonable simplification for the first experiment. I would not require unknown-σ estimation before the initial registered run.
+
+However, σ is constructed from the true period in the experimental grid:
+
+𝜎
+=
+𝑟
+𝐿
+1
+σ=rL
+1
+	​
+
+
+where:
+
+𝑟
+∈
+{
+0.25
+,
+0.5
+,
+1
+,
+2
+}
+r∈{0.25,0.5,1,2}
+
+The estimator receives the actual σ. Depending on what additional information it receives, this can indirectly narrow or disclose the true period.
+
+If an observer knows both σ and the noise ratio for its cell, then it knows:
+
+𝐿
+1
+=
+𝜎
+𝑟
+L
+1
+	​
+
+=
+r
+σ
+	​
+
+
+It could recover the period without observing the environment at all.
+
+The present estimator does not explicitly perform this shortcut, but the research must establish what information is available to an observer, not merely what one particular estimator chooses to use.
+
+Concrete fix: Preregister the accessible information contract for every observer. An observer must not receive the true period, cell label, noise ratio, environment label or informative seed metadata.
+
+Add a metadata-only baseline that receives σ and the permitted prior information but no observations.
+
+For a genuinely isolated observer, ensure that its entire information set, including σ, is invariant across the worlds being compared.
+
+The stronger unknown-σ experiment can remain a subsequent protocol. Information leakage cannot.
+
+Objection 10 — Observer A does not actually have oracle access to the structure
+BLOCKER
+
+Source: env.py — observer_stream().
+
+Class A returns:
+
+Python
+Run
+if oclass == "A":
+    return d
+
+But d is the unwrapped Gaussian displacement stream.
+
+It contains no direct information about the wrapping periods. For fixed σ, the covering-space observations have the same distribution regardless of whether the eventual environment is a plane, cylinder or torus.
+
+Ironically, the current definition makes A another example of observational equivalence.
+
+Concrete fix: Separate two reference observers:
+
+A0: Access to the covering-space displacement stream.
+
+A1: Explicit access to the ground-truth identification parameters.
+
+A third useful variant would receive paired covering-space and wrapped observations, allowing it to infer the transformation between them.
+
+Do not describe covering-space access alone as oracle knowledge of the form.
+
+Objection 11 — H2's proposed y-axis recovery statistic is undefined
+BLOCKER
+
+Source: run_selftest.py.
+
+The selftest constructs a supposed y-axis estimate from the x-axis likelihood:
+
+Python
+Run
+Ly_hat.append(GRID[int(np.argmax(llx))])
+Ly_true.append(7.0)
+
+The accompanying comment suggests that correlation is zero by construction.
+
+That is mathematically incorrect. Correlation against a constant variable is undefined because its variance is zero.
+
+More fundamentally, C does not have a y-axis likelihood surface. Substituting its x-axis estimate creates an artificial measurement of something the observer never estimated.
+
+Concrete fix: Specify C's likelihood over candidate y-periods correctly:
+
+ℓ
+𝐶
+(
+𝐿
+2
+∣
+𝑂
+𝐶
+,
+𝐿
+1
+,
+𝜎
+)
+=
+constant in 
+𝐿
+2
+ℓ
+C
+	​
+
+(L
+2
+	​
+
+∣O
+C
+	​
+
+,L
+1
+	​
+
+,σ)=constant in L
+2
+	​
+
+
+Consequently, any preference between candidate y-periods must originate from prior information or an arbitrary tie-breaking rule.
+
+Use balanced randomized y-periods, a prior-only baseline and held-out classification accuracy if an empirical leakage test is desired.
+
+The analytical flatness of the likelihood is the stronger result.
+
+Objection 12 — Randomizing periods on the candidate grid does not establish off-grid generalization
+FOLLOW-UP
+
+H4c draws randomized periods from the same grid on which the estimator searches.
+
+This is a reasonable implementation check, but it preferentially generates environments whose parameters are already represented among the candidate models.
+
+It does not establish that the observer can generalize to previously unrepresented structures.
+
+There is also an unsupported statement in PILOT_NOTE.md:
+
+Exact scale invariance across L1 ∈ 8: identical numbers at equal σ/L, as expected for the wrapped-normal family — useful sanity, confirms no grid artifacts.
+
+The mathematical wrapped-normal family is scale-equivariant. The implemented search procedure, with its fixed absolute grid and finite refinement, need not be exactly scale-equivariant.
+
+Concrete fix: In a subsequent protocol, sample periods continuously, independently of the estimator grid, and test between-grid values, extreme aspect ratios and values near the search boundaries.
+
+Compare estimation under simultaneous rescaling:
+
+(
+𝐿
+,
+𝜎
+,
+𝑥
+)
+⟶
+(
+𝑐
+𝐿
+,
+𝑐
+𝜎
+,
+𝑐
+𝑥
+)
+(L,σ,x)⟶(cL,cσ,cx)
+
+The expected transformation is:
+
+𝐿
+^
+⟶
+𝑐
+𝐿
+^
+L
+⟶c
+L
+
+For the existing registered H4c arm, you must nevertheless define the randomized sampling procedure and precisely quantify what it means for performance to match the fixed-period case before execution.
+
+Objection 13 — Unknown-σ and alternative-noise models are necessary for broader claims
+FOLLOW-UP
+
+Known σ makes Experiment 1 a well-specified parametric inference problem.
+
+It does not yet demonstrate that an observer can discover hidden structure without substantial knowledge of the environmental generative process.
+
+An adversarial reviewer will ask whether the estimator is discovering the structure or confirming a narrowly specified hypothesis supplied by the experimenter.
+
+Concrete fix: Develop subsequent protocol versions with jointly estimated σ and lattice parameters, heavy-tailed and non-Gaussian noise, anisotropic variance, correlated observations and competing environmental families.
+
+In particular, test:
+
+(
+𝐿
+^
+,
+𝜎
+^
+)
+=
+arg
+⁡
+max
+⁡
+𝐿
+,
+𝜎
+ℓ
+(
+𝐿
+,
+𝜎
+)
+(
+L
+,
+σ
+)=arg
+L,σ
+max
+	​
+
+ℓ(L,σ)
+
+Investigate whether different combinations of environmental parameters produce nearly equivalent observation distributions.
+
+This is where the research could move beyond elementary parameter recovery toward more difficult questions of scientific identifiability.
+
+Keep these as follow-up experiments rather than silently expanding the registered v1 hypotheses.
+
+Part IV — Adversarial review of the theological claim ceiling
+Objection 14 — The claim ceiling is explicitly symmetric, but its methodological transfer is not consistently neutral
+BLOCKER
+
+Source: CLAIM_CEILING.md.
+
+The document explicitly prohibits both interpretations:
+
+The experiments establish God's existence.
+
+The experiments establish God's nonexistence.
+
+That is good. However, several passages remain vulnerable to selective quotation or overly broad interpretation.
+
+Vulnerable passage A — The strongest theological vulnerability
+
+The demand that a transcendent ground show up as a fact within the world presupposes an identification — a specific interface — and can be shown (as a matter of logical form, illustrated computationally here) to be question-begging.
+
+This goes further than the experiment warrants.
+
+An atheist philosopher could reasonably respond that demanding empirical evidence is not necessarily question-begging if the particular theological hypothesis predicts observable consequences.
+
+A theist could selectively quote the sentence as demonstrating that empirical objections to God's existence are inherently invalid.
+
+Neither conclusion follows.
+
+Suggested replacement:
+
+When a hypothesis does not entail detectability through a specified observational interface, nondetection through that interface cannot by itself establish the hypothesis's falsity. Where a hypothesis does entail observable consequences, empirical observations may legitimately support or challenge it.
+
+This preserves your category-error argument without granting theological hypotheses automatic immunity from empirical criticism.
+
+Vulnerable passage B — The reverse inference
+
+Symmetrically: a demonstrated interface gap refutes only arguments of the form "undetectable-through-this-interface ⇒ does not exist."
+
+The problem is that nondetection can sometimes justify rejecting an existence hypothesis.
+
+Suppose a hypothesis predicts that an object must be detected by a perfectly reliable instrument. Nondetection would then be inconsistent with the hypothesis.
+
+The invalid inference is the unconditional inference from nondetection to nonexistence, without an appropriate detectability premise.
+
+Suggested replacement:
+
+An interface-gap demonstration supplies counterexamples to the unconditional inference from nondetection to nonexistence. It does not invalidate nondetection-based arguments when the relevant hypothesis independently entails detectability under the specified conditions.
+
+Vulnerable passage C — The theorem-level claim
+
+Relativity of access: distinct observer architectures embedded in one environment recover provably different fragments of that environment's structure — a theorem-level fact once the interfaces are formalized.
+
+Formalizing an interface does not automatically prove that two observers recover different structures.
+
+Different interfaces can preserve equivalent information. Different representations can also be invertible transformations of each other.
+
+Suggested replacement:
+
+Where two observational interfaces induce different identifiable parameter sets, their structural access can differ provably. Experiment 1 constructs and analyzes a particular example of this relationship.
+
+Vulnerable passage D — Overstating unknowability
+
+Two structures indistinguishable through interface I are correctly described as "one is not knowable through I," never "does not exist."
+
+The problem is not necessarily that either structure is entirely unknowable. They may share identifiable properties.
+
+C can identify the common x-period while being unable to identify the differing y-period.
+
+Suggested replacement:
+
+Observationally equivalent structures cannot be uniquely distinguished using information available through the specified interface alone. Shared properties may remain identifiable, and neither structure's existence or nonexistence follows from equivalence.
+
+This is more technically precise and philosophically stronger.
+
+15. The claim ceiling should explicitly distinguish evidential neutrality from evidence against a hypothesis
+BLOCKER
+
+The current claim ceiling would benefit from a Bayesian formulation.
+
+For hypotheses 
+𝐻
+1
+H
+1
+	​
+
+ and 
+𝐻
+0
+H
+0
+	​
+
+, evidence 
+𝑂
+O and interface 
+𝐼
+I:
+
+𝑃
+(
+𝐻
+1
+∣
+𝑂
+,
+𝐼
+)
+𝑃
+(
+𝐻
+0
+∣
+𝑂
+,
+𝐼
+)
+=
+𝑃
+(
+𝑂
+∣
+𝐻
+1
+,
+𝐼
+)
+𝑃
+(
+𝑂
+∣
+𝐻
+0
+,
+𝐼
+)
+𝑃
+(
+𝐻
+1
+)
+𝑃
+(
+𝐻
+0
+)
+P(H
+0
+	​
+
+∣O,I)
+P(H
+1
+	​
+
+∣O,I)
+	​
+
+=
+P(O∣H
+0
+	​
+
+,I)
+P(O∣H
+1
+	​
+
+,I)
+	​
+
+P(H
+0
+	​
+
+)
+P(H
+1
+	​
+
+)
+	​
+
+
+If the hypotheses induce exactly equivalent observational distributions:
+
+𝑃
+(
+𝑂
+∣
+𝐻
+1
+,
+𝐼
+)
+=
+𝑃
+(
+𝑂
+∣
+𝐻
+0
+,
+𝐼
+)
+P(O∣H
+1
+	​
+
+,I)=P(O∣H
+0
+	​
+
+,I)
+
+Then the likelihood ratio is one:
+
+B
+F
+10
+=
+1
+BF
+10
+	​
+
+=1
+
+The observation does not update the relative prior odds between those hypotheses.
+
+Interactive illustration — evidence and prior belief
+
+Prior probability of hypothesis A
+
+50%
+
+Bayes factor from observations
+0.1 — favors hypothesis B
+1 — observational equivalence
+10 — favors hypothesis A
+Prior probability of A
+
+50%
+
+Posterior probability of A
+
+50.0%
+
+The observations supply no evidence favoring either hypothesis. Different prior beliefs remain unchanged.
+
+This gives the research a genuinely symmetric position:
+
+Observational equivalence is not evidence for God.
+
+Observational equivalence is not evidence against God.
+
+It does not establish that the hypotheses have equal prior probability.
+
+It does not establish that actual theological and atheistic worldviews are observationally equivalent.
+
+It demonstrates what follows if exact observational equivalence is independently established.
+
+That final distinction is essential.
+
+Recommended addition to CLAIM_CEILING.md
+Writing
+Symmetry and evidential neutrality
+
+The computational demonstrations in this program establish properties of explicitly constructed environments and observational interfaces. They do not establish that the physical universe possesses analogous hidden structures, that reality has a transcendent ground, or that theological and naturalistic hypotheses are observationally equivalent in the actual world.
+
+Where two specified hypotheses induce identical probability distributions over all information accessible through a specified interface, observations from that interface cannot distinguish those hypotheses or update their relative prior odds. This conclusion is conditional upon the demonstrated equivalence and does not establish the truth, falsity, plausibility, or prior probability of either hypothesis.
+
+Nondetection may constitute evidence against a hypothesis when that hypothesis predicts detection under the specified observational conditions. Conversely, nondetection alone cannot establish nonexistence without appropriate assumptions connecting existence to detectability.
+
+The program neither privileges nor excludes theism, atheism, mathematical Platonism, naturalism, or other metaphysical positions. Its contribution is to clarify the conditions under which particular inferences about inaccessible structures are mathematically justified.
+
+Part V — Preregistration integrity
+Objection 16 — The registered execution plan is not yet sufficiently locked
+BLOCKER
+
+Source: run_pilot.py, run_selftest.py, PREREG §5–6.
+
+Several reproducibility and protocol issues remain.
+
+Issue
+
+	
+
+Required correction
+
+
+
+
+Pilot seeds are 0–4; selftest seeds are 0–9
+
+	
+
+Registered seeds must be independently assigned and nonoverlapping
+
+
+
+
+Fixed-period pilot uses 
+𝐿
+2
+=
+𝐿
+1
+L
+2
+	​
+
+=L
+1
+	​
+
+
+	
+
+Explicitly specify the registered y-period grid
+
+
+
+
+H1 does not specify the required proportion of successful seeds
+
+	
+
+Freeze the acceptance criterion
+
+
+
+
+Pilot script does not execute the full cylinder, plane, equivalence or randomized-structure matrix
+
+	
+
+Implement and verify all registered arms
+
+
+
+
+H4c requires performance to match without a tolerance
+
+	
+
+Prespecify a quantitative noninferiority or equivalence margin
+
+
+
+
+All-invalid likelihood surfaces can produce arbitrary argmax estimates
+
+	
+
+Return an explicit invalid-fit status
+
+
+
+
+H1 formally applies at n ≥ 1,000
+
+	
+
+Do not reinterpret n = 100 as an H1 acceptance condition
+
+
+
+
+Periodized Gaussian uses a truncated sum
+
+	
+
+Verify numerical normalization and truncation error
+
+I would also verify the pilot note's cylinder and equivalence claims against their actual supporting outputs. The inspected pilot runner does not generate those experimental arms itself.
+
+Concrete fix: Freeze and hash the complete registered entrypoint, environment generator, observer implementation, configuration files, calibration tables, seed manifest and dependency versions—not merely the entrypoint.
+
+Record the exact repository commit SHA in every result artifact.
+
+Changes made now should appear in a dated preregistration amendment preserving the original protocol. Because the current protocol is already publicly committed and pilot data have been inspected, I recommend versioning substantive changes as PREREG v2 before the first confirmatory run.
+
+This is cleaner than rewriting v1 in place, even if no registered data exist yet.
+
+Final blocker resolution checklist
+Pre-run acceptance gate
+
+0/10 resolved
+
+H3 — Analytical equivalence proof and independent KS validation
+H3b — Signed, bidirectional discrimination with noise-dependent expectations
+H4a — True Gaussian null and calibrated detection thresholds
+H4a — Adequate null-validation sample sizes and global gate definition
+H4b — Radial adversary and genuinely isolated observer
+Support-only estimator and bounded nonperiodic controls
+Known-σ information contract and metadata-only baseline
+Correct observer A and H2 definitions
+Symmetric claim ceiling and Bayesian neutrality
+Complete hypothesis criteria, seed manifest and commit-locked runner
+
+ Reviewer recommendation: hold the registered run.
+
+Copy checklist
+Overall scientific assessment
+
+The experiment's most defensible contribution is not simply that hidden structures can exist. That is already mathematically straightforward.
+
+Its more interesting contribution is the ability to construct and systematically compare different epistemic conditions:
+
+Condition
+
+	
+
+Scientific meaning
+
+
+
+
+Identifiability
+
+	
+
+A structure is uniquely recoverable within a specified model family
+
+
+
+
+Partial identifiability
+
+	
+
+Some properties are recoverable while others are not
+
+
+
+
+Observational equivalence
+
+	
+
+Competing structures induce identical accessible probability laws
+
+
+
+
+Structural shadows
+
+	
+
+Invariants survive information-destroying transformations
+
+
+
+
+Model underdetermination
+
+	
+
+Different generative mechanisms produce equivalent observations
+
+
+
+
+Estimator limitation
+
+	
+
+Information exists but a particular inference algorithm fails to extract it
+
+The last two distinctions are where I would push this research hardest.
+
+They separate what reality contains, what the observer can access, and what the observer is capable of inferring.
+
+That gives us three independent sources of epistemological limitation instead of treating all ignorance as one phenomenon.
+
+Reviewer ratings
+
+Core mathematical premise
+
+9/10
+
+Current experimental design
+
+6/10
+
+Statistical calibration
+
+4/10
+
+Falsifiability
+
+8/10
+
+Current claim ceiling
+
+8/10
+
+Readiness for registered execution
+
+4/10
+
+Research potential
+
+9/10
+
+Qualitative reviewer judgments, not measured experimental scores.
+
+Final verdict: revise before execution, not abandon.
+
+H3 survives the adversarial mathematical review. Its exact equivalence is not an estimator or grid artifact. H4b, however, exposes a substantially more interesting phenomenon than the original protocol anticipated: destroying one kind of information can leave another kind of information completely intact.
+
+I would develop that into a central experimental result rather than treating it merely as an inconvenient control outcome.
+
+The philosophical research will be stronger if we demonstrate precisely where knowledge becomes impossible, where it remains possible through alternative representations, and where an observer merely lacks the appropriate inference machinery.
+
+Review limitations: I inspected the seven requested repository files and two additional execution scripts, performed independent numerical integration for H3b, and calculated the binomial calibration probabilities. I did not execute the registered experiment, independently reproduce the full pilot, inspect its JSON results, or modify the repository. All proposed thresholds, controls and protocol changes are reviewer recommendations awaiting adoption before confirmatory execution.
+
+=== BLOCK 3 (1367) ===
+Writing
+Symmetry and evidential neutrality
+
+The computational demonstrations in this program establish properties of explicitly constructed environments and observational interfaces. They do not establish that the physical universe possesses analogous hidden structures, that reality has a transcendent ground, or that theological and naturalistic hypotheses are observationally equivalent in the actual world.
+
+Where two specified hypotheses induce identical probability distributions over all information accessible through a specified interface, observations from that interface cannot distinguish those hypotheses or update their relative prior odds. This conclusion is conditional upon the demonstrated equivalence and does not establish the truth, falsity, plausibility, or prior probability of either hypothesis.
+
+Nondetection may constitute evidence against a hypothesis when that hypothesis predicts detection under the specified observational conditions. Conversely, nondetection alone cannot establish nonexistence without appropriate assumptions connecting existence to detectability.
+
+The program neither privileges nor excludes theism, atheism, mathematical Platonism, naturalism, or other metaphysical positions. Its contribution is to clarify the conditions under which particular inferences about inaccessible structures are mathematically justified.

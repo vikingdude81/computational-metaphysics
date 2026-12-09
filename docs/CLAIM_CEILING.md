@@ -44,3 +44,27 @@ that the ground exists, or that any particular claim about it is true. Classical
 across traditions (Augustine, Aquinas, Wittgenstein 6.432, Tillich) made structural
 distinctions of this kind; this program builds the experimental analogue of the *logic* of
 those distinctions, not of their first-order claims.
+
+## Symmetry and evidential neutrality (adopted verbatim from the 2026-12-08 adversarial review)
+
+The computational demonstrations in this program establish properties of explicitly
+constructed environments and observational interfaces. They do not establish that the
+physical universe possesses analogous hidden structures, that reality has a transcendent
+ground, or that theological and naturalistic hypotheses are observationally equivalent in
+the actual world.
+
+Where two specified hypotheses induce identical probability distributions over all
+information accessible through a specified interface, observations from that interface
+cannot distinguish those hypotheses or update their relative prior odds (Bayes factor = 1).
+This conclusion is conditional upon the demonstrated equivalence and does not establish
+the truth, falsity, plausibility, or prior probability of either hypothesis.
+
+Nondetection may constitute evidence against a hypothesis when that hypothesis predicts
+detection under the specified observational conditions. Conversely, nondetection alone
+cannot establish nonexistence without appropriate assumptions connecting existence to
+detectability.
+
+The program neither privileges nor excludes theism, atheism, mathematical Platonism,
+naturalism, or other metaphysical positions. Its contribution is to clarify the conditions
+under which particular inferences about inaccessible structures are mathematically
+justified.

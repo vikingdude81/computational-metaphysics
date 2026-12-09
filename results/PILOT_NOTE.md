@@ -16,8 +16,18 @@ Date: 2026-12-08. Engine v0 (selftest 6/6). 5 seeds/cell on the PREREG v1 grid
   expected for the wrapped-normal family — useful sanity, confirms no grid artifacts.
 - **Class D:** x-error ~0.30–0.38 everywhere (chance), yet s_D ≈ 0.26 (domain shadow,
   documented in PREREG H4b).
-- **Cylinders/equivalence pairs:** behaved as selftest (see engine selftest output above);
-  full table in `pilot_2026-12-08.json`.
+
+## CORRECTION (2026-12-08, adversarial review obj 16)
+
+- The bullet "Cylinders/equivalence pairs: behaved as selftest" was **wrong**: the pilot
+  runner emitted only the 36 torus cells above (see JSON `rows`); no cylinder or
+  equivalence arm was executed in the pilot. Those claims belong to the selftest only.
+  Lesson recorded: result notes must be generated from the artifact JSON, not narrated.
+- The n=100 row is demoted to diagnostic-only in PREREG v2 (an H1 condition needs
+  n ≥ 1000 for the tolerance to be meaningful).
+- Class D numbers above are reinterpreted under v2: v1 "D" = v2 **D1 (scrambled)**;
+  the s_D ≈ 0.26 signal is the *radius channel surviving rotation* (domain shadow),
+  confirmed by the v2 radius adversary (2.7% rel-err recovery in selftest v2).
 
 ## What the pilot changed for the registered run
 
