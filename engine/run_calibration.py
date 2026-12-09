@@ -21,12 +21,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from env import observer_stream
 from observers import detection
 
-CAL_NS = 901000   # v2.2 recalibration namespace (v2.1 was >=900000, archived)
+CAL_NS = 902000   # v2.2 recalibration namespace (v2.1 was >=900000, archived)
 GRID = np.exp(np.linspace(np.log(1.0), np.log(32.0), 40))
 SIGMA = 2.0
 NS = [100, 1000, 10000]
 CLASSES = ["B", "C", "D1", "D2", "D3"]
-REPS = {100: 2000, 1000: 2000, 10000: 5000}   # v2.2: R=5000 at n=10000 [PREREG v2.2 Part A]
+REPS = {100: 2000, 1000: 8000, 10000: 5000}   # v2.2: R=5000 at n=10000 [PREREG v2.2 Part A]
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 

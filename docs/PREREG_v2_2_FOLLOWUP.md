@@ -65,3 +65,16 @@ follow-up registered 300-319; QA/smoke 800000+ only.
 ## Scorecard discipline
 Scored verbatim against these frozen gates; any failure reported
 REFUTED-AS-STATED with disclosures, no post-hoc threshold edits.
+
+## Part A execution log (disclosures, written before Part B draw)
+- Attempt 1 (namespace >=901000, R=2000/2000/5000): QA1 FAILED 1/15 strata —
+  B|1000 cross-FPRs (0.072, 0.033), outside [0.03, 0.07]. Other 14 strata pass
+  (max deviation 0.068/0.034). Diagnosis: split-half pools of 1000 give
+  binomial sd ~0.007 at p=0.05, so the gate is ~3-sd tight at this R;
+  quantile-of-half-A noise, not physics. Table preserved unmodified as
+  results/calibration_tau_v2.2_attempt1_QA1FAIL.json and NOT used.
+- Attempt 2 (frozen remedy "raise R", namespace >=902000):
+  REPS n=100:2000, n=1000:8000, n=10000:5000. QA1 gate [0.03, 0.07] UNCHANGED.
+  If attempt 2 fails any stratum: repeat remedy with R doubled, next namespace
+  >=903000, each failure disclosed. Part B namespace 300-319 stays untouched
+  until a QA1-clean table is frozen.
