@@ -54,6 +54,13 @@ statistic is under-estimated at n=10000 (heavy shallow tail). Consequence, per p
 (errBx medians) are unaffected. Action (new frozen calibration, seeds ≥ 901000, R ≥ 5000)
 is scheduled before any future n=10000 registered claim.
 
+> **Closed post-draw 2026-12-08 (v2.2 follow-up):** recalibration attempt 2
+> (namespace ≥902000, R=2000/8000/5000) passed the QA1 split-half gate 15/15;
+> the registered Part B retry (seeds 300–319) gave plane FP 1/20 and 0/20, and
+> **0/20** detections at L1=16 n=10000 under the clean τ — the v2.1 n=10000
+> detection counts are confirmed τ-tail artifacts. See
+> `docs/RESULTS_v2_2_2026-12-08.md`. v2.1 scorecard itself is unaltered.
+
 ## Disclosures
 
 1. Seeds 100–119 VOID draw and three script crashes (all before artifact; fixed via
