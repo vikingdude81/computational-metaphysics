@@ -1,0 +1,2368 @@
+
+Show more
+Worked for 3m 10s
+Analysis paused
+ChatGPT said:
+Round 2 adversarial review — Computational Metaphysics v2.2
+
+Scope: Registered v2.2 follow-up only.
+Recommendation: Preserve the registered scorecard, amend the interpretation, and resolve the calibration and attribution defects before v3.
+
+I inspected the four requested files, all four specified commits, and the two supporting v2.2 JSON artifacts. The per-seed results reveal discrepancies that are not apparent in the published summary.
+
+Registered v2.2 gates
+
+Pass as written
+
+Preregistration disclosure discipline
+
+Strong
+
+Calibration independence
+
+Defect found
+
+Event attribution
+
+Overstated
+
+Refutation of v2.1 detections
+
+Not established
+
+E as a universal identifiability variable
+
+Promising hypothesis
+
+Hold v3 pending corrections
+
+The strongest result survives this review: expected boundary-event dosage is a mathematically meaningful quantity governing the distinguishability of the wrapped and unwrapped Gaussian models.
+
+However, the current results do not establish that E is the sole determinant of identifiability, that one wrap event measurably increases lattice evidence, or that the earlier detections were necessarily threshold artifacts.
+
+Those distinctions matter particularly for a program founded on epistemic humility.
+
+Part I — Strongest objections
+1. The calibration seed namespaces overlap substantially
+BLOCKER
+
+This is the most consequential implementation defect I found.
+
+In run_calibration.py:
+
+Python
+Run
+seed = CAL_NS + rep_idx
+
+The replicate index increments continuously across all 15 strata.
+
+The namespace offsets were advanced by only 1,000 between calibration attempts, but each attempt consumes tens of thousands of seeds.
+
+Calibration
+
+	
+
+Starting seed
+
+	
+
+Total replicates
+
+	
+
+Actual seed range
+
+
+
+
+v2.2 attempt 1
+
+	
+
+901000
+
+	
+
+45,000
+
+	
+
+901000–945999
+
+
+
+
+v2.2 attempt 2
+
+	
+
+902000
+
+	
+
+75,000
+
+	
+
+902000–976999
+
+Calculated directly from CAL_NS, REPS, the five observer classes and the continuous replicate index.
+
+Approximately 98% of the seed IDs from attempt 1 are reused in attempt 2, although many are reassigned to different strata.
+
+This does not mean that all the resulting observations are identical, nor does it invalidate the independence of the registered Part B seeds. It does mean that the second calibration attempt cannot be described as an entirely fresh independent calibration pool.
+
+Concrete fix: Use explicitly allocated nonoverlapping seed ranges, or derive seed streams using NumPy SeedSequence with unique protocol, attempt, observer, sample-size and replicate identifiers.
+
+Maintain a machine-readable seed registry with collision assertions.
+
+The excellent disclosure of the failed first attempt does not compensate for this underlying implementation flaw.
+
+2. The reported number of event-bearing seeds is incorrect
+BLOCKER — reporting correction
+
+I checked the actual registered follow-up JSON, rather than relying on the results summary.
+
+The raw event counts are:
+
+Wrap events per seed
+
+	
+
+Number of seeds
+
+
+
+
+0
+
+	
+
+12
+
+
+
+
+1
+
+	
+
+5
+
+
+
+
+2
+
+	
+
+2
+
+
+
+
+3
+
+	
+
+1
+
+
+
+
+Total
+
+	
+
+20
+
+There were 12 total wrap events across eight event-bearing seeds, not 12 event-bearing seeds.
+
+Reported event-bearing fraction
+60%
+12/20 seeds
+Actual event-bearing fraction
+40%
+8/20 seeds
+
+The mean event count of 0.60 is correct. The two reported medians are also correct. The allocation of seeds to the event and no-event groups in the prose is reversed.
+
+Under the event law:
+
+𝑃
+(
+𝐾
+≥
+1
+)
+=
+1
+−
+(
+1
+−
+𝑝
+)
+𝑛
+P(K≥1)=1−(1−p)
+n
+
+with 
+𝐸
+=
+𝑛
+𝑝
+=
+0.6334
+E=np=0.6334, the probability of at least one event is approximately 46.9%.
+
+The corrected observed fraction of 40% is consistent with that prediction.
+
+Concrete fix: Correct the results document through a dated erratum, preserving the original commit. Generate group counts directly from the result artifact rather than manually transcribing them.
+
+This correction does not change the registered B2 gate outcomes, but it materially changes the description of the evidence.
+
+3. B2 uses a different statistic from the one used to calibrate its threshold
+BLOCKER
+
+This is a direct calibration-to-estimand mismatch.
+
+In run_calibration.py, the B-class threshold is calibrated on:
+
+𝑆
+𝐵
+=
+max
+⁡
+(
+𝑠
+𝑥
+,
+𝑠
+𝑦
+)
+S
+B
+	​
+
+=max(s
+x
+	​
+
+,s
+y
+	​
+
+)
+
+But in run_followup_v22.py, B2 and B3 use:
+
+Python
+Run
+sx = axis_stat(st[:, 0], SIGMA, GRID)
+det = sx is not None and sx >= T(tau, "B", 10000)
+
+That is a single-axis statistic evaluated against a threshold calibrated for the maximum of two axes.
+
+This is not necessarily an invalid conservative test. It is, however, a different test with a different false-positive rate and different statistical power.
+
+The committed calibration artifact makes the magnitude of this difference visible:
+
+Threshold comparison at n = 10,000
+
+Normalized log-likelihood gain, nats/sample
+
+B — maximum over axes
+
+0.00024810
+
+C — single-axis calibration
+
+0.00016232
+
+Largest observed B2 x-score
+
+0.00016640
+
+B2 event-group median
+
+0.00008898
+
+B2 no-event median
+
+0.00006657
+
+The B threshold is approximately 53% higher than the C threshold.
+
+One registered B2 observation exceeds the existing C threshold. Specifically, seed 310, which contained one wrap event.
+
+This does not authorize rescoring B2 under the C threshold. Its registered result remains 0/20. It does expose how sensitive the interpretation of recordability is to the choice of detection statistic and error budget.
+
+Concrete fix: Preregister separate thresholds for distinct decisions:
+
+𝜏
+𝐵
+,
+max
+⁡
+,
+𝑛
+τ
+B,max,n
+	​
+
+𝜏
+𝐵
+,
+𝑥
+,
+𝑛
+τ
+B,x,n
+	​
+
+
+Use the maximum statistic when asking whether either axis contains detectable structure, and the single-axis statistic when testing x-boundary identifiability.
+
+If the two-axis threshold is intentionally retained for family-wise error control, explicitly state that the x-axis decision is conservative.
+
+The claim that a single event is intrinsically sub-threshold is therefore too strong.
+
+4. Zero realized wrap events do not imply zero evidence about structure
+BLOCKER — conceptual
+
+This is where your round-1 philosophical discipline must cut both ways.
+
+The preregistration states:
+
+Wrap-event law: zero-event streams carry no lattice evidence; any zero-event detection is noise above a mis-estimated τ.
+
+This statement is not generally true.
+
+Consider:
+
+𝐻
+0
+H
+0
+	​
+
+: unwrapped Gaussian.
+
+𝐻
+1
+H
+1
+	​
+
+: Gaussian wrapped into a cell of period 
+𝐿
+L.
+
+Under 
+𝐻
+1
+H
+1
+	​
+
+, all observable samples lie inside the fundamental domain.
+
+Define the event:
+
+𝐴
+=
+{
+max
+⁡
+𝑖
+∣
+𝑋
+𝑖
+∣
+<
+𝐿
+/
+2
+}
+A={
+i
+max
+	​
+
+∣X
+i
+	​
+
+∣<L/2}
+
+Under the wrapped model:
+
+𝑃
+(
+𝐴
+∣
+𝐻
+1
+)
+=
+1
+P(A∣H
+1
+	​
+
+)=1
+
+Under the unwrapped model:
+
+𝑃
+(
+𝐴
+∣
+𝐻
+0
+)
+=
+(
+1
+−
+𝑝
+)
+𝑛
+P(A∣H
+0
+	​
+
+)=(1−p)
+n
+
+where:
+
+𝑝
+=
+2
+Φ
+(
+−
+𝐿
+2
+𝜎
+)
+p=2Φ(−
+2σ
+L
+	​
+
+)
+
+The likelihood ratio supplied by observing only this boundary-confinement event is:
+
+L
+R
+(
+𝐴
+)
+=
+1
+(
+1
+−
+𝑝
+)
+𝑛
+≈
+𝑒
+𝐸
+LR(A)=
+(1−p)
+n
+1
+	​
+
+≈e
+E
+
+Thus, the absence of observations beyond the boundary can itself constitute statistical evidence for a bounded model, even if no actual covering-space displacement wrapped during that particular realization.
+
+At the registered B2 dosage:
+
+𝐸
+=
+0.6334
+E=0.6334
+
+the boundary-confinement likelihood ratio is approximately:
+
+𝑒
+0.6334
+≈
+1.88
+e
+0.6334
+≈1.88
+
+Weak evidence, certainly. But not zero evidence.
+
+There is an important distinction here:
+
+Statement
+
+	
+
+Validity
+
+
+
+
+With zero realized events, wrapping does not change that particular latent sample stream.
+
+	
+
+True
+
+
+
+
+The wrapped and unwrapped models assign identical probabilities to every observable stream.
+
+	
+
+False
+
+
+
+
+Zero realized events guarantee zero likelihood evidence.
+
+	
+
+False
+
+
+
+
+Absence of out-of-bound observations uniquely establishes periodic topology.
+
+	
+
+False
+
+Concrete fix: Replace the preregistration's zero-event premise with:
+
+Zero-event realizations contain no direct sample-level alteration attributable to the wrapping operation. They may nevertheless contain statistical evidence concerning boundedness or the candidate model's likelihood.
+
+B2a can remain a detector-performance gate, but it should not be described as a fundamental law of epistemology.
+
+This is particularly important for the philosophy program. We cannot argue that absence is potentially informative in one context while categorically denying its evidential relevance in another.
+
+5. The v2.1 failures have not been causally attributed to threshold noise
+BLOCKER — claim ceiling
+
+The results document makes two stronger assertions than the experiment supports:
+
+The v2.1 H4a failure ... was an artifact of the circular v2.1 τ tail, not a property of the observers.
+
+And:
+
+The v2.1 L1=16/L1=24 "detections" at n=10000 were τ-tail noise, NOT event-driven identifications.
+
+The follow-up changed at least two variables simultaneously:
+
+The calibration threshold.
+
+The registered sample seeds.
+
+Consequently, it does not isolate which change caused the different detection outcomes.
+
+The observed counts do not establish a statistically significant reduction in EF detection rates under a simple independent-samples comparison.
+
+Comparison
+
+	
+
+v2.1
+
+	
+
+v2.2
+
+	
+
+One-sided Fisher exact p
+
+
+
+
+EF detections at L1=16
+
+	
+
+3/20
+
+	
+
+0/20
+
+	
+
+0.1154
+
+
+
+
+Plane-null detections at n=10,000
+
+	
+
+5/20
+
+	
+
+0/20
+
+	
+
+0.0236
+
+The plane-null comparison supports a reduction in observed false positives, subject to the follow-up selection and design limitations. Neither comparison identifies the cause of that reduction.
+
+Furthermore, L1=24 was not rerun in v2.2.
+
+There is an even more direct observation: the largest v2.2 B2 score was approximately 0.0001664. It falls below both the old threshold of 0.000230 and the new threshold of 0.000248.
+
+Therefore, the new threshold itself did not change any B2 detection decisions on the follow-up seeds.
+
+Concrete fix: Conduct an explicitly labeled forensic reanalysis of existing, consumed v2.1 and v2.2 draws:
+
+Dataset
+
+	
+
+Old threshold
+
+	
+
+New threshold
+
+
+
+
+Original v2.1 samples
+
+	
+
+Original registered outcome
+
+	
+
+Retrospective counterfactual
+
+
+
+
+Follow-up v2.2 samples
+
+	
+
+Retrospective counterfactual
+
+	
+
+Registered outcome
+
+Use archived v2.1 scores and event counts where available. If event counts were not stored, reconstruct them from the consumed seeds using the original engine and dependency versions, clearly labeling the exercise as retrospective rather than a new registered finding.
+
+Do not modify the original scorecard.
+
+Until that analysis exists, the appropriate wording is failure to replicate, not causal refutation.
+
+6. Nondetection is not evidence of absolute unrecordability
+BLOCKER — interpretation
+
+B2 produced 0/20 detections. That establishes an observed detection rate of zero under this particular detector and draw.
+
+It does not establish a population detection probability of zero.
+
+The one-sided 95% exact binomial upper bounds are:
+
+All B2 seeds — 0/20
+
+13.9%
+
+Event-bearing seeds — 0/8
+
+31.2%
+
+Zero-event seeds — 0/12
+
+22.1%
+
+Upper confidence bounds on the underlying detection probability, given zero observed detections.
+
+In particular, eight event-bearing seeds without a detection remain compatible with a true event-conditional detection probability as high as approximately 31% at this confidence level.
+
+The observed maximum score of 0.67τ is also a sample maximum, not a theoretical upper bound.
+
+Concrete fix: Replace "unrecordable" with:
+
+No x-axis detections were observed among 20 registered trials at the specified dosage, sample size, estimator and threshold.
+
+If the program intends to define practical unrecordability as a detection probability below 5%, it needs a larger experiment. Even with zero detections, at least 59 independent trials are required to place the one-sided 95% exact upper bound below 5%.
+
+This is the same distinction between nondetection and nonexistence that the project was originally designed to illuminate.
+
+Part II — Is QA1 sufficient?
+7. QA1 improves upon circular calibration, but does not independently validate the final frozen threshold
+BLOCKER
+
+The answer is nuanced.
+
+The split-half procedure is a genuine improvement. Applying a quantile estimated from half A to observations in half B measures something that the original in-sample FPR did not.
+
+However, the final threshold is still calculated using the combined pool:
+
+Python
+Run
+t95 = float(np.quantile(arr[fin], 0.95))
+
+Neither half is held out from this final estimate.
+
+The committed calibration table still reports:
+
+Plain text
+fpr_at_tau = 0.05
+
+for all 15 strata.
+
+That particular statistic remains circular. What has changed is that an additional cross-validation diagnostic now exists.
+
+Procedure
+
+	
+
+What it establishes
+
+
+
+
+v2.1 in-sample quantile
+
+	
+
+Target empirical tail fraction by construction
+
+
+
+
+v2.2 split-half QA1
+
+	
+
+Stability of quantile estimation across two subsets
+
+
+
+
+Frozen threshold tested on fresh nulls
+
+	
+
+Out-of-sample false-positive performance
+
+
+
+
+Independent validation with confidence bounds
+
+	
+
+Quantified uncertainty about population FPR
+
+There are two additional qualifications.
+
+First, retrying until the QA1 gate passes conditions acceptance on a favorable calibration diagnostic. This is legitimate as an exploratory engineering procedure, but passing QA1 should not subsequently be interpreted as independent confirmatory evidence.
+
+Second, the two cross-FPRs are not independent. An unusually low threshold from one half tends to correspond to a higher cross-FPR in the other direction.
+
+The attempt-1 explanation also understates sampling variability by treating the estimated threshold as fixed. A rough standard deviation accounting for both threshold estimation and evaluation at 1,000 observations per half is:
+
+2
+0.05
+(
+0.95
+)
+1000
+≈
+0.00975
+2
+1000
+0.05(0.95)
+	​
+
+	​
+
+≈0.00975
+
+rather than approximately 0.007.
+
+Recommended v3 calibration architecture:
+
+Stage 1 — Threshold fitting
+
+Independent calibration pool; estimate the 95th percentile.
+
+Stage 2 — Freeze
+
+Commit threshold values, statistic definition, seed registry and artifact hashes.
+
+Stage 3 — Independent null validation
+
+Fresh seeds never used to estimate or select the threshold.
+
+Stage 4 — Registered experimental draw
+
+Proceed only after the prespecified validation gate passes.
+
+I would use approximately 5,000 independent validation replicates per primary stratum and require prespecified binomial confidence bounds to lie within an acceptable FPR interval, with multiplicity handling across the strata.
+
+Retain QA1 as an internal stability diagnostic.
+
+B1 is already a small out-of-sample validation exercise, which is valuable. It is just insufficiently powered to certify the full calibration table.
+
+8. The B1 gate contains incorrect binomial arithmetic
+FOLLOW-UP — documentation correction
+
+The preregistration gives:
+
+𝑃
+(
+𝑋
+≥
+4
+∣
+𝑛
+=
+20
+,
+𝑝
+=
+0.05
+)
+=
+0.0007
+P(X≥4∣n=20,p=0.05)=0.0007
+
+The correct probabilities are:
+
+False-positive count
+
+	
+
+Probability of this many or more
+
+
+
+
+3
+
+	
+
+7.5484%
+
+
+
+
+4
+
+	
+
+1.5902%
+
+
+
+
+5
+
+	
+
+0.2574%
+
+The probability of passing the ≤3/20 gate under a correctly calibrated 5% detector is approximately 98.41% for a single cell.
+
+This gate is suitable for flagging gross failures, but not for verifying that FPR is close to 5%.
+
+The two B1 cells also reuse the same seed IDs. Their samples are not necessarily independent across sample sizes, so combined gate probabilities should account for that design.
+
+Part III — Is the B2b ordering signal or noise?
+9. Independent statistical analysis of the registered B2 observations
+BLOCKER — headline interpretation
+
+I extracted the 20 individual observations from the committed JSON and recalculated the group statistics.
+
+Registered B2 scores by realized event count
+
+Vertical axis: normalized x-axis log-likelihood gain, in units of 10⁻⁴ nats/sample.
+All 20 registered observations. Horizontal jitter is for visibility only.
+
+The plot reveals a more complicated pattern than the binary median ordering suggests.
+
+The three-event seed had one of the lower scores. One two-event seed also had a very low score. The largest score belonged to a one-event seed.
+
+Statistical results
+
+Statistic
+
+	
+
+Independently calculated result
+
+
+
+
+Event-bearing seeds
+
+	
+
+8
+
+
+
+
+No-event seeds
+
+	
+
+12
+
+
+
+
+Event median
+
+	
+
+8.8981 × 10⁻⁵
+
+
+
+
+No-event median
+
+	
+
+6.6569 × 10⁻⁵
+
+
+
+
+Median difference
+
+	
+
+2.2412 × 10⁻⁵
+
+
+
+
+Relative median increase
+
+	
+
+33.7%
+
+
+
+
+Mann–Whitney U
+
+	
+
+58
+
+
+
+
+One-sided exact Mann–Whitney p
+
+	
+
+0.2363
+
+
+
+
+One-sided exact median permutation p
+
+	
+
+≈ 0.2298
+
+
+
+
+Spearman correlation, event count versus score
+
+	
+
+0.0746
+
+
+
+
+Spearman p, approximate
+
+	
+
+0.7546
+
+The exact permutation test evaluates the observed median difference against all:
+
+(
+20
+8
+)
+=
+125970
+(
+8
+20
+	​
+
+)=125970
+
+possible group allocations, under the null of exchangeability between groups.
+
+The observed difference is not particularly unusual under that null.
+
+My conclusion: B2b passes its registered directional gate, but the follow-up does not establish a statistically reliable event-associated shift.
+
+It also does not establish that there is no shift. The experiment is too small to distinguish modest effects from sampling noise.
+
+Statistical power
+
+Power is not a single property of the test. It depends on the true effect size and distribution.
+
+I simulated the power of the exact one-sided Mann–Whitney test at α = 0.05, using groups of eight and twelve, under independent equal-variance normal location-shift alternatives.
+
+Power of B2's effective sample size
+
+Statistical power
+80% power target
+0%
+25%
+50%
+75%
+100%
+0.0
+0.3
+0.5
+0.8
+1.0
+1.2
+1.3
+1.5
+0.0: Statistical power 4.9%, 80% power target 80%
+0.3: Statistical power 14.8%, 80% power target 80%
+0.5: Statistical power 26.5%, 80% power target 80%
+0.8: Statistical power 49.1%, 80% power target 80%
+1.0: Statistical power 64.9%, 80% power target 80%
+1.2: Statistical power 78.6%, 80% power target 80%
+1.3: Statistical power 84.2%, 80% power target 80%
+1.5: Statistical power 92%, 80% power target 80%
+Standardized location shift on the horizontal axis. 100,000 simulated datasets per effect size; these are illustrative power calculations, not registered environment draws.
+
+The test requires a very large effect—roughly 1.2–1.3 standard deviations—to achieve 80% power at the current group sizes.
+
+A modest 0.3-standard-deviation effect has only approximately 15% power.
+
+The original B2b gate, by contrast, simply requires a positive sample median difference. Under an exchangeable continuous null, a positive ordering is expected approximately half the time.
+
+That makes the gate useful as a consistency check, but weak as evidence of a new mechanism.
+
+10. Event association and causal event attribution require different tests
+BLOCKER for causal claims
+
+The permutation and Mann–Whitney tests assess whether event-bearing and no-event realizations differ statistically.
+
+They do not isolate the causal contribution of wrapping, because the two groups also differ in their underlying latent displacement samples.
+
+I recommend a paired counterfactual experiment.
+
+Generate one latent Gaussian stream 
+𝑑
+d per seed. Construct:
+
+𝑋
+0
+=
+𝑑
+𝑥
+X
+0
+	​
+
+=d
+x
+	​
+
+𝑋
+1
+=
+𝑔
+𝐿
+(
+𝑑
+𝑥
+)
+X
+1
+	​
+
+=g
+L
+	​
+
+(d
+x
+	​
+
+)
+
+Compute the same fixed detector statistic on both:
+
+Δ
+𝑠
+=
+𝑠
+(
+𝑋
+1
+)
+−
+𝑠
+(
+𝑋
+0
+)
+Δs=s(X
+1
+	​
+
+)−s(X
+0
+	​
+
+)
+
+For zero-event seeds, the two observable streams must be exactly equal, and a deterministic estimator must return exactly the same score.
+
+For one-event seeds, their difference directly isolates the effect of that one wrapping operation on the detector.
+
+Use a paired sign test or prespecified paired location test, with effect-size confidence intervals. Analyze exactly-one-event seeds separately from multiple-event seeds.
+
+I would target at least 100 exactly-one-event realizations for this test, preferably 200 for modest effects. At 
+𝐸
+=
+1
+E=1, approximately 36.8% of unconditional streams are expected to contain exactly one event, so a fixed draw of 600 streams should yield around 221 such realizations on average.
+
+That is a much cleaner test of the proposition that one boundary event increases measurable detector evidence.
+
+Part IV — The E-claim: mathematical foundation and falsification experiment
+11. E has a stronger mathematical foundation than the current results document provides
+
+This is where I would defend the research against an adversarial reviewer.
+
+Let 
+𝑄
+Q be the unwrapped Gaussian probability law and 
+𝑃
+𝐿
+P
+L
+	​
+
+ the wrapped Gaussian probability law.
+
+For one observation, define:
+
+𝑝
+=
+𝑃
+𝑄
+(
+∣
+𝑋
+∣
+≥
+𝐿
+/
+2
+)
+p=P
+Q
+	​
+
+(∣X∣≥L/2)
+
+Outside the fundamental domain, 
+𝑃
+𝐿
+P
+L
+	​
+
+ assigns zero probability. Inside that domain, its density is the original Gaussian density plus the contributions from wrapping.
+
+It follows that:
+
+TV
+⁡
+(
+𝑃
+𝐿
+,
+𝑄
+)
+=
+𝑝
+TV(P
+L
+	​
+
+,Q)=p
+
+For 
+𝑛
+n independent observations, the total variation distance is exactly:
+
+TV
+⁡
+(
+𝑃
+𝐿
+𝑛
+,
+𝑄
+𝑛
+)
+=
+1
+−
+(
+1
+−
+𝑝
+)
+𝑛
+TV(P
+L
+n
+	​
+
+,Q
+n
+)=1−(1−p)
+n
+	​
+
+
+Using 
+𝐸
+=
+𝑛
+𝑝
+E=np, in the rare-event regime:
+
+TV
+⁡
+(
+𝑃
+𝐿
+𝑛
+,
+𝑄
+𝑛
+)
+≈
+1
+−
+𝑒
+−
+𝐸
+TV(P
+L
+n
+	​
+
+,Q
+n
+)≈1−e
+−E
+
+This establishes a genuine information-theoretic relationship between expected event dosage and distributional distinguishability.
+
+Event dosage versus theoretical distinguishability
+
+Expected event dosage
+
+0.63
+
+Total variation distance
+46.74%
+Probability of zero events
+53.26%
+Rare-event approximation for the specified wrapped-versus-unwrapped Gaussian comparison. Total variation is not the empirical detection rate of the lattice MLE.
+
+This also gives a bound on the power of any test with false-positive rate α:
+
+Power
+≤
+min
+⁡
+(
+1
+,
+𝛼
++
+TV
+⁡
+(
+𝑃
+𝐿
+𝑛
+,
+𝑄
+𝑛
+)
+)
+Power≤min(1,α+TV(P
+L
+n
+	​
+
+,Q
+n
+))
+
+At the B2 dosage of 0.6334, total variation is approximately 0.4693. A level-5% test therefore cannot exceed approximately 51.9% power for this simple model comparison.
+
+Your particular detector obtained 0/20. That is compatible with low detector power, but it is not a mathematical consequence of the total variation bound.
+
+For known 
+𝐿
+L, there is also a simple support-confinement test that achieves perfect power with a false-positive rate of approximately 
+𝑒
+−
+𝐸
+e
+−E
+. At 
+𝐸
+≥
+3
+E≥3, that false-positive rate is approximately 5% or lower.
+
+This is an oracle benchmark, not a solution to searching over unknown periods.
+
+What this actually establishes
+
+Claim
+
+	
+
+Assessment
+
+
+
+
+E governs the probability of encountering wrap events.
+
+	
+
+Mathematically established
+
+
+
+
+E approximately determines wrapped-versus-plane total variation in the rare-event regime.
+
+	
+
+Mathematically established
+
+
+
+
+Small E limits achievable statistical discrimination.
+
+	
+
+Mathematically established
+
+
+
+
+E alone determines the power of the current grid-MLE detector.
+
+	
+
+Untested
+
+
+
+
+E alone determines exact period recovery.
+
+	
+
+Untested
+
+
+
+
+E establishes metaphysical identifiability in general.
+
+	
+
+Not licensed
+
+This is potentially the most important refinement to the research program.
+
+Rather than describing E as a universal identifiability variable, I would call it the rare-event distinguishability parameter for the wrapped-versus-unwrapped Gaussian experiment.
+
+That is a precise result with a derivation, rather than a broad empirical generalization from a handful of cells.
+
+12. Increasing n absolutely can rescue detection at fixed L
+BLOCKER — headline correction
+
+The event law is:
+
+𝐸
+=
+𝑛
+⋅
+2
+Φ
+(
+−
+𝐿
+2
+𝜎
+)
+E=n⋅2Φ(−
+2σ
+L
+	​
+
+)
+
+For fixed finite 
+𝐿
+L and positive σ, the event probability is strictly positive.
+
+Therefore:
+
+lim
+⁡
+𝑛
+→
+∞
+𝐸
+=
+∞
+n→∞
+lim
+	​
+
+E=∞
+
+Increasing sample size can overcome rarity. The issue is how rapidly the required sample size grows as the boundary moves outward.
+
+At σ = 2:
+
+Boundary period L
+
+	
+
+Samples for E ≈ 1
+
+	
+
+Samples for E ≈ 5
+
+
+
+
+12
+
+	
+
+370
+
+	
+
+1,852
+
+
+
+
+16
+
+	
+
+15,787
+
+	
+
+78,936
+
+
+
+
+24
+
+	
+
+506.8 million
+
+	
+
+2.53 billion
+
+Sample complexity explorer
+
+Known σ = 2. Gaussian tail approximation.
+Boundary period L
+
+16
+
+Target expected events E
+
+5
+
+Required observations
+78,900
+
+The sample complexity grows approximately exponentially in the squared standardized boundary distance:
+
+𝑛
+∼
+𝐸
+2
+𝜋
+𝐿
+4
+𝜎
+exp
+⁡
+(
+𝐿
+2
+8
+𝜎
+2
+)
+n∼E
+2π
+	​
+
+4σ
+L
+	​
+
+exp(
+8σ
+2
+L
+2
+	​
+
+)
+
+Concrete fix: Replace the categorical claim that increasing n cannot rescue detection with the stronger and more defensible quantitative statement:
+
+At fixed sample budgets, boundary accessibility can collapse rapidly as the expected event rate decays. Maintaining a fixed expected event dosage requires sample size to increase approximately exponentially with the squared standardized boundary distance.
+
+This distinguishes practical inaccessibility from fundamental observational equivalence.
+
+Class C's blindness to 
+𝐿
+2
+L
+2
+	​
+
+ in the original H3 is an exact information restriction. The large-period EF regime is a rare-event sample-complexity restriction. They must not be treated as the same phenomenon.
+
+13. Proposed registered falsification experiment — v3 event-dosage collapse
+
+The next experiment should not merely add an intermediate cell between E = 0.63 and E = 27.
+
+That would test a transition, but not the headline assertion that E is the determining variable.
+
+Instead, hold E constant while independently varying sample size and boundary period.
+
+Protocol: V3-E — Matched-dosage falsification
+
+Primary hypothesis: Within the specified rare-event Gaussian family and with independently calibrated x-axis detection, matched E produces approximately equivalent detector power across sample sizes.
+
+Freeze σ = 2 and select L using:
+
+𝐿
+=
+2
+𝜎
+Φ
+−
+1
+(
+1
+−
+𝐸
+2
+𝑛
+)
+L=2σΦ
+−1
+(1−
+2n
+E
+	​
+
+)
+
+Target E
+
+	
+
+n = 1,000: L
+
+	
+
+n = 10,000: L
+
+	
+
+Theoretical TV, approx.
+
+
+
+
+1
+
+	
+
+13.1621
+
+	
+
+15.5624
+
+	
+
+0.6321
+
+
+
+
+3
+
+	
+
+11.8710
+
+	
+
+14.4612
+
+	
+
+0.9502
+
+
+
+
+5
+
+	
+
+11.2281
+
+	
+
+13.9230
+
+	
+
+0.9933
+
+
+
+
+10
+
+	
+
+10.3033
+
+	
+
+13.1621
+
+	
+
+0.99995
+
+Compute the full-precision L values algorithmically before the draw rather than using rounded table values.
+
+These cells also test off-grid periods, which is beneficial given the fixed absolute estimator grid.
+
+Registered design
+
+Parameter
+
+	
+
+Proposed specification
+
+
+
+
+Observer
+
+	
+
+B, prespecified x-axis statistic
+
+
+
+
+Noise
+
+	
+
+σ = 2
+
+
+
+
+Second period
+
+	
+
+L2 = 5, fixed
+
+
+
+
+Primary dosage cells
+
+	
+
+E = 1, 3, 5, 10
+
+
+
+
+Sample sizes
+
+	
+
+1,000 and 10,000
+
+
+
+
+Independent seeds
+
+	
+
+400 per cell
+
+
+
+
+Total experimental streams
+
+	
+
+3,200
+
+
+
+
+Threshold
+
+	
+
+Independently validated x-axis τ for each n
+
+
+
+
+Primary outcome
+
+	
+
+Detection probability
+
+
+
+
+Secondary outcomes
+
+	
+
+Realized event count, score, parameter recovery error, invalid fits
+
+Proposed namespace allocation:
+
+Cell
+
+	
+
+Reserved seed range
+
+
+
+
+E=1, n=1,000
+
+	
+
+400–799
+
+
+
+
+E=1, n=10,000
+
+	
+
+800–1199
+
+
+
+
+E=3, n=1,000
+
+	
+
+1200–1599
+
+
+
+
+E=3, n=10,000
+
+	
+
+1600–1999
+
+
+
+
+E=5, n=1,000
+
+	
+
+2000–2399
+
+
+
+
+E=5, n=10,000
+
+	
+
+2400–2799
+
+
+
+
+E=10, n=1,000
+
+	
+
+2800–3199
+
+
+
+
+E=10, n=10,000
+
+	
+
+3200–3599
+
+
+
+
+Paired event-attribution experiment
+
+	
+
+3600–4199
+
+This intentionally expands the proposed next namespace of 400–419. I would formally reserve the full range in the preregistration, subject to checking the complete seed registry.
+
+Do not execute these cells until all protocol definitions and calibration artifacts are frozen.
+
+Registered gate: event-dosage sufficiency
+
+For each E, define:
+
+Δ
+𝐸
+=
+𝑃
+(
+D
+E
+T
+E
+C
+T
+∣
+𝐸
+,
+𝑛
+=
+1000
+)
+−
+𝑃
+(
+D
+E
+T
+E
+C
+T
+∣
+𝐸
+,
+𝑛
+=
+10000
+)
+Δ
+E
+	​
+
+=P(DETECT∣E,n=1000)−P(DETECT∣E,n=10000)
+
+Proposed equivalence margin:
+
+∣
+Δ
+𝐸
+∣
+<
+0.15
+∣Δ
+E
+	​
+
+∣<0.15
+
+Use simultaneous confidence intervals for the four differences, with multiplicity control.
+
+Outcome
+
+	
+
+Interpretation
+
+
+
+
+All confidence intervals lie inside ±15 percentage points
+
+	
+
+Evidence for approximate E-based power collapse
+
+
+
+
+Any confidence interval lies entirely outside that margin
+
+	
+
+Evidence against the operational E-only hypothesis
+
+
+
+
+Intervals overlap the equivalence boundaries
+
+	
+
+Inconclusive
+
+The 15-percentage-point margin is a proposed practical criterion, not a mathematically derived constant. It must be justified and frozen before execution.
+
+With 400 independent seeds per cell, the worst-case standard error for a difference between two independent detection proportions is approximately 3.54 percentage points. That is substantially better suited to testing collapse than 20 seeds per cell.
+
+Also preregister a dose-response analysis across the four E levels. A reproducible reversal in detector power as E increases would challenge a simple monotonic dosage interpretation.
+
+Crucial adversarial baseline
+
+Include a known-L likelihood-ratio detector and a support-only detector alongside the current unknown-L lattice-grid MLE.
+
+This separates three possible outcomes:
+
+The information-theoretic dosage relationship holds, and the practical detector follows it.
+
+The information-theoretic relationship holds, but grid search and calibration alter practical power.
+
+Approximate dosage collapse holds for detection but not for precise parameter recovery.
+
+The second and third outcomes would be scientifically valuable even if they falsify the strongest headline claim.
+
+Part V — Code and protocol changes before v3
+14. The runner's alleged SHA gate is not actually implemented
+BLOCKER
+
+The runner prints:
+
+Python
+Run
+print("tau v2.2 loaded (sha-gate ok, QA1 all pass)...")
+
+But load_tau() checks the artifact label and looks for failed QA1 summary entries.
+
+It does not verify a calibration artifact hash. It does not verify that exactly 15 expected strata are present, unique, finite and correctly configured.
+
+An empty summary would pass its failed-entry check.
+
+The manifest records the current Git HEAD, but it does not prevent dirty working-tree modifications.
+
+Concrete fix: Validate the complete artifact schema, expected stratum set, SHA-256 digest, protocol version, code hashes and clean working-tree status. Fail closed on any mismatch.
+
+The inspected commits do support the intended chronology:
+
+40b73ce — 8:10:53 PM PST
+
+Initial v2.2 preregistration and runner.
+
+ba0f222 — 8:18:15 PM PST
+
+Failed first calibration disclosed and remedy committed.
+
+0c3aa1a — 8:25:58 PM PST
+
+Passing calibration artifact committed. This SHA appears in the registered result manifest.
+
+fe9ecf5 — 8:27:56 PM PST
+
+Registered follow-up results committed.
+
+December 8, 2026, Pacific time, converted from GitHub commit timestamps.
+
+That is good evidence of the documented sequence. It is not equivalent to a mechanically enforced one-shot protocol.
+
+15. Additional defects to resolve
+
+Priority
+
+	
+
+Finding
+
+	
+
+Required action
+
+
+
+
+BLOCKER
+
+	
+
+Runner does not enforce one-shot execution.
+
+	
+
+Reserve consumed seeds before execution and prohibit artifact overwrites.
+
+
+
+
+BLOCKER
+
+	
+
+Calibration quantiles exclude invalid fits, despite artifact wording about counting invalid fits in the denominator.
+
+	
+
+Define conditional and unconditional FPR separately and gate invalid-fit rates.
+
+
+
+
+BLOCKER
+
+	
+
+B2 converts invalid scores to negative infinity for group summaries.
+
+	
+
+Report invalid fits separately and freeze their treatment in hypothesis scoring.
+
+
+
+
+BLOCKER
+
+	
+
+Calibration uses plane environments for all applicable observer classes.
+
+	
+
+Limit those thresholds to plane rejection; add bounded alternative nulls before claiming lattice-specific identification.
+
+
+
+
+BLOCKER
+
+	
+
+B2a allows one zero-event detection regardless of the realized number of zero-event seeds.
+
+	
+
+Define a conditional detection probability and confidence-bound criterion.
+
+
+
+
+FOLLOW-UP
+
+	
+
+B1 records aggregate counts but not individual scores.
+
+	
+
+Store per-seed scores to enable future threshold-forensic analysis without rerunning consumed seeds.
+
+
+
+
+FOLLOW-UP
+
+	
+
+B3's saturation control has no formal gate.
+
+	
+
+Freeze a positive-control power requirement if it is necessary for interpreting negative cells.
+
+
+
+
+FOLLOW-UP
+
+	
+
+The results document contains inconsistent event-law notation and B3 dosage rounding.
+
+	
+
+Generate law predictions directly from code in reports.
+
+None of these changes should retroactively alter v2.2's registered scorecard.
+
+Final reviewer verdict
+What survives round 2
+
+Finding
+
+	
+
+Reviewer assessment
+
+
+
+
+v2.2 B1, B2a and B2b passed their frozen gates
+
+	
+
+Supported
+
+
+
+
+B3 produced 20/20 detections
+
+	
+
+Supported
+
+
+
+
+The expected-event law is consistent with observed counts
+
+	
+
+Supported
+
+
+
+
+QA1 improves calibration diagnostics
+
+	
+
+Supported, with qualifications
+
+
+
+
+Event dosage controls theoretical distinguishability
+
+	
+
+Supported by mathematical derivation
+
+
+
+
+One wrap event measurably raises evidence
+
+	
+
+Not established statistically
+
+
+
+
+Earlier detections were proven threshold artifacts
+
+	
+
+Not established
+
+
+
+
+Large-period structure is intrinsically unrecordable
+
+	
+
+Overstated
+
+
+
+
+E is the sole practical identifiability variable
+
+	
+
+Requires falsification experiment
+
+Recommended replacement for the consolidated finding
+Writing
+Consolidated finding — revised after external adversarial review
+
+The expected boundary-event dosage, E = n·2Φ(−L/2σ), governs the probability that an unwrapped Gaussian displacement stream encounters the boundary of the accessible cell.
+
+For the specified wrapped-versus-unwrapped Gaussian models, the total variation distance between their n-sample observation laws is exactly 1−(1−p)ⁿ, where p is the per-observation boundary-event probability. In the rare-event regime, this converges approximately to 1−exp(−E). Consequently, E provides a mathematically justified measure of distributional distinguishability within this experimental family.
+
+The registered v2.2 follow-up produced 0/20 x-axis detections at E≈0.63 and 20/20 detections at E≈27. Eight of the twenty low-dosage realizations contained genuine wrap events, comprising twelve events in total. The event-bearing group exhibited a higher median detector score, satisfying the registered directional gate, but independent statistical review does not establish a reliable event-associated effect.
+
+The earlier v2.1 detections were not replicated. Their attribution to threshold estimation noise remains a hypothesis rather than an established causal finding.
+
+These observations motivate a preregistered matched-dosage experiment to test whether E is sufficient to predict practical detector power across sample sizes and boundary periods. Neither finite-sample nondetection nor estimator failure establishes absolute non-identifiability.
+
+Pre-v3 acceptance checklist
+
+Round 2 remediation
+
+0/10
+
+Correct the 12/20 versus 8/20 event-bearing count
+Disclose calibration seed-range overlap
+Separate single-axis and maximum-axis thresholds
+Validate frozen thresholds on fresh independent nulls
+Replace zero-event implies zero-evidence claim
+Withdraw confirmed threshold-artifact attribution
+Add paired wrap-event counterfactual experiment
+Preregister matched-E falsification cells and margins
+Implement actual artifact SHA and one-shot execution gates
+Freeze all v3 code, calibration and seed manifests
+Copy reviewer checklist
+Implications for the larger computational metaphysics program
+
+The distinction emerging from this research is potentially more significant than the original headline:
+
+Epistemic limitation
+
+	
+
+Nature of limitation
+
+
+
+
+Exact observational equivalence
+
+	
+
+Information is absent from the interface.
+
+
+
+
+Rare-event inaccessibility
+
+	
+
+Information is available but expensive to obtain.
+
+
+
+
+Estimator limitation
+
+	
+
+Information is present but the inference machinery fails to exploit it.
+
+
+
+
+Statistical uncertainty
+
+	
+
+Available evidence is insufficient for a confident conclusion.
+
+
+
+
+Generative underdetermination
+
+	
+
+Different mechanisms can explain the same observations.
+
+These are five genuinely different epistemological conditions.
+
+The project becomes stronger by distinguishing them rather than treating all forms of nondetection as evidence of an inaccessible form.
+
+My recommendation is to retain E as a central research variable, but ground it in the total variation result and subject its detector-level sufficiency to the matched-dosage falsification experiment. That would give this research a considerably stronger mathematical foundation than the current event-ordering argument.
+
+Review limitations: I inspected the requested files and commits, along with the two supporting v2.2 JSON artifacts. I independently calculated the permutation tests, rank tests, binomial probabilities, confidence bounds and illustrative statistical power. I did not consume any registered seeds, rerun the environment experiments, inspect the full historical v2.1 dataset, or modify the repository. The proposed v3 seed allocations, sample sizes and equivalence margins are reviewer recommendations, not adopted protocol decisions.
+
