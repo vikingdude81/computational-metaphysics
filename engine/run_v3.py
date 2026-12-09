@@ -129,12 +129,18 @@ def gate_G2(rows_by_cell):
     res = {}
     for n in (1000, 10000):
         for arm in ("detect_x", "detect_lr", "detect_sup"):
-            vals = [np.mean([r[arm] for r in rows_by_cell[f"E{E}|n{n}"] if r[arm] is not None])
-                    for E in (1, 3, 5, 10)]
-            na = [E for E in (1, 3, 5, 10)
-                  if all(r[arm] is None for r in rows_by_cell[f"E{E}|n{n}"])]
-            defined = [v for v in vals if v is not None]
-            mono = all(b >= a - 1e-12 for a, b in zip(defined, defined[1:]))
+            vals = []
+            na = []
+            for E in (1, 3, 5, 10):
+                defined_r = [r[arm] for r in rows_by_cell[f"E{E}|n{n}"]
+                             if r[arm] is not None]
+                if defined_r:
+                    vals.append(float(np.mean(defined_r)))
+                else:
+                    vals.append(None)
+                    na.append(E)
+            dv = [v for v in vals if v is not None]
+            mono = all(b >= a - 1e-12 for a, b in zip(dv, dv[1:]))
             res[f"{arm}|n{n}"] = dict(rates=vals, na_cells=na,
                                       monotone_nondecreasing=mono)
     return res

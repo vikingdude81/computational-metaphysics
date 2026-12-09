@@ -40,6 +40,12 @@
    "name": "calib-v3-fit-attempt2",
    "lo": 990000,
    "hi": 999999,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v3-fit-attempt3",
+   "lo": 1010000,
+   "hi": 1019999,
    "status": "reserved"
   }
  ]
