@@ -99,6 +99,17 @@ CONDITIONAL on valid fit; null invalid-fit rate recorded and GATED at ≤1%
 > (iii) VAL [0.03,0.07]-contains-0.05 rule applies to primary arms τ_x, τ_S;
 > LR strata (where defined) gate on validity as level tests: empirical
 > unconditional FPR ≤ 0.05 (size is structurally 0.05·e^{−E}, conservative).
+>
+> AMENDMENT 3 (2026-12-09, before attempt-3): attempt 2 (ns 990000–999999)
+> likewise completed its fit pool then crashed on an unguarded empty-list
+> quantile inside cond_q95 (fix landed after the pool generated); those seeds
+> are marked consumed, none reused. Attempt-3 fit ns = 1010000–1019999;
+> validation ns unchanged 1000000–1009999. A QA dry-run of the corrected
+> pipeline (QA namespace 800000+, small pools, non-registered artifact)
+> completed end-to-end and structurally confirms amendment 2's prediction:
+> valid null replicates per LR cell ≈ reps·e^{−E} (E=3 @400: predicted 20,
+> observed 21; E=10: ~0). QA artifact retained as
+> results/calibration_tau_v3_QA*.json (label '-QA', not a registered result).
 
 Stage 2 freeze: commit τ artifact (label NULL-CALIBRATION-v3) with SHA-256,
 full schema validation: exact expected stratum set, finite values, correct
@@ -175,8 +186,8 @@ the scientifically valuable middle outcome flagged by the reviewer.
 
 selftest 0–9; pilot 0–4; VOID v2 100–119; v2.1 200–219 (consumed);
 v2.2 follow-up 300–319 (consumed); calib v2.1 ≥900000; calib v2.2
-901000–976999 (overlap disclosed); **v3 calib-fit attempt-1 980000–989999
-(consumed, crashed post-pool — amendment 2); v3 fit 990000–999999; v3
-validation 1000000–1009999; v3 dose 400–3599; v3 paired 3600–4199**
-(reserved here).
+901000–976999 (overlap disclosed); **v3 calib-fit attempts 1–2 980000–999999
+(consumed, crashed post-pool — amendments 2–3); v3 fit attempt-3
+1010000–1019999; v3 validation 1000000–1009999; v3 dose 400–3599; v3 paired
+3600–4199** (reserved here).
 QA/smoke 800000+ only, never registered statistics.
