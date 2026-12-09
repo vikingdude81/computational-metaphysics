@@ -73,33 +73,34 @@ def estimate_2d(stream, sigma, grid):
     return Lx, Ly, llx, lly
 
 
+def axis_stat(col, sigma, grid):
+    """Per-axis detection statistic s_j = (max valid lattice ll - unwrapped ll)/n.
+    None if no valid candidate (INVALID_FIT at axis level)."""
+    ll = axis_ll_surface(col, sigma, grid)
+    valid = np.isfinite(ll)
+    if not valid.any():
+        return None
+    return (ll[valid].max() - unwrapped_loglik(col, sigma)) / len(col)
+
+
 def detection(stream, sigma, grid, tau):
-    """v2 statistical detection.
+    """v2.1 statistical detection — PER-AXIS [boundary-map probe, 2026-12-08].
 
-    s = sum over axes of (max valid lattice-model ll - unwrapped null ll) / n.
-    tau: null-calibrated threshold for this (class, n, sigma) stratum.
+    v2 summed s across axes: a strongly-wrapped axis (e.g. L2=5) saturated the
+    sum and masked the identification under test on the other axis. Every axis
+    now gets its own s_j compared to the same per-stratum tau.
 
-    Returns (s or None, status):
-      status 'DETECT'        s is finite and >= tau
-      status 'NO_STRUCTURE'  s is finite and <  tau
-      status 'INVALID_FIT'   no valid lattice candidate on any axis -> reported,
-                             never a silent null pass [obj 5].
+    Returns (s_list or None, status):
+      status 'DETECT'        any axis s_j >= tau
+      status 'NO_STRUCTURE'  all axis s_j finite and <  tau
+      status 'INVALID_FIT'   no valid lattice candidate on any axis [obj 5].
     """
-    n = len(stream)
-    cols = [stream[:, j] for j in range(stream.shape[1])]
-    total = 0.0
-    any_valid = False
-    for c in cols:
-        ll = axis_ll_surface(c, sigma, grid)
-        valid = np.isfinite(ll)
-        if not valid.any():
-            continue
-        any_valid = True
-        total += ll[valid].max() - unwrapped_loglik(c, sigma)
-    if not any_valid:
+    stats = [axis_stat(stream[:, j], sigma, grid) for j in range(stream.shape[1])]
+    if all(v is None for v in stats):
         return None, "INVALID_FIT"
-    s = total / n
-    return s, ("DETECT" if s >= tau else "NO_STRUCTURE")
+    ok = [v for v in stats if v is not None]
+    s = max(ok)
+    return stats, ("DETECT" if s >= tau else "NO_STRUCTURE")
 
 
 def signed_compare(x, La, Lb, sigma):

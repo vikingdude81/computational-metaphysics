@@ -1,4 +1,4 @@
-"""REGISTERED RUN — PREREG v2 (docs/PREREG_v2_AMENDMENT.md). One draw of seeds 100-119.
+"""REGISTERED RUN — PREREG v2.1 (docs/PREREG_v2_AMENDMENT.md §7). One draw of seeds 200-219.
 
 REFUSES to start unless results/calibration_tau.json exists (thresholds frozen
 before any registered seed [obj 6, 16]). Every artifact carries the protocol
@@ -22,17 +22,24 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import env as env_mod
 import observers as obs_mod
 from env import observer_stream
-from observers import (estimate_1d, estimate_2d, detection, signed_compare,
-                       max_abs_L, radius_L)
+from observers import (estimate_1d, estimate_2d, detection, axis_stat,
+                       signed_compare, max_abs_L, radius_L)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 GRID = np.exp(np.linspace(np.log(1.0), np.log(32.0), 40))
 SIGMA = 2.0
-SEEDS = list(range(100, 120))          # registered namespace [obj 16]
+SEEDS = list(range(200, 220))          # registered namespace (v2.1: 100-119 declared
+                                       # VOID — partial draw under the replaced
+                                       # summed statistic; never written as artifact)
 L_GRID = [1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0, 16.0, 24.0]
-OK_CELL = [L for L in L_GRID if SIGMA / L <= 0.5]      # H1 condition cells
-FAIL_CELL = [L for L in L_GRID if SIGMA / L > 0.5]     # pre-registered expected-fail probes
+# v2.1 direction fix [boundary-map probe, namespace 800000, 2026-12-08]:
+# the identifiability boundary is at the FINE end (large L1 relative to sigma:
+# wrap events rare -> structure unobservable), NOT the coarse end as v2 stated.
+# v2 registered draw was aborted mid-H1 when this was caught; no artifact was
+# written and no gate was computed from it (disclosed in PREREG v2.1 section).
+OK_CELL = [L for L in L_GRID if SIGMA / L >= 0.15]      # H1 condition cells
+FAIL_CELL = [L for L in L_GRID if SIGMA / L < 0.15]     # pre-registered expected-fail probes
 NS = [1000, 10000]
 REL_TOL = 0.05
 
@@ -84,21 +91,27 @@ def main():
                 sb, stB = detection(b, SIGMA, GRID, T("B", n))
                 detB += stB == "DETECT"
                 invB += stB == "INVALID_FIT"
+                # v2.1: explicit x-axis detection (stream-max statistic can be
+                # carried by the strongly-wrapped y axis; the L1 claim needs
+                # its own axis counted, conservatively vs stream tau)
+                detBx += (axis_stat(b[:, 0], SIGMA, GRID) or -9) >= T("B", n)
                 c = observer_stream("torus", L1, 5.0, SIGMA, n, "C", s)
                 Lcx, _ = estimate_1d(c[:, 0], SIGMA, GRID)
                 if Lcx is not None:
                     cx.append(abs(Lcx - L1) / L1)
                 sc, stC = detection(c, SIGMA, GRID, T("C", n))
                 detC += stC == "DETECT"
+                detCx += (axis_stat(c[:, 0], SIGMA, GRID) or -9) >= T("C", n)
             r = dict(L1=L1, n=n, sigma_over_L=SIGMA / L1,
                      B_errx=float(np.median(bx)) if bx else None,
                      B_erry=float(np.median(by)) if by else None,
                      C_errx=float(np.median(cx)) if cx else None,
-                     B_det=detB, C_det=detC, invalid=invB,
+                     B_det=detB, C_det=detC, B_detx=detBx, C_detx=detCx,
+                     invalid=invB,
                      tauB=T("B", n), tauC=T("C", n))
             rows.append(r)
             print(f"H1 L1={L1:<5} n={n:<6} Bx={r['B_errx']} By={r['B_erry']} "
-                  f"Cx={r['C_errx']} detB={detB}/20 detC={detC}/20")
+                  f"Cx={r['C_errx']} detB={detB}/20 detBx={detBx}/20 detC={detC}/20")
 
     # ---- H2 spurious y-id invariance [obj 11] ---------------------------------
     L2s = [2.0, 3.0, 4.0, 6.0, 8.0, 12.0, 16.0]
@@ -190,7 +203,7 @@ def main():
                          maxabs_err_med=float(np.median(ma_err))))
     print("CTRL:", ctrl)
 
-    out = dict(label="REGISTERED-PREREG-v2", drawn="ONCE — seeds 100-119",
+    out = dict(label="REGISTERED-PREREG-v2.1", drawn="ONCE — seeds 200-219 (100-119 VOID, see PREREG v2.1)",
                generated=datetime.datetime.now().isoformat(timespec="seconds"),
                manifest=manifest(), calibration_sha=sha(cal_path),
                h1_h2_grid=rows, h3=h3, h4=h4, controls=ctrl)

@@ -48,12 +48,13 @@ def main():
             for r in range(R):
                 st = null_stream(oclass, n, idx)
                 idx += 1
-                s, status = detection(st, SIGMA, GRID, 0.10)  # tau arg unused; status recorded
+                stats_list, status = detection(st, SIGMA, GRID, 0.10)  # tau arg unused; status recorded
                 if status == "INVALID_FIT":
                     invalid += 1
                     s_vals.append(-np.inf)
                 else:
-                    s_vals.append(s)
+                    # v2.1 statistic = max over axes (matches detection() rule)
+                    s_vals.append(max(stats_list))
             arr = np.array(s_vals)
             fin = np.isfinite(arr)
             t95 = float(np.quantile(arr[fin], 0.95))

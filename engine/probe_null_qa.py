@@ -16,6 +16,6 @@ for cls, kind in (("B", "plane"), ("D3", "torus")):
         for s in range(800000, 800100):
             st = observer_stream(kind, 4.0, 4.0, 2.0, n, cls, s)
             s_val, status = detection(st, 2.0, GRID, tau)
-            s_all.append(s_val)
+            s_all.append(max(s_val) if isinstance(s_val, list) else s_val)  # v2.1 stream-max
             fp += status == "DETECT"
         print(f"{cls}/{kind} n={n:<6} tau={tau:.5f} FP={fp}/100 s_med={np.median(s_all):.5f} s_p95={np.percentile(s_all,95):.5f}")

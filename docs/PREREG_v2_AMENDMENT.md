@@ -96,3 +96,63 @@ Every registered-run artifact JSON must record: git commit SHA, SHA-256 of
 numpy/scipy/python versions, grid spec, seed list, tau table used.
 `run_registered.py` refuses to start if the calibration file is absent or newer
 than the script hashes pinned in it.
+
+---
+
+## 7. PREREG v2.1 — mid-flight protocol correction (2026-12-08, same day)
+
+**Disclosure (obj 16 discipline).** After §4 was frozen, the first registered
+draw (seeds 100–119) was started and ran to 7/18 H1 grid cells. Its stdout was
+observed; no artifact JSON was written, no gate was evaluated, and the draw was
+killed when a protocol flaw became visible in that stdout. That draw is declared
+**VOID**; seeds 100–119 are retired. The registered draw below uses a fresh
+namespace. The flaw was diagnosed with an independent machinery-QA probe in the
+800000+ namespace only; no gate or threshold in this section is set from the
+void draw's numbers.
+
+### 7.1 Flaw A — summed detection statistic masked the axis under test
+v2's `s` summed the per-axis log-likelihood advantage over both axes. In H1/H2
+cells the y axis (L2 = 5.0, σ/L = 0.4) is always strongly detectable, so the
+stream-level statistic fired 20/20 regardless of the x-axis (L1) identifiability
+being tested. **Fix (statistic v2.1):** per-axis statistics `s_x, s_y`; stream
+statistic = max over axes; τ re-calibrated under the max statistic (same
+calibration seeds/replicate counts; new table committed, old table superseded).
+Registered H1 rows additionally report explicit x-axis detection counts
+(`B_detx`, `C_detx`) conservatively against the stream τ.
+
+### 7.2 Flaw B — the identifiability boundary direction was inverted
+v2 registered cells with σ/L > 0.5 (L1 ∈ {1,2,3}) as expected-to-fail. Physics
+says the opposite: with σ/L ≥ 2 the wrapped density is strongly non-Gaussian
+(s ≈ 1.6 nats/sample) and trivially identifiable; failure lives at the **fine
+end** (large L1, wrap events rare). Boundary map (QA probe, namespace 800000,
+exploratory, x axis): σ/L ≥ 0.25 → s_x ≥ 0.033 ≫ τ, detection 10/10;
+σ/L = 0.167 (L1=12) → marginal (5/10 at n=1000, 10/10 at n=10000);
+σ/L ≤ 0.125 (L1 ≥ 16) → s_x ≈ null level, detection 0–1/10 at both n; recovery
+rel-err rises 0.0098 (L1=12) → 0.11–0.41 (L1=16–24) → 0.50–0.56 (L1=32).
+Mechanism: expected observed wrap events n·2Φ(−L1/2σ) must be O(1) for the
+lattice to be observable at all. This yields a **quantitative boundary
+prediction, registered here**: x-axis detection fraction tracks
+n·2Φ(−L1/2σ) ≳ 1; no amount of n rescues identification once
+2Φ(−L1/2σ) ≈ 0 at the sample level (L1=24, σ=2: ~2e-9 per sample).
+
+### 7.3 Frozen changes governing the registered draw (supersedes §3–§4 as stated)
+- Registered seeds: **200–219**, one draw. Seeds 100–119 retired/VOID.
+- Statistic: v2.1 per-axis + stream max; τ table regenerated from the same
+  frozen calibration seeds (900000+); H4a ≤ 2/10 and H4c ≤ 2/20 gates unchanged
+  (same binomial logic).
+- H1 condition cells: σ/L ≥ 0.15 (L1 ∈ {1,…,12}); accept if B x-axis recovery
+  median rel-err ≤ 5% in ≥ 90% of (cell, n) strata AND B_detx ≥ 18/20 for
+  σ/L ≥ 0.25 strata.
+- H1 expected-fail cells: σ/L ≤ 0.125 (L1 ∈ {16, 24}); accept the boundary claim
+  if B_detx ≤ 2/20 (calibrated FPR tolerance) AND recovery median rel-err ≥ 10%
+  in every such stratum.
+- Boundary cell L1 = 12 (σ/L ≈ 0.167) is reported, not gated: predicted
+  n-dependence (n=1000 marginal, n=10000 detected) is a prospective test of the
+  wrap-event law.
+- All other §4 gates unchanged.
+
+### 7.4 Post-v2.1 verification (pre-draw, frozen)
+Selftest v2.1: 12/12 (local; 4070Ti mirror pending at time of writing — mirror
+must pass before the registered draw starts, logged in commit history).
+Null-QA probe (800000–800099, stream-max statistic): FP 4–8/100 per stratum,
+s_p95 matching τ to 3 significant figures — τ sound under the new statistic.
