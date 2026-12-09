@@ -61,7 +61,8 @@ is scheduled before any future n=10000 registered claim.
 2. §7.4 required the 4070Ti selftest mirror before the draw; it was **not run** before this
    draw (local 12/12 only). Deviation from own frozen verification step; results unaffected
    mechanically (same seeds/numpy give deterministic streams; mirror run on the artifact
-   script now pending, results recorded when done).
+   script now pending, results recorded when done). **Closed post-draw 2026-12-08:** mirror
+   synced to `88d2ca4` on the 4070Ti and selftest v2.1 passed **12/12** there.
 3. Grid-boundary artifact: at L1=1.0 med errBx = 0.000 exactly because GRID starts at 1.0 =
    true L (argmax pin). Coarse-end "identification" at L1∈{1,2} is genuine in statistic s
    (s≈1.6 nats/sample per boundary map) but the error figures there are partly a grid artifact.
