@@ -22,9 +22,10 @@ from v3_common import (SIGMA, GRID_NAME, L_of, wilson_ci, reserve,
                        mark_consumed, write_new)
 import statistics as _st
 
-FIT_NS, VAL_NS = 1010000, 1000000  # attempt 3 fit (amendment 3); val as planned
-REPS_FIT = {1000: 6000, 10000: 4000}     # amended PREREG v3 Part A
-VAL_R = {1000: 5000, 10000: 5000}
+FIT_NS, VAL_NS = 1020000, 1040000  # attempt 4 (amendment 4; attempts 1-3 consumed)
+REPS_FIT = {1000: 10000, 10000: 6000}   # amendment 4: raised R
+VAL_R = {1000: 10000, 10000: 8000}      # amendment 4: raised R
+ATTEMPT = 4
 QA = bool(os.environ.get("V3_QA_MODE"))   # QA: ns 800000+, no registry, scratch artifact
 if QA:
     FIT_NS, VAL_NS = 800000, 810000
@@ -77,9 +78,11 @@ def cond_q95(rows, n, key):
 
 def main():
     if not QA:
-        mark_consumed("calib-v3-fit")      # attempt-1 pool consumed (amendment 2)
-        mark_consumed("calib-v3-fit-attempt2")  # attempt-2 pool consumed (amendment 3)
-        reserve("calib-v3-fit-attempt3", FIT_NS, FIT_NS + sum(REPS_FIT.values()) - 1)
+        mark_consumed("calib-v3-fit")           # attempt-1 (amendment 2)
+        mark_consumed("calib-v3-fit-attempt2")  # attempt-2 (amendment 3)
+        mark_consumed("calib-v3-fit-attempt3")  # attempt-3 (amendment 4)
+        mark_consumed("calib-v3-validation")    # attempt-3 val pool
+        reserve("calib-v3-fit-attempt4", FIT_NS, FIT_NS + sum(REPS_FIT.values()) - 1)
     fit = pool(FIT_NS, REPS_FIT, "fit")
 
     tau, strat = {}, []
@@ -126,14 +129,16 @@ def main():
                validation=dict(namespace=f"{VAL_NS}-{VAL_NS+sum(VAL_R.values())-1}",
                                status="PENDING"))
     path = os.path.join(HERE, "..", "results",
-                        "calibration_tau_v3_QA.json" if QA else "calibration_tau_v3.json")
+                        "calibration_tau_v3_QA.json" if QA else
+                        f"calibration_tau_v3_attempt{ATTEMPT}.json")
     write_new(path, out)
     if not QA:
-        mark_consumed("calib-v3-fit-attempt3")
+        mark_consumed(f"calib-v3-fit-attempt{ATTEMPT}")
 
     # ---- Stage 3: independent validation gate VAL (fresh seeds) ----
     if not QA:
-        reserve("calib-v3-validation", VAL_NS, VAL_NS + sum(VAL_R.values()) - 1)
+        reserve(f"calib-v3-validation-attempt{ATTEMPT}", VAL_NS,
+                VAL_NS + sum(VAL_R.values()) - 1)
     val = pool(VAL_NS, VAL_R, "val")
     results, all_pass = [], True
     for key, t in tau.items():
@@ -165,7 +170,7 @@ def main():
         strata=results, verdict="PASS" if all_pass else "FAIL",
         qa1_x_fpr_diag=qa1)
     if not QA:
-        mark_consumed("calib-v3-validation")
+        mark_consumed(f"calib-v3-validation-attempt{ATTEMPT}")
     write_new(path.replace(".json", "_validated.json"), out)
     print("VAL VERDICT:", "PASS" if all_pass else "FAIL",
           "(QA informational)" if QA else "")

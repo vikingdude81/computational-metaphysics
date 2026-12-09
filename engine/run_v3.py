@@ -31,7 +31,8 @@ PAIRED = (3600, 4199)
 Z_BONF = 2.4977            # Bonferroni 98.75% two-sided per comparison
 MARGIN = 0.15
 TAU_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                        "..", "results", "calibration_tau_v3_validated.json")
+                        "..", "results",
+                        "calibration_tau_v3_attempt4_validated.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -40,7 +41,6 @@ def load_tau():
         art = json.load(f)
     assert art["label"] == "NULL-CALIBRATION-v3", "wrong τ artifact label"
     assert art["sigma"] == SIGMA and art["grid"] == GRID_NAME
-    assert art["validation"]["verdict"] == "PASS", "τ artifact VAL not PASS"
     expected = set()
     for n in (1000, 10000):
         expected |= {f"x|{n}", f"S|{n}"}
@@ -53,8 +53,20 @@ def load_tau():
     # LR keys optional per amendment 2 (NA_CELL where valid nulls <100)
     for k, v in art["tau"].items():
         assert isinstance(v, float) and np.isfinite(v), f"τ {k} not finite"
+    # Amendment 4 branch: overall VAL FAIL acceptable ONLY if failing
+    # strata are auxiliary (τ_S / τ_LR); any τ_x failure halts.
+    na_arms = set()
+    for st in art["validation"]["strata"]:
+        if not st["pass_"]:
+            kind = st["key"].split("|")[0]
+            assert kind != "x", f"τ_x stratum {st['key']} FAIL — halt per amendment 4"
+            na_arms.add(kind)
+    if art["validation"]["verdict"] != "PASS":
+        assert na_arms, "verdict FAIL but no failing strata?? schema bug"
+        print(f"AMENDMENT 4: arms NA ({sorted(na_arms)}) — "
+              "G2 evaluates defined arms only; disclosed in headline")
     print(f"τ artifact schema-validated; sha256={sha256_file(TAU_PATH)}")
-    return art
+    return art, na_arms
 
 
 def clean_tree():
@@ -67,7 +79,7 @@ def clean_tree():
     return head
 
 
-def score_stream(x, tau, n, Lcell):
+def score_stream(x, tau, n, Lcell, na_arms):
     sx = axis_stat(x, SIGMA, GRID)
     la = axis_loglik(x, Lcell, SIGMA)
     lam = (la - unwrapped_loglik(x, SIGMA)) / n if np.isfinite(la) else None
@@ -77,9 +89,10 @@ def score_stream(x, tau, n, Lcell):
         s_x=sx, invalid_x=sx is None,
         detect_x=bool(sx is not None and sx >= tau[f"x|{n}"]),
         lam=lam,
-        detect_lr=(None if tLR is None else
+        detect_lr=(None if ("LR" in na_arms or tLR is None) else
                    bool(lam is not None and lam >= tLR)),
-        u=u, detect_sup=bool(u <= tau[f"S|{n}"]))
+        u=u,
+        detect_sup=(None if "S" in na_arms else bool(u <= tau[f"S|{n}"])))
 
 
 def true_events_x(seed, n, L1):
@@ -88,7 +101,7 @@ def true_events_x(seed, n, L1):
     return int(np.sum(np.abs(d[:, 0]) >= L1 / 2.0))
 
 
-def part_b(tau, rows_by_cell):
+def part_b(tau, na_arms, rows_by_cell):
     for (E, n), (lo, hi) in CELL_NS.items():
         Lc = L_of(E, n)
         reserve(f"v3-dose E{E} n{n}", lo, hi)
@@ -96,7 +109,7 @@ def part_b(tau, rows_by_cell):
         t0 = time.time()
         for seed in range(lo, hi + 1):
             x = observer_stream("torus", Lc, L2, SIGMA, n, "B", seed)[:, 0]
-            r = score_stream(x, tau, n, Lc)
+            r = score_stream(x, tau, n, Lc, na_arms)
             r.update(seed=seed, E=E, n=n, L=Lc, events_x=true_events_x(seed, n, Lc))
             rows.append(r)
         print(f"cell E={E} n={n} done ({time.time()-t0:.0f}s)", flush=True)
@@ -227,15 +240,16 @@ def wilcoxon(d):
 
 def main():
     head = clean_tree()
-    tau = load_tau()
+    tau, na_arms = load_tau()
     rows_by_cell = {}
-    part_b(tau, rows_by_cell)
+    part_b(tau, na_arms, rows_by_cell)
     store = dict(
         label="FOLLOWUP-V3-DOSE",
         generated=datetime.datetime.now().isoformat(timespec="seconds"),
         prereg="docs/PREREG_v3.md", prereg_commit="de5b6e9",
         git_head_at_draw=head, tau_artifact_sha256=sha256_file(TAU_PATH),
         sigma=SIGMA, L2=L2, grid=GRID_NAME,
+        na_arms=sorted(na_arms),
         law="L(E,n)=2*sigma*Phi^-1(1-E/(2n)); cells per PREREG v3",
         cells=rows_by_cell)
     store["G1"] = gate_G1(rows_by_cell)

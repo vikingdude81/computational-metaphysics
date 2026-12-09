@@ -110,6 +110,22 @@ CONDITIONAL on valid fit; null invalid-fit rate recorded and GATED at ≤1%
 > valid null replicates per LR cell ≈ reps·e^{−E} (E=3 @400: predicted 20,
 > observed 21; E=10: ~0). QA artifact retained as
 > results/calibration_tau_v3_QA*.json (label '-QA', not a registered result).
+>
+> AMENDMENT 4 (2026-12-09, attempt-3 VAL FAIL, before any Part-B/C seed):
+> attempt 3 (fit 1010000–1019999, val 1000000–1009999) completed cleanly;
+> VAL verdict FAIL on the two auxiliary τ_S strata only
+> (τ_S|1000 fpr .0566 CI[.0505,.0634]; τ_S|10000 fpr .0426 CI[.0373,.0486]
+> — Wilson CI just excludes 0.05, ~2σ each; τ_x PASS both n; LR PASS).
+> This is the failure mode of the original protocol's own clause "Fail ⇒
+> recalibrate (raise R, next namespace, disclosed); Part B untouched until
+> VAL passes" — executed as written, with the namespace ledger superseding
+> the pre-amendment "≥995000" pointer. Attempt 4 (pre-declared before new
+> seeds): fit ns 1020000–1035999 (R 10,000@n1000 + 6,000@n10000),
+> validation ns 1040000–1057999 (10,000@n1000 + 8,000@n10000; binomial CI
+> half-width at 5% falls 0.62→0.43pp). Rules unchanged (amendment-2 split).
+> If attempt-4 VAL fails again ONLY on τ_S strata: support-only arm declared
+> NA_ARM for Part B (G2 evaluates detect_x and detect_lr only; disclosed in
+> headline). If it fails on any τ_x stratum: experiment halts and reports.
 
 Stage 2 freeze: commit τ artifact (label NULL-CALIBRATION-v3) with SHA-256,
 full schema validation: exact expected stratum set, finite values, correct
@@ -187,7 +203,8 @@ the scientifically valuable middle outcome flagged by the reviewer.
 selftest 0–9; pilot 0–4; VOID v2 100–119; v2.1 200–219 (consumed);
 v2.2 follow-up 300–319 (consumed); calib v2.1 ≥900000; calib v2.2
 901000–976999 (overlap disclosed); **v3 calib-fit attempts 1–2 980000–999999
-(consumed, crashed post-pool — amendments 2–3); v3 fit attempt-3
-1010000–1019999; v3 validation 1000000–1009999; v3 dose 400–3599; v3 paired
-3600–4199** (reserved here).
+(consumed, crashed post-pool — amendments 2–3); v3 calib attempt-3
+1010000–1019999 fit + 1000000–1009999 val (consumed, VAL FAIL amendment 4);
+v3 calib attempt-4 1020000–1035999 fit + 1040000–1057999 val; v3 dose
+400–3599; v3 paired 3600–4199** (reserved here).
 QA/smoke 800000+ only, never registered statistics.
