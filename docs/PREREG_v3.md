@@ -60,8 +60,10 @@ L̂x recovery error (MLE arm), invalid-fit status per arm.
 Machine-readable registry: results/seed_registry.json lists every consumed
 seed range ever used; runner ASSERTS no collision before drawing and records
 consumed ranges. Ranges 900000–979999 are consumed by v2.1/v2.2 (including
-the disclosed overlap, ERRATA E2). New v3 fit namespace: **980000–989999**.
-New v3 independent-validation namespace: **990000–999999** (amended, see note).
+the disclosed overlap, ERRATA E2). New v3 fit namespace: **990000–999999**
+(attempt 2 — see amendment 2; attempt 1 namespace 980000–989999 consumed by
+a crashed run, disclosed below).
+New v3 independent-validation namespace: **1000000–1009999** (amended).
 
 Stage 1 fit: null streams = class-B plane environments (x column iid N(0,2));
 REPS: n=1,000: 6,000; n=10,000: 4,000 per statistic. τ = 95th percentile
@@ -78,6 +80,25 @@ CONDITIONAL on valid fit; null invalid-fit rate recorded and GATED at ≤1%
 > shared across strata). τ quantile SE at R=4,000 ≈ 0.007 — adequate.
 > No seed consumed at time of amendment; this note + corrected numbers are
 > committed before calibration code executes.
+>
+> AMENDMENT 2 (dated 2026-12-09, after calibration attempt-1, BEFORE Part B/C
+> or validation seeds consumed): attempt 1 reserved fit ns 980000–989999 and
+> generated all 10,000 fit streams (pool completed), then CRASHED computing
+> the known-L LR strata: under the plane null, the probability that the whole
+> n-stream lies inside the L-hypothesis domain equals (1−E/n)^n ≈ e^{−E}
+> (the null's own domain shadow). For E≥5 at n=10,000 the expected valid
+> replicate count is <1 (E=10: 4.5e-5×4000≈0.2) — a conditional LR threshold
+> is UNFEASIBLE at high dosage, itself a finding in dosage units. Protocol
+> corrected before any seed beyond attempt-1's fit pool is consumed:
+> (i) fit ns attempt 2 = 990000–999999, validation = 1000000–1009999
+> (attempt-1 range 980000–989999 marked consumed, no seeds reused);
+> (ii) LR-arm τ is fit only where ≥100 valid null replicates exist;
+> otherwise the LR arm is reported NA_CELL for that cell with the structural
+> value e^{−E} disclosed — G1/G2 then apply to the MLE arm (primary; LR arm
+> is a secondary baseline per PREREG v3 and its absence does not void G1);
+> (iii) VAL [0.03,0.07]-contains-0.05 rule applies to primary arms τ_x, τ_S;
+> LR strata (where defined) gate on validity as level tests: empirical
+> unconditional FPR ≤ 0.05 (size is structurally 0.05·e^{−E}, conservative).
 
 Stage 2 freeze: commit τ artifact (label NULL-CALIBRATION-v3) with SHA-256,
 full schema validation: exact expected stratum set, finite values, correct
@@ -154,6 +175,8 @@ the scientifically valuable middle outcome flagged by the reviewer.
 
 selftest 0–9; pilot 0–4; VOID v2 100–119; v2.1 200–219 (consumed);
 v2.2 follow-up 300–319 (consumed); calib v2.1 ≥900000; calib v2.2
-901000–976999 (overlap disclosed); **v3 fit 980000–989999; v3 validation
-990000–999999; v3 dose 400–3599; v3 paired 3600–4199** (reserved here).
+901000–976999 (overlap disclosed); **v3 calib-fit attempt-1 980000–989999
+(consumed, crashed post-pool — amendment 2); v3 fit 990000–999999; v3
+validation 1000000–1009999; v3 dose 400–3599; v3 paired 3600–4199**
+(reserved here).
 QA/smoke 800000+ only, never registered statistics.

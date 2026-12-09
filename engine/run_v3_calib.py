@@ -22,7 +22,7 @@ from v3_common import (SIGMA, GRID_NAME, L_of, wilson_ci, reserve,
                        mark_consumed, write_new)
 import statistics as _st
 
-FIT_NS, VAL_NS = 980000, 990000
+FIT_NS, VAL_NS = 990000, 1000000   # attempt 2 (amendment 2; 980000-989999 consumed by crashed attempt 1)
 REPS_FIT = {1000: 6000, 10000: 4000}     # amended PREREG v3 Part A
 VAL_R = {1000: 5000, 10000: 5000}
 GRID = np.exp(np.linspace(np.log(1.0), np.log(32.0), 40))
@@ -69,7 +69,8 @@ def cond_q95(rows, n, key):
 
 
 def main():
-    reserve("calib-v3-fit", FIT_NS, FIT_NS + sum(REPS_FIT.values()) - 1)
+    mark_consumed("calib-v3-fit")  # attempt-1 pool consumed (amendment 2)
+    reserve("calib-v3-fit-attempt2", FIT_NS, FIT_NS + sum(REPS_FIT.values()) - 1)
     fit = pool(FIT_NS, REPS_FIT, "fit")
 
     tau, strat = {}, []
@@ -85,10 +86,18 @@ def main():
                           rule="unconditional-95th-pct"))
         for L in LR_L[n]:
             tL, kL, invL = cond_q95(fit, n, f"LR@{L:.6f}")
-            tau[f"LR|{n}|{L:.6f}"] = tL
-            strat.append(dict(key=f"LR|{n}|{L:.6f}", n=n, L=L, reps=kL,
-                              invalid=invL, tau=tL,
-                              rule="unconditional-95th-pct (invalid=-inf => non-detect)"))
+            if kL >= 100:
+                tau[f"LR|{n}|{L:.6f}"] = tL
+                strat.append(dict(key=f"LR|{n}|{L:.6f}", n=n, L=L, reps=kL,
+                                  invalid=invL, tau=tL,
+                                  rule="conditional-95th-pct; decision=lam>=tau, invalid=>non-detect"))
+            else:
+                # amendment 2: LR arm infeasible at this dosage; structural size e^-E
+                strat.append(dict(key=f"LR|{n}|{L:.6f}", n=n, L=L, reps=kL,
+                                  invalid=invL, tau=None,
+                                  rule="NA_CELL (valid nulls <100); structural "
+                                       "P(null stream inside domain)="
+                                       f"{(1 - _st.NormalDist().cdf(-L/2/SIGMA)*2)**n:.3e}"))
 
     # QA1 split-half on x arm (DIAGNOSTIC ONLY per PREREG v3)
     qa1 = {}
@@ -129,7 +138,12 @@ def main():
             elif s[sk] >= t:
                 det += 1
         lo, hi = wilson_ci(det, tot, 1.959964)
-        ok = (lo <= 0.05 <= hi) and (0.03 <= det / tot <= 0.07)
+        if kind in ("x", "S"):
+            ok = (lo <= 0.05 <= hi) and (0.03 <= det / tot <= 0.07)
+        else:
+            # amendment 2 (iii): LR strata are level tests with structural
+            # size 0.05*e^-E — gate is validity (FPR <= 0.05), not containment
+            ok = det / tot <= 0.05
         all_pass &= ok
         results.append(dict(key=key, n=n, reps=tot, fpr=det / tot, invalid=inv,
                             wilson95=[lo, hi], pass_=bool(ok)))

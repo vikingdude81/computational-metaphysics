@@ -1,0 +1,40 @@
+{
+ "ranges": [
+  {
+   "name": "selftest+pilot",
+   "lo": 0,
+   "hi": 119,
+   "status": "consumed"
+  },
+  {
+   "name": "registered-v2.1",
+   "lo": 200,
+   "hi": 219,
+   "status": "consumed"
+  },
+  {
+   "name": "followup-v2.2",
+   "lo": 300,
+   "hi": 319,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v2.1+v2.2 (union, overlap disclosed)",
+   "lo": 900000,
+   "hi": 979999,
+   "status": "consumed"
+  },
+  {
+   "name": "qa-smoke",
+   "lo": 800000,
+   "hi": 899999,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v3-fit",
+   "lo": 980000,
+   "hi": 989999,
+   "status": "reserved"
+  }
+ ]
+}

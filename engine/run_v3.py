@@ -44,9 +44,13 @@ def load_tau():
     expected = set()
     for n in (1000, 10000):
         expected |= {f"x|{n}", f"S|{n}"}
+    allowed = set(expected)
+    for n in (1000, 10000):
         for E in (1, 3, 5, 10):
-            expected.add(f"LR|{n}|{L_of(E, n):.6f}")
-    assert set(art["tau"]) == expected, "τ stratum set mismatch (schema fail)"
+            allowed.add(f"LR|{n}|{L_of(E, n):.6f}")
+    keys = set(art["tau"])
+    assert expected <= keys <= allowed, "τ stratum set mismatch (schema fail)"
+    # LR keys optional per amendment 2 (NA_CELL where valid nulls <100)
     for k, v in art["tau"].items():
         assert isinstance(v, float) and np.isfinite(v), f"τ {k} not finite"
     print(f"τ artifact schema-validated; sha256={sha256_file(TAU_PATH)}")
@@ -67,12 +71,14 @@ def score_stream(x, tau, n, Lcell):
     sx = axis_stat(x, SIGMA, GRID)
     la = axis_loglik(x, Lcell, SIGMA)
     lam = (la - unwrapped_loglik(x, SIGMA)) / n if np.isfinite(la) else None
+    tLR = tau.get(f"LR|{n}|{Lcell:.6f}")   # None => LR arm NA_CELL (amendment 2)
     u = 2.0 * float(np.max(np.abs(x)))
     return dict(
         s_x=sx, invalid_x=sx is None,
         detect_x=bool(sx is not None and sx >= tau[f"x|{n}"]),
         lam=lam,
-        detect_lr=bool(lam is not None and lam >= tau[f"LR|{n}|{Lcell:.6f}"]),
+        detect_lr=(None if tLR is None else
+                   bool(lam is not None and lam >= tLR)),
         u=u, detect_sup=bool(u <= tau[f"S|{n}"]))
 
 
@@ -123,10 +129,14 @@ def gate_G2(rows_by_cell):
     res = {}
     for n in (1000, 10000):
         for arm in ("detect_x", "detect_lr", "detect_sup"):
-            rates = [np.mean([r[arm] for r in rows_by_cell[f"E{E}|n{n}"]])
-                     for E in (1, 3, 5, 10)]
-            mono = all(b >= a - 1e-12 for a, b in zip(rates, rates[1:]))
-            res[f"{arm}|n{n}"] = dict(rates=rates, monotone_nondecreasing=mono)
+            vals = [np.mean([r[arm] for r in rows_by_cell[f"E{E}|n{n}"] if r[arm] is not None])
+                    for E in (1, 3, 5, 10)]
+            na = [E for E in (1, 3, 5, 10)
+                  if all(r[arm] is None for r in rows_by_cell[f"E{E}|n{n}"])]
+            defined = [v for v in vals if v is not None]
+            mono = all(b >= a - 1e-12 for a, b in zip(defined, defined[1:]))
+            res[f"{arm}|n{n}"] = dict(rates=vals, na_cells=na,
+                                      monotone_nondecreasing=mono)
     return res
 
 
