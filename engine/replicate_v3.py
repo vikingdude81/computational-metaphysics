@@ -30,6 +30,7 @@ def main():
         for seed in range(lo, hi + 1):
             x = R.observer_stream("torus", Lc, R.L2, R.SIGMA, n, "B", seed)[:, 0]
             r = R.score_stream(x, art["tau"], n, Lc, na_arms)
+            r["seed"] = seed
             r["events_x"] = R.true_events_x(seed, n, Lc)
             rows_r.append(r)
         assert len(rows_r) == len(rows_t), f"{key}: row count {len(rows_r)} v {len(rows_t)}"
