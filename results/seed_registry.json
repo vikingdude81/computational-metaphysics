@@ -203,6 +203,18 @@
    "lo": 7800,
    "hi": 8199,
    "status": "consumed"
+  },
+  {
+   "name": "calib-v41-fit-attempt1",
+   "lo": 1200000,
+   "hi": 1211999,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v41-train-attempt1",
+   "lo": 1188000,
+   "hi": 1195999,
+   "status": "consumed"
   }
  ]
 }

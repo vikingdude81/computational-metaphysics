@@ -45,6 +45,20 @@ fresh calibration.
   E1n1000,E1n10000,E3n1000,E3n10000,E5n1000,E5n10000,E10n1000,E10n10000)
 - QA only (never registered): 880000–899999 (calib 880000+, dose 890000+)
 
+### Amendment 1 (attempt 2; committed before any attempt-2 seed)
+Attempt 1 crashed on foreground timeout mid-FIT (base_stats computed
+GRID400/shifted-grid/o5 statistics the O7′ slice never uses). Per seed
+discipline the touched ranges ns 1200000–1211999 (FIT) and
+1188000–1195999 (TRAIN) are marked consumed and will never be re-drawn;
+CALIB-VAL2 ns 1212000–1219999 was reserved-but-untouched and is also
+retired to keep attempt numbering clean. Attempt 2 uses fresh ranges:
+FIT2 ns 1224000–1235999, VAL2 ns 1236000–1243999, TRAIN2 ns
+1244000–1251999. Engine change: fast feature path for the O7′ slice —
+bit-identity with the registered `o7_features(...)[COLS]` path is
+ASSERTED exactly (`np.array_equal`) on the first stream of every cell in
+calib, dose, and replication. Hypotheses, gates, τ-reuse, and all
+protocol rules are UNCHANGED.
+
 ## Discipline
 One-shot artifacts (O_EXCL); working tree CLEAN at draw time (git
 assert); VAL gate = FPR band [3.5%, 6.5%] per O7′ stratum on VAL2

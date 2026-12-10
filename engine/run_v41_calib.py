@@ -1,9 +1,12 @@
 """PREREG v4.1 CALIBRATION — O7′ fresh plane-null calibration (attempt K).
 
-FIT2 ns 1200000-1211999, TRAIN2 ns 1188000-1195999, VAL2 ns 1212000-1219999.
-O2/O5 taus are REUSED from the committed v4 validated artifact (see
-docs/PREREG_v4_1.md contamination argument); this script writes only the
-O7′ strata + models. QA mode (V41_QA_MODE=1): ns 880000+, no registry.
+FIT2 ns 1224000-1235999, TRAIN2 ns 1244000-1251999, VAL2 ns 1236000-1243999
+(attempt 2; attempt 1 ns 1200000-1211999 + 1188000-1195999 consumed by a
+crashed run — see PREREG_v4_1.md amendment 1; fast feature path asserted
+bit-identical per cell). O2/O5 taus are REUSED from the committed v4
+validated artifact (see docs/PREREG_v4_1.md contamination argument); this
+script writes only the O7′ strata + models.
+QA mode (V41_QA_MODE=1): ns 880000+, no registry.
 """
 import os
 import sys
@@ -16,10 +19,10 @@ from v3_common import (SIGMA, L_of, reserve, mark_consumed, write_new,
                        sha256_file)
 from v4_common import (CELLS, o7_features, plane_stream, torus_stream)
 
-ATTEMPT = 1
-FIT_NS = 1200000
-VAL_NS = 1212000
-TRAIN_NS = 1188000
+ATTEMPT = 2
+FIT_NS = 1224000
+VAL_NS = 1236000
+TRAIN_NS = 1244000
 REPS_FIT = {1000: 6000, 10000: 6000}
 VAL_R = {1000: 4000, 10000: 4000}
 TRAIN_R = 1000
@@ -37,12 +40,26 @@ V4_TAU = os.path.join(HERE, "..", "results",
 L_BY_CELL = {(E, n): L_of(E, n) for (E, n) in CELLS}
 
 
-def feats(n_stream_seed, kind, n, Lc):
+def fast_feats(x, Lc):
+    """Sliced O7 features [f0,f1,f4,f5,f6] — bit-identical to
+    o7_features(...)[COLS]; the dropped features (axis40 stat/flag) are
+    the only ones touching base_stats, so this path skips GRID40/400/
+    shifted/o5 entirely."""
+    ax = np.abs(x)
+    return np.array([float(np.max(ax)), float(np.mean(x * x)),
+                     float(np.mean(ax >= 1.0)), float(np.mean(ax >= 2.0)),
+                     float(np.mean(ax >= Lc / 4.0))], dtype=float)
+
+
+def feats(n_stream_seed, kind, n, Lc, check=False):
     x = (plane_stream(n, n_stream_seed) if kind == "plane"
          else torus_stream(n, Lc, n_stream_seed))
-    from v4_common import base_stats
-    b = base_stats(x, n_stream_seed)
-    return o7_features(x, n_stream_seed, Lc, b)[list(COLS)]
+    ff = fast_feats(x, Lc)
+    if check:   # one full-path identity assertion per cell (bit-level)
+        from v4_common import base_stats, o7_features
+        full = o7_features(x, n_stream_seed, Lc, base_stats(x, n_stream_seed))
+        assert np.array_equal(full[list(COLS)], ff), "feature path mismatch"
+    return ff
 
 
 def main():
@@ -69,11 +86,12 @@ def main():
         for r in range(REPS_FIT[n]):
             seed = FIT_NS + (0 if n == 1000 else REPS_FIT[1000]) + idx
             idx += 1
-            Z0.append(feats(seed, "plane", n, Lc))
+            Z0.append(feats(seed, "plane", n, Lc, check=(r == 0)))
         Z1 = []
         tidx = (CELLS.index((E, n)) * TRAIN_R)
         for r in range(TRAIN_R):
-            Z1.append(feats(TRAIN_NS + tidx + r, "torus", n, Lc))
+            Z1.append(feats(TRAIN_NS + tidx + r, "torus", n, Lc,
+                            check=(r == 0)))
         from v4_common import fit_logistic
         m = fit_logistic(np.array(Z0), np.array(Z1))
         p0 = m.predict(np.array(Z0))

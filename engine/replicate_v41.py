@@ -33,17 +33,28 @@ for k, m in a41["o7p_models"].items():
                          np.array(m["w"]), m["b"])
 cols = a41["cols"]
 
+def fast_feats(x, Lc):
+    ax = np.abs(x)
+    return np.array([float(np.max(ax)), float(np.mean(x * x)),
+                     float(np.mean(ax >= 1.0)), float(np.mean(ax >= 2.0)),
+                     float(np.mean(ax >= Lc / 4.0))], dtype=float)
+
+
 FLOATS = ("u", "s2", "s5", "p7p")
 n_cmp = n_bad = 0
 for key, rows in R["cells"].items():
     E = int(key.split("|")[0][1:])
     n = int(key.split("|")[1][1:])
     Lc = L_of(E, n)
-    for row in rows:
+    for i, row in enumerate(rows):
         x = torus_stream(n, Lc, row["seed"])
         b = base_stats(x, row["seed"])
-        p = float(models[key].predict(
-            o7_features(x, row["seed"], Lc, b)[cols][None, :])[0])
+        ff = fast_feats(x, Lc)
+        if i == 0:
+            from v4_common import o7_features
+            full = o7_features(x, row["seed"], Lc, b)
+            assert np.array_equal(full[cols], ff), "feat mismatch"
+        p = float(models[key].predict(ff[None, :])[0])
         d2 = bool(b["s2"] is not None and b["s2"] >= tau[f"O2|{key}"])
         d5 = bool(b["s5"] is not None and b["s5"] >= tau[f"O5|{key}"])
         dp = bool(p >= tau[f"O7p|{key}"])

@@ -68,6 +68,13 @@ def load_taus():
     return tau, models, cols
 
 
+def fast_feats(x, Lc):
+    ax = np.abs(x)
+    return np.array([float(np.max(ax)), float(np.mean(x * x)),
+                     float(np.mean(ax >= 1.0)), float(np.mean(ax >= 2.0)),
+                     float(np.mean(ax >= Lc / 4.0))], dtype=float)
+
+
 def diff_ci(pa, na, pb, nb):
     d = pa - pb
     se = np.sqrt(pa * (1 - pa) / na + pb * (1 - pb) / nb)
@@ -89,8 +96,11 @@ def main():
         for seed in range(lo, hi + 1):
             x = torus_stream(n, Lc, seed)
             b = base_stats(x, seed)
-            p7p = float(models[key].predict(
-                o7_features(x, seed, Lc, b)[list(cols)][None, :])[0])
+            ff = fast_feats(x, Lc)
+            if seed == lo:   # bit-identity assert vs registered path
+                full = o7_features(x, seed, Lc, b)
+                assert np.array_equal(full[list(cols)], ff), "feat mismatch"
+            p7p = float(models[key].predict(ff[None, :])[0])
             r = dict(seed=seed, E=E, n=n, L=Lc, u=b["u"], s2=b["s2"],
                      s5=b["s5"], p7p=p7p)
             r["d_O2"] = bool(b["s2"] is not None
