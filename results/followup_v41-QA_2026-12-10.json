@@ -3,7 +3,7 @@
  "prereg": "docs/PREREG_v4_1.md",
  "git_head_at_draw": "QA",
  "v4_tau_sha256": "a837a2d9cd1b381c0b487f57bfc93382c02b5a593094938821670ccaf2123663",
- "v41_tau_sha256": "2620c68c5d9bd0f1d0cdb9e63b6b417c3bf82e58576b3b87c0f347c1e2f3b924",
+ "v41_tau_sha256": "013e53958efb56a04f72f32af173caebd04757028b2861d79aec23453999af30",
  "margin": 0.15,
  "z_bonf": 2.4977,
  "cells": {
