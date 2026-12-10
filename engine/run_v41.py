@@ -31,7 +31,7 @@ RES = os.path.join(HERE, "..", "results")
 V4_TAU = os.path.join(RES, "calibration_tau_v4_QA_validated.json" if QA
                       else "calibration_tau_v4_attempt1_validated.json")
 V41_TAU = os.path.join(RES, "calibration_tau_v41_attempt2_QA_validated.json"
-                       if QA else "calibration_tau_v41_attempt1_validated.json")
+                       if QA else "calibration_tau_v41_attempt2_validated.json")
 
 
 def clean_tree():

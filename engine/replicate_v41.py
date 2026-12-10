@@ -19,7 +19,7 @@ QA = "-QA" in R["label"]
 V4_TAU = os.path.join(RES, "calibration_tau_v4_QA_validated.json" if QA
                       else "calibration_tau_v4_attempt1_validated.json")
 V41_TAU = os.path.join(RES, "calibration_tau_v41_attempt2_QA_validated.json"
-                       if QA else "calibration_tau_v41_attempt1_validated.json")
+                       if QA else "calibration_tau_v41_attempt2_validated.json")
 a4 = json.load(open(V4_TAU))
 a41 = json.load(open(V41_TAU))
 tau, models = {}, {}
