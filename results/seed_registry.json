@@ -233,6 +233,54 @@
    "lo": 1236000,
    "hi": 1243999,
    "status": "consumed"
+  },
+  {
+   "name": "v41-dose E1 n1000",
+   "lo": 8200,
+   "hi": 8599,
+   "status": "consumed"
+  },
+  {
+   "name": "v41-dose E1 n10000",
+   "lo": 8600,
+   "hi": 8999,
+   "status": "consumed"
+  },
+  {
+   "name": "v41-dose E3 n1000",
+   "lo": 9000,
+   "hi": 9399,
+   "status": "consumed"
+  },
+  {
+   "name": "v41-dose E3 n10000",
+   "lo": 9400,
+   "hi": 9799,
+   "status": "consumed"
+  },
+  {
+   "name": "v41-dose E5 n1000",
+   "lo": 9800,
+   "hi": 10199,
+   "status": "consumed"
+  },
+  {
+   "name": "v41-dose E5 n10000",
+   "lo": 10200,
+   "hi": 10599,
+   "status": "consumed"
+  },
+  {
+   "name": "v41-dose E10 n1000",
+   "lo": 10600,
+   "hi": 10999,
+   "status": "consumed"
+  },
+  {
+   "name": "v41-dose E10 n10000",
+   "lo": 11000,
+   "hi": 11399,
+   "status": "consumed"
   }
  ]
 }
