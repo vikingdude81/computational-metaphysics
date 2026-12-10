@@ -155,6 +155,54 @@
    "lo": 1112000,
    "hi": 1119999,
    "status": "consumed"
+  },
+  {
+   "name": "v4-dose E1 n1000",
+   "lo": 5000,
+   "hi": 5399,
+   "status": "consumed"
+  },
+  {
+   "name": "v4-dose E1 n10000",
+   "lo": 5400,
+   "hi": 5799,
+   "status": "consumed"
+  },
+  {
+   "name": "v4-dose E3 n1000",
+   "lo": 5800,
+   "hi": 6199,
+   "status": "consumed"
+  },
+  {
+   "name": "v4-dose E3 n10000",
+   "lo": 6200,
+   "hi": 6599,
+   "status": "consumed"
+  },
+  {
+   "name": "v4-dose E5 n1000",
+   "lo": 6600,
+   "hi": 6999,
+   "status": "consumed"
+  },
+  {
+   "name": "v4-dose E5 n10000",
+   "lo": 7000,
+   "hi": 7399,
+   "status": "consumed"
+  },
+  {
+   "name": "v4-dose E10 n1000",
+   "lo": 7400,
+   "hi": 7799,
+   "status": "consumed"
+  },
+  {
+   "name": "v4-dose E10 n10000",
+   "lo": 7800,
+   "hi": 8199,
+   "status": "consumed"
   }
  ]
 }
