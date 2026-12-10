@@ -65,6 +65,18 @@
    "lo": 1040000,
    "hi": 1057999,
    "status": "consumed"
+  },
+  {
+   "name": "calib-v3-fit-attempt5",
+   "lo": 1060000,
+   "hi": 1075999,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v3-validation-attempt5",
+   "lo": 1080000,
+   "hi": 1097999,
+   "status": "consumed"
   }
  ]
 }
