@@ -82,7 +82,61 @@
    "name": "v3-dose E1 n1000",
    "lo": 400,
    "hi": 799,
-   "status": "reserved"
+   "status": "consumed"
+  },
+  {
+   "name": "v3-dose E1 n1000",
+   "lo": 4200,
+   "hi": 4599,
+   "status": "consumed"
+  },
+  {
+   "name": "v3-dose E1 n10000",
+   "lo": 800,
+   "hi": 1199,
+   "status": "consumed"
+  },
+  {
+   "name": "v3-dose E3 n1000",
+   "lo": 1200,
+   "hi": 1599,
+   "status": "consumed"
+  },
+  {
+   "name": "v3-dose E3 n10000",
+   "lo": 1600,
+   "hi": 1999,
+   "status": "consumed"
+  },
+  {
+   "name": "v3-dose E5 n1000",
+   "lo": 2000,
+   "hi": 2399,
+   "status": "consumed"
+  },
+  {
+   "name": "v3-dose E5 n10000",
+   "lo": 2400,
+   "hi": 2799,
+   "status": "consumed"
+  },
+  {
+   "name": "v3-dose E10 n1000",
+   "lo": 2800,
+   "hi": 3199,
+   "status": "consumed"
+  },
+  {
+   "name": "v3-dose E10 n10000",
+   "lo": 3200,
+   "hi": 3599,
+   "status": "consumed"
+  },
+  {
+   "name": "v3-paired-counterfactual",
+   "lo": 3600,
+   "hi": 4199,
+   "status": "consumed"
   }
  ]
 }
