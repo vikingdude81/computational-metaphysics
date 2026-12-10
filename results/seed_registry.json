@@ -137,6 +137,24 @@
    "lo": 3600,
    "hi": 4199,
    "status": "consumed"
+  },
+  {
+   "name": "calib-v4-fit-attempt1",
+   "lo": 1100000,
+   "hi": 1111999,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v4-train-attempt1",
+   "lo": 1180000,
+   "hi": 1187999,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v4-val-attempt1",
+   "lo": 1112000,
+   "hi": 1119999,
+   "status": "consumed"
   }
  ]
 }
