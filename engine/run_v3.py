@@ -32,7 +32,7 @@ Z_BONF = 2.4977            # Bonferroni 98.75% two-sided per comparison
 MARGIN = 0.15
 TAU_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "..", "results",
-                        "calibration_tau_v3_attempt4_validated.json")
+                        "calibration_tau_v3_attempt5_validated.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 

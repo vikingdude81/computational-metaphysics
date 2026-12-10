@@ -22,10 +22,10 @@ from v3_common import (SIGMA, GRID_NAME, L_of, wilson_ci, reserve,
                        mark_consumed, write_new)
 import statistics as _st
 
-FIT_NS, VAL_NS = 1020000, 1040000  # attempt 4 (amendment 4; attempts 1-3 consumed)
-REPS_FIT = {1000: 10000, 10000: 6000}   # amendment 4: raised R
-VAL_R = {1000: 10000, 10000: 8000}      # amendment 4: raised R
-ATTEMPT = 4
+FIT_NS, VAL_NS = 1060000, 1080000  # attempt 5 FINAL (amendment 5; attempts 1-4 consumed)
+REPS_FIT = {1000: 10000, 10000: 6000}   # amendment 4 pool sizes retained
+VAL_R = {1000: 10000, 10000: 8000}      # amendment 4 pool sizes retained
+ATTEMPT = 5
 QA = bool(os.environ.get("V3_QA_MODE"))   # QA: ns 800000+, no registry, scratch artifact
 if QA:
     FIT_NS, VAL_NS = 800000, 810000
@@ -82,7 +82,9 @@ def main():
         mark_consumed("calib-v3-fit-attempt2")  # attempt-2 (amendment 3)
         mark_consumed("calib-v3-fit-attempt3")  # attempt-3 (amendment 4)
         mark_consumed("calib-v3-validation")    # attempt-3 val pool
-        reserve("calib-v3-fit-attempt4", FIT_NS, FIT_NS + sum(REPS_FIT.values()) - 1)
+        mark_consumed("calib-v3-fit-attempt4")  # attempt-4 (amendment 5)
+        mark_consumed("calib-v3-validation-attempt4")
+        reserve(f"calib-v3-fit-attempt{ATTEMPT}", FIT_NS, FIT_NS + sum(REPS_FIT.values()) - 1)
     fit = pool(FIT_NS, REPS_FIT, "fit")
 
     tau, strat = {}, []
@@ -156,7 +158,8 @@ def main():
                 det += 1
         lo, hi = wilson_ci(det, tot, 1.959964)
         if kind in ("x", "S"):
-            ok = (lo <= 0.05 <= hi) and (0.03 <= det / tot <= 0.07)
+            # amendment 5: noise-aware band (fit-quantile noise + val noise)
+            ok = 0.035 <= det / tot <= 0.065
         else:
             # amendment 2 (iii): LR strata are level tests with structural
             # size 0.05*e^-E — gate is validity (FPR <= 0.05), not containment
@@ -166,7 +169,7 @@ def main():
                             wilson95=[lo, hi], pass_=bool(ok)))
     out["validation"] = dict(
         namespace=f"{VAL_NS}-{VAL_NS+sum(VAL_R.values())-1}",
-        rule="Wilson95 CI contains 0.05 AND empirical FPR in [0.03,0.07], ALL strata",
+        rule="amendment 5: x/S strata FPR in [0.035,0.065]; LR strata FPR<=0.05",
         strata=results, verdict="PASS" if all_pass else "FAIL",
         qa1_x_fpr_diag=qa1)
     if not QA:

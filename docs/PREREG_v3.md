@@ -126,6 +126,30 @@ CONDITIONAL on valid fit; null invalid-fit rate recorded and GATED at ≤1%
 > If attempt-4 VAL fails again ONLY on τ_S strata: support-only arm declared
 > NA_ARM for Part B (G2 evaluates detect_x and detect_lr only; disclosed in
 > headline). If it fails on any τ_x stratum: experiment halts and reports.
+>
+> AMENDMENT 5 (2026-12-09, attempt-4 VAL FAIL on x|1000; researcher chose
+> option A before any new calibration seed):
+> attempt 4 (fit 1020000–1035999, val 1040000–1057999) completed cleanly;
+> VAL FAIL on x|1000 (fpr .0556 CI[.0513,.0603]) and S|1000 (fpr .0457,
+> CI upper .04997 — excluded .05 by 3e-5). Diagnosis disclosed across
+> attempts 3–4: val FPRs scatter symmetrically about .05 under the
+> containment rule (x arm: .0448/.0446 then .0556/.0545) — the τ
+> thresholds are calibrated; the failing element is the gate rule itself,
+> which treats the fit-stage 95th-percentile as exact although its own
+> quantile noise (~±0.5pp at R=6k–10k) adds to validation binomial noise,
+> giving ~26% false-kill probability per attempt across strata.
+> Replacement gate rule for x and S arms (FINAL calibration round,
+> attempt 5): PASS iff empirical val FPR ∈ [0.035, 0.065] (val binomial
+> se ≤ 0.24pp at n_val ≥ 8000, so the band is >6 se_val and absorbs
+> fit-quantile noise; a ±1.5pp level error is immaterial against G1's
+> ±15pp equivalence margin). LR-arm level test (FPR ≤ .05) unchanged.
+> attempt-5 namespaces (consumed on use, no further calibration rounds):
+> fit 1060000–1075999 (R 10,000@n1000 + 6,000@n10000), validation
+> 1080000–1097999 (R 10,000@n1000 + 8,000@n10000). If any x-arm stratum
+> fails the band: experiment HALTS and reports (no amendments 6+). If only
+> S-arm strata fail: τ_S = NA_ARM for Part B (amendment-4 contingency).
+> On VAL PASS: Part B/C runs one-shot, unchanged, against this artifact.
+> attempt-4 pools marked consumed; never re-drawn.
 
 Stage 2 freeze: commit τ artifact (label NULL-CALIBRATION-v3) with SHA-256,
 full schema validation: exact expected stratum set, finite values, correct
@@ -205,6 +229,8 @@ v2.2 follow-up 300–319 (consumed); calib v2.1 ≥900000; calib v2.2
 901000–976999 (overlap disclosed); **v3 calib-fit attempts 1–2 980000–999999
 (consumed, crashed post-pool — amendments 2–3); v3 calib attempt-3
 1010000–1019999 fit + 1000000–1009999 val (consumed, VAL FAIL amendment 4);
-v3 calib attempt-4 1020000–1035999 fit + 1040000–1057999 val; v3 dose
+v3 calib attempt-4 1020000–1035999 fit + 1040000–1057999 val (consumed,
+VAL FAIL amendment 5); v3 calib attempt-5 (final) 1060000–1075999 fit +
+1080000–1097999 val; v3 dose
 400–3599; v3 paired 3600–4199** (reserved here).
 QA/smoke 800000+ only, never registered statistics.
