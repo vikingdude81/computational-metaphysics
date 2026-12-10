@@ -150,6 +150,16 @@ CONDITIONAL on valid fit; null invalid-fit rate recorded and GATED at ≤1%
 > S-arm strata fail: τ_S = NA_ARM for Part B (amendment-4 contingency).
 > On VAL PASS: Part B/C runs one-shot, unchanged, against this artifact.
 > attempt-4 pools marked consumed; never re-drawn.
+>
+> AMENDMENT 6 (2026-12-09, crash before any dose statistic was produced):
+> first execution of run_v3.py raised KeyError in score_stream at cell
+> E1/n1000 (code bug: artifact dict passed where τ map expected). Seed 400
+> had been generated but no score or statistic from any dose seed exists.
+> Consumption discipline applied: v3-dose ns 400–799 (cell E1 n1000) marked
+> CONSUMED, never re-drawn. That cell relocated to ns 4200–4599. All other
+> dose pools (800–3599) and the paired pool (3600–4199) were never touched
+> and remain as pre-registered. Fix (commit before re-draw) is code-only;
+> CELLS, laws, gates, and margins unchanged.
 
 Stage 2 freeze: commit τ artifact (label NULL-CALIBRATION-v3) with SHA-256,
 full schema validation: exact expected stratum set, finite values, correct
@@ -232,5 +242,6 @@ v2.2 follow-up 300–319 (consumed); calib v2.1 ≥900000; calib v2.2
 v3 calib attempt-4 1020000–1035999 fit + 1040000–1057999 val (consumed,
 VAL FAIL amendment 5); v3 calib attempt-5 (final) 1060000–1075999 fit +
 1080000–1097999 val; v3 dose
-400–3599; v3 paired 3600–4199** (reserved here).
+400–3599 (400–799 CONSUMED by amendment-6 code-bug crash, E1/n1000
+relocated to 4200–4599); v3 paired 3600–4199** (reserved here).
 QA/smoke 800000+ only, never registered statistics.

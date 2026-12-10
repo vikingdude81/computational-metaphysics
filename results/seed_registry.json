@@ -77,6 +77,12 @@
    "lo": 1080000,
    "hi": 1097999,
    "status": "consumed"
+  },
+  {
+   "name": "v3-dose E1 n1000",
+   "lo": 400,
+   "hi": 799,
+   "status": "reserved"
   }
  ]
 }

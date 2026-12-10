@@ -27,6 +27,7 @@ L2 = 5.0
 CELLS = [(E, n) for E in (1, 3, 5, 10) for n in (1000, 10000)]
 CELL_NS = {(E, n): (400 + i * 400, 400 + i * 400 + 399)
            for i, (E, n) in enumerate(CELLS)}
+CELL_NS[(1, 1000)] = (4200, 4599)  # amendment 6: ns 400-799 consumed by code-bug crash
 PAIRED = (3600, 4199)
 Z_BONF = 2.4977            # Bonferroni 98.75% two-sided per comparison
 MARGIN = 0.15
@@ -101,7 +102,7 @@ def true_events_x(seed, n, L1):
     return int(np.sum(np.abs(d[:, 0]) >= L1 / 2.0))
 
 
-def part_b(tau, na_arms, rows_by_cell):
+def part_b(tau_map, na_arms, rows_by_cell):
     for (E, n), (lo, hi) in CELL_NS.items():
         Lc = L_of(E, n)
         reserve(f"v3-dose E{E} n{n}", lo, hi)
@@ -109,7 +110,7 @@ def part_b(tau, na_arms, rows_by_cell):
         t0 = time.time()
         for seed in range(lo, hi + 1):
             x = observer_stream("torus", Lc, L2, SIGMA, n, "B", seed)[:, 0]
-            r = score_stream(x, tau, n, Lc, na_arms)
+            r = score_stream(x, tau_map, n, Lc, na_arms)
             r.update(seed=seed, E=E, n=n, L=Lc, events_x=true_events_x(seed, n, Lc))
             rows.append(r)
         print(f"cell E={E} n={n} done ({time.time()-t0:.0f}s)", flush=True)
@@ -241,8 +242,9 @@ def wilcoxon(d):
 def main():
     head = clean_tree()
     tau, na_arms = load_tau()
+    mark_consumed("v3-dose E1 n1000")  # amendment 6: crash pool [400,799]
     rows_by_cell = {}
-    part_b(tau, na_arms, rows_by_cell)
+    part_b(tau["tau"], na_arms, rows_by_cell)
     store = dict(
         label="FOLLOWUP-V3-DOSE",
         generated=datetime.datetime.now().isoformat(timespec="seconds"),
