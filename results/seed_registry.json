@@ -311,6 +311,18 @@
    "lo": 1288800,
    "hi": 1290399,
    "status": "consumed"
+  },
+  {
+   "name": "calib-v5-val2",
+   "lo": 1290400,
+   "hi": 1294399,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v5-valp2",
+   "lo": 1306400,
+   "hi": 1307999,
+   "status": "consumed"
   }
  ]
 }

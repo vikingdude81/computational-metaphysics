@@ -1,0 +1,23 @@
+[re-fit] plane pool n=1000 (318s)
+[re-fit] plane pool n=10000 (1980s)
+wrote E:\computational-metaphysics\engine\..\results\calibration_tau_v5_attempt2.json  sha256=02fc79c42a1242a19526e7b58a0b73e593b77a4d6aa0a3ceb17324294bdc843e
+registry: reserved calib-v5-val2 [1290400,1294399]
+[val2] E1|n1000 O1=0.0470 O2=0.0445 O5=0.0400 O8=0.0430
+[val2] E1|n10000 O1=0.0535 O2=0.0510 O5=0.0530 O8=0.0525
+[val2] E3|n1000 O1=0.0415 O2=0.0485 O5=0.0485 O8=0.0475
+[val2] E3|n10000 O1=0.0505 O2=0.0510 O5=0.0540 O8=0.0560
+[val2] E5|n1000 O1=0.0395 O2=0.0495 O5=0.0425 O8=0.0480
+[val2] E5|n10000 O1=0.0470 O2=0.0470 O5=0.0505 O8=0.0485
+[val2] E10|n1000 O1=0.0455 O2=0.0540 O5=0.0510 O8=0.0535
+[val2] E10|n10000 O1=0.0435 O2=0.0485 O5=0.0505 O8=0.0455
+registry: reserved calib-v5-valp2 [1306400,1307999]
+[valp2] O8 torus hit E1|n1000 (tau-calibrated) = 0.080
+[valp2] O8 torus hit E1|n10000 (tau-calibrated) = 0.060
+[valp2] O8 torus hit E3|n1000 (tau-calibrated) = 0.885
+[valp2] O8 torus hit E3|n10000 (tau-calibrated) = 0.865
+[valp2] O8 torus hit E5|n1000 (tau-calibrated) = 0.890
+[valp2] O8 torus hit E5|n10000 (tau-calibrated) = 1.000
+[valp2] O8 torus hit E10|n1000 (tau-calibrated) = 1.000
+[valp2] O8 torus hit E10|n10000 (tau-calibrated) = 1.000
+wrote E:\computational-metaphysics\engine\..\results\calibration_tau_v5_attempt2_validated.json  sha256=a66a06fd3ec1e543a4ef700d758da4bd3e3626f8011389db0df3ea150ef6e520
+VAL2 VERDICT: PASS
