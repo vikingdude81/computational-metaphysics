@@ -323,6 +323,246 @@
    "lo": 1306400,
    "hi": 1307999,
    "status": "consumed"
+  },
+  {
+   "name": "v5-dose plane E1 n1000",
+   "lo": 11400,
+   "hi": 11799,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose plane E1 n10000",
+   "lo": 11800,
+   "hi": 12199,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose plane E3 n1000",
+   "lo": 12200,
+   "hi": 12599,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose plane E3 n10000",
+   "lo": 12600,
+   "hi": 12999,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose plane E5 n1000",
+   "lo": 13000,
+   "hi": 13399,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose plane E5 n10000",
+   "lo": 13400,
+   "hi": 13799,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose plane E10 n1000",
+   "lo": 13800,
+   "hi": 14199,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose plane E10 n10000",
+   "lo": 14200,
+   "hi": 14599,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose torus E1 n1000",
+   "lo": 14600,
+   "hi": 14999,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose torus E1 n10000",
+   "lo": 15000,
+   "hi": 15399,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose torus E3 n1000",
+   "lo": 15400,
+   "hi": 15799,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose torus E3 n10000",
+   "lo": 15800,
+   "hi": 16199,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose torus E5 n1000",
+   "lo": 16200,
+   "hi": 16599,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose torus E5 n10000",
+   "lo": 16600,
+   "hi": 16999,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose torus E10 n1000",
+   "lo": 17000,
+   "hi": 17399,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose torus E10 n10000",
+   "lo": 17400,
+   "hi": 17799,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose trunc_gauss E1 n1000",
+   "lo": 17800,
+   "hi": 18199,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose trunc_gauss E1 n10000",
+   "lo": 18200,
+   "hi": 18599,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose trunc_gauss E3 n1000",
+   "lo": 18600,
+   "hi": 18999,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose trunc_gauss E3 n10000",
+   "lo": 19000,
+   "hi": 19399,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose trunc_gauss E5 n1000",
+   "lo": 19400,
+   "hi": 19799,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose trunc_gauss E5 n10000",
+   "lo": 19800,
+   "hi": 20199,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose trunc_gauss E10 n1000",
+   "lo": 20200,
+   "hi": 20599,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose trunc_gauss E10 n10000",
+   "lo": 20600,
+   "hi": 20999,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose bounded_uniform E1 n1000",
+   "lo": 21000,
+   "hi": 21399,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose bounded_uniform E1 n10000",
+   "lo": 21400,
+   "hi": 21799,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose bounded_uniform E3 n1000",
+   "lo": 21800,
+   "hi": 22199,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose bounded_uniform E3 n10000",
+   "lo": 22200,
+   "hi": 22599,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose bounded_uniform E5 n1000",
+   "lo": 22600,
+   "hi": 22999,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose bounded_uniform E5 n10000",
+   "lo": 23000,
+   "hi": 23399,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose bounded_uniform E10 n1000",
+   "lo": 23400,
+   "hi": 23799,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose bounded_uniform E10 n10000",
+   "lo": 23800,
+   "hi": 24199,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose wrapped_matched E1 n1000",
+   "lo": 24200,
+   "hi": 24599,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose wrapped_matched E1 n10000",
+   "lo": 24600,
+   "hi": 24999,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose wrapped_matched E3 n1000",
+   "lo": 25000,
+   "hi": 25399,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose wrapped_matched E3 n10000",
+   "lo": 25400,
+   "hi": 25799,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose wrapped_matched E5 n1000",
+   "lo": 25800,
+   "hi": 26199,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose wrapped_matched E5 n10000",
+   "lo": 26200,
+   "hi": 26599,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose wrapped_matched E10 n1000",
+   "lo": 26600,
+   "hi": 26999,
+   "status": "consumed"
+  },
+  {
+   "name": "v5-dose wrapped_matched E10 n10000",
+   "lo": 27000,
+   "hi": 27399,
+   "status": "consumed"
   }
  ]
 }
