@@ -1,0 +1,25 @@
+[fit] plane pool n=1000 (1s)
+[fit] plane pool n=10000 (10s)
+[train] O8 n=1000 probe hit=0.750
+[train] O8 n=10000 probe hit=0.700
+[trainm] O8m n=1000 hit=0.800 fpr=0.500
+[trainm] O8m n=10000 hit=0.600 fpr=0.500
+wrote E:\computational-metaphysics\engine\..\results\calibration_tau_v5_QA.json  sha256=fe46b678669784fa477d71122e1de92f56ca3d7452c5f6056b6c2e3e7e2f8310
+[val] E1|n1000 O1=0.9200 O2=0.1200 O5=0.0000 O8=0.1600
+[val] E1|n10000 O1=1.0000 O2=0.1600 O5=0.2400 O8=0.2000
+[val] E3|n1000 O1=0.9600 O2=0.1600 O5=0.0800 O8=0.2000
+[val] E3|n10000 O1=0.8800 O2=0.2000 O5=0.1200 O8=0.2000
+[val] E5|n1000 O1=0.8800 O2=0.1200 O5=0.0000 O8=0.1600
+[val] E5|n10000 O1=1.0000 O2=0.2400 O5=0.2000 O8=0.2400
+[val] E10|n1000 O1=0.8000 O2=0.0400 O5=0.0400 O8=0.2400
+[val] E10|n10000 O1=0.9600 O2=0.0800 O5=0.1600 O8=0.1600
+[valp] O8 torus hit E1|n1000 = 0.700
+[valp] O8 torus hit E1|n10000 = 0.400
+[valp] O8 torus hit E3|n1000 = 1.000
+[valp] O8 torus hit E3|n10000 = 0.600
+[valp] O8 torus hit E5|n1000 = 1.000
+[valp] O8 torus hit E5|n10000 = 1.000
+[valp] O8 torus hit E10|n1000 = 1.000
+[valp] O8 torus hit E10|n10000 = 1.000
+wrote E:\computational-metaphysics\engine\..\results\calibration_tau_v5_QA_validated.json  sha256=6f51b893405254f7e50dacd4cf1291383cede4bb4fac8e8502781d09e72847c9
+VAL VERDICT: FAIL
