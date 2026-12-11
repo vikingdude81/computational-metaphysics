@@ -57,7 +57,8 @@ def main():
                            and b["s2"] >= tau[f"O2|{keyc}"]),
                      d_O5=(b["s5"] is not None
                            and b["s5"] >= tau[f"O5|{keyc}"]),
-                     d_O7p=p7p >= tau[f"O7p|{keyc}"], d_O8=p8 >= 0.5)
+                     d_O7p=p7p >= tau[f"O7p|{keyc}"],
+                     d_O8=p8 >= tau[f"O8|{keyc}"])
             for f in fields:
                 a_, c_ = r[f], got[f]
                 n_cmp += 1

@@ -281,6 +281,36 @@
    "lo": 11000,
    "hi": 11399,
    "status": "consumed"
+  },
+  {
+   "name": "calib-v5-fit",
+   "lo": 1252000,
+   "hi": 1267999,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v5-train",
+   "lo": 1268000,
+   "hi": 1271199,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v5-trainm",
+   "lo": 1271200,
+   "hi": 1272799,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v5-val",
+   "lo": 1272800,
+   "hi": 1276799,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v5-valp",
+   "lo": 1288800,
+   "hi": 1290399,
+   "status": "consumed"
   }
  ]
 }

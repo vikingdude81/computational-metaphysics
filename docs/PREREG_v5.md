@@ -149,6 +149,55 @@ VAL FAIL any stratum → no dose. O8 VAL torus-probe ≤ 0.5 → report
 O8-UNLEARNABLE, gates G5A vacuous (documented, not re-fit). G5C violation →
 claims frozen pending erratum. No namespace re-draw after consumption, ever.
 
+## DESIGN-AMENDMENT 1 — 2026-12-11 (written before any new seed consumed)
+
+**Disclosure (verbatim outcome):** `run_v5_calib.py` attempt 1 completed and
+VAL5 VERDICT = **FAIL**. Registered namespaces calib-v5-fit [1252000-1267999],
+calib-v5-train [1268000-1271199], calib-v5-trainm [1271200-1272799],
+calib-v5-val [1272800-1288799], calib-v5-valp [1288800-1290399] are CONSUMED.
+Strata failures (40/40 O1 + 32/32 O8 out of band): O1 FPR = 0.9495-0.9630 in
+all 8 cells; O8 FPR = 0.1465-0.1865 in all 8 cells; O2/O5 all 16 strata
+in-band (0.0415-0.0565). Torus probe: O8 hit 1.000 at all E3/E5/E10 cells
+(0.340-0.435 at E1 cells).
+
+**Defect 1 (O1, transcription error):** the prereg text above says
+"u = 2·max|x|; decide DETECT iff u <= tau (plane-calibrated q95)". The
+registered v4 observer (v4_common.decide; calibration_tau_v4_attempt1,
+VAL 56/56 PASS) calibrates O1 tau at the plane **q05** of u with the same
+u <= tau rule — O1 is a support-CONTRACTION detector (clipped support well
+below the plane range). q95 was my drafting error; with q95 the rule fires
+on ~95% of plane streams. Corrected rule: **tau_O1 = q05 of plane-pool u**
+(per n; per-cell keyed), decision rule u <= tau unchanged.
+
+**Defect 2 (O8, design error):** the fixed p >= 0.5 decision rule for the
+blind pooled learner is uncalibrated: with train hits 0.735/0.669, plane VAL
+FPRs land at 14.7-18.7%, outside the registered band. Corrected rule:
+**tau_O8|cell = q95 of p8 over the plane FIT pool** (per n, keyed per cell),
+decision p8 >= tau_O8 — the same null-calibration convention as O2/O5/O7prime,
+which restores the equal-alpha comparability that the paired gates assume.
+p >= 0.5 is retained ONLY as the printed train diagnostic.
+
+**Seed handling:** no new FIT/TRAIN seeds are drawn. The corrected taus are
+computed by deterministically RE-READING the already-consumed FIT plane pool
+(ns 1252000-1267999) — same seed values, same streams, no new noise draws,
+pool never used in O8 training. TRAIN5/TRAIN5m models are kept as trained
+(artifact sha 66f3889c88470ee4739e72dc0202803d66ed533c7fa2e16f6398963fb98f4cfa).
+Attempt-2 validation draws NEW namespaces only: calib-v5-val2
+[1290400-1306399] (plane VAL 2000 per cell) and calib-v5-valp2
+[1306400-1307999] (torus probe 200 per cell). The attempt-1 tau artifact
+(calibration_tau_v5.json, sha 66f3889c...) is superseded-with-disclosure;
+attempt-2 writes calibration_tau_v5_attempt2{,_validated}.json. Attempt-1
+VAL strata numbers remain in this block verbatim; the superseded artifact
+stays on disk.
+
+**Exploratory note (no gate impact):** at full 800-pool scale the O8m
+torus-vs-WM contrast learner is at chance (train hit 0.517/0.545, FPR
+0.460/0.450), unlike the QA smoke — consistent with the WM arm being
+density-matched as constructed. G5C remains the registered adjudication.
+
+All other v5 registrations (namespaces DOSE5 11400-27399, gates G5A-G5E,
+statistics) unchanged.
+
 ## Pre-commitments
 
 - Expected directions (NOT results): O8 ≈ O5 > O2 at hot cells; O1 beats O2

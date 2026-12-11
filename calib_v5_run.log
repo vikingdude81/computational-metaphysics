@@ -1,0 +1,30 @@
+registry: reserved calib-v5-fit [1252000,1267999]
+[fit] plane pool n=1000 (349s)
+[fit] plane pool n=10000 (2004s)
+registry: reserved calib-v5-train [1268000,1271199]
+[train] O8 n=1000 probe hit=0.735
+[train] O8 n=10000 probe hit=0.669
+registry: reserved calib-v5-trainm [1271200,1272799]
+[trainm] O8m n=1000 hit=0.517 fpr=0.460
+[trainm] O8m n=10000 hit=0.545 fpr=0.450
+wrote E:\computational-metaphysics\engine\..\results\calibration_tau_v5.json  sha256=66f3889c88470ee4739e72dc0202803d66ed533c7fa2e16f6398963fb98f4cfa
+registry: reserved calib-v5-val [1272800,1276799]
+[val] E1|n1000 O1=0.9610 O2=0.0535 O5=0.0545 O8=0.1510
+[val] E1|n10000 O1=0.9630 O2=0.0545 O5=0.0495 O8=0.1765
+[val] E3|n1000 O1=0.9530 O2=0.0415 O5=0.0415 O8=0.1465
+[val] E3|n10000 O1=0.9495 O2=0.0430 O5=0.0495 O8=0.1715
+[val] E5|n1000 O1=0.9550 O2=0.0495 O5=0.0515 O8=0.1620
+[val] E5|n10000 O1=0.9495 O2=0.0565 O5=0.0540 O8=0.1865
+[val] E10|n1000 O1=0.9555 O2=0.0540 O5=0.0450 O8=0.1470
+[val] E10|n10000 O1=0.9625 O2=0.0485 O5=0.0520 O8=0.1740
+registry: reserved calib-v5-valp [1288800,1290399]
+[valp] O8 torus hit E1|n1000 = 0.435
+[valp] O8 torus hit E1|n10000 = 0.340
+[valp] O8 torus hit E3|n1000 = 1.000
+[valp] O8 torus hit E3|n10000 = 1.000
+[valp] O8 torus hit E5|n1000 = 1.000
+[valp] O8 torus hit E5|n10000 = 1.000
+[valp] O8 torus hit E10|n1000 = 1.000
+[valp] O8 torus hit E10|n10000 = 1.000
+wrote E:\computational-metaphysics\engine\..\results\calibration_tau_v5_validated.json  sha256=1647619c5fe926dfe47a06b1226dcf84f58a6800e66f407dd4bbbd25ffce0094
+VAL VERDICT: FAIL

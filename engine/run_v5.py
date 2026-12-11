@@ -27,7 +27,7 @@ if QA:
     DOSE_NS, REPS = 920000, 25
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "..", "results")
-V5_TAU = os.path.join(RES, "calibration_tau_v5"
+V5_TAU = os.path.join(RES, "calibration_tau_v5_attempt2"
                       + ("_QA" if QA else "") + "_validated.json")
 V41_TAU = os.path.join(RES, "calibration_tau_v41_attempt2_QA_validated.json"
                        if QA else "calibration_tau_v41_attempt2_validated.json")
@@ -51,7 +51,7 @@ def clean_tree():
 def load_models():
     a5 = json.load(open(V5_TAU))
     a41 = json.load(open(V41_TAU))
-    assert a5["label"] == "NULL-CALIBRATION-v5" + ("-QA" if QA else "")
+    assert a5["label"] == "NULL-CALIBRATION-v5-attempt2" + ("-QA" if QA else "")
     if not QA:
         assert a5["validation"]["verdict"] == "PASS", "VAL5 not PASS — halt"
     assert a41["label"] == "NULL-CALIBRATION-v41" + ("-QA" if QA else "")
@@ -100,7 +100,7 @@ def main():
                 r["d_O5"] = bool(b["s5"] is not None
                                  and b["s5"] >= tau[f"O5|{keyc}"])
                 r["d_O7p"] = bool(p7p >= tau[f"O7p|{keyc}"])
-                r["d_O8"] = bool(p8 >= 0.5)
+                r["d_O8"] = bool(p8 >= tau[f"O8|{keyc}"])
                 rows.append(r)
             print(f"[dose] {key} ({time.time()-t0:.0f}s)", flush=True)
             rows_by[key] = rows
