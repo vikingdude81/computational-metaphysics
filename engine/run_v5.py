@@ -15,7 +15,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from v3_common import L_of, reserve, mark_consumed, write_new, sha256_file
-from v4_common import CELLS, Logistic, o7_features
+from v4_common import CELLS, Logistic, base_stats, o7_features
 from v5_common import (ENVS, CELL_KEY, arm_stream, base_row_stats, feats8,
                        feats7p, mcnemar_p, paired_ci, two_prop_ci,
                        wilson_lower)
@@ -55,13 +55,17 @@ def load_models():
     if not QA:
         assert a5["validation"]["verdict"] == "PASS", "VAL5 not PASS — halt"
     assert a41["label"] == "NULL-CALIBRATION-v41" + ("-QA" if QA else "")
+    tau = dict(a5["tau"])
+    for (E, n) in CELLS:
+        keyc = CELL_KEY(E, n)
+        tau[f"O7p|{keyc}"] = a41["tau"][f"O7p|{keyc}"]
     L8 = {k: Logistic(np.array(m["mu"]), np.array(m["sd"]), np.array(m["w"]),
                       m["b"]) for k, m in a5["o8_models"].items()}
     m7p = {k: Logistic(np.array(m["mu"]), np.array(m["sd"]), np.array(m["w"]),
                        m["b"]) for k, m in a41["o7p_models"].items()}
     cols = a41["cols"]
     assert cols == [0, 1, 4, 5, 6]
-    return a5["tau"], L8, m7p, cols
+    return tau, L8, m7p, cols
 
 
 def main():
@@ -86,7 +90,11 @@ def main():
                 f8 = feats8(x, b["s2"], b["s2"] is None)
                 f7 = feats7p(x, Lc)
                 if seed == lo:  # bit-identity asserts vs registered full paths
-                    full = o7_features(x, seed, Lc, b)
+                    full_b = base_stats(x, seed)
+                    assert full_b["u"] == b["u"] and full_b["s2"] == b["s2"]
+                    assert full_b["s5"] == b["s5"] or (full_b["s5"] is None
+                                                       and b["s5"] is None)
+                    full = o7_features(x, seed, Lc, full_b)
                     assert np.array_equal(full[[0, 1, 2, 3, 4, 5]], f8), "f8 mismatch"
                     assert np.array_equal(full[list(cols)], f7), "f7p mismatch"
                 p8 = float(L8[f"n{n}"].predict(f8[None, :])[0])

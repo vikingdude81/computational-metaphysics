@@ -28,7 +28,10 @@ def main():
     dose = json.load(open(dose_p))
     a5 = json.load(open(tau_p))
     a41 = json.load(open(v41_p))
-    tau = a5["tau"]
+    tau = dict(a5["tau"])
+    for k, v in a41["tau"].items():
+        if k.startswith("O7p|"):
+            tau[k] = v
     L8 = {k: Logistic(np.array(m["mu"]), np.array(m["sd"]), np.array(m["w"]),
                       m["b"]) for k, m in a5["o8_models"].items()}
     m7p = {k: Logistic(np.array(m["mu"]), np.array(m["sd"]), np.array(m["w"]),
