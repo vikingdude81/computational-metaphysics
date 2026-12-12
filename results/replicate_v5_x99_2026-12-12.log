@@ -1,0 +1,57 @@
+[rep] plane|E1|n1000 done (4400 cmp, 0 mism)
+[rep] plane|E1|n10000 done (8800 cmp, 0 mism)
+[rep] plane|E3|n1000 done (13200 cmp, 0 mism)
+[rep] plane|E3|n10000 done (17600 cmp, 0 mism)
+[rep] plane|E5|n1000 done (22000 cmp, 0 mism)
+[rep] plane|E5|n10000 done (26400 cmp, 0 mism)
+[rep] plane|E10|n1000 done (30800 cmp, 0 mism)
+[rep] plane|E10|n10000 done (35200 cmp, 0 mism)
+[rep] torus|E1|n1000 done (39600 cmp, 0 mism)
+[rep] torus|E1|n10000 done (44000 cmp, 0 mism)
+[rep] torus|E3|n1000 done (48400 cmp, 0 mism)
+[rep] torus|E3|n10000 done (52800 cmp, 0 mism)
+[rep] torus|E5|n1000 done (57200 cmp, 0 mism)
+[rep] torus|E5|n10000 done (61600 cmp, 0 mism)
+[rep] torus|E10|n1000 done (66000 cmp, 0 mism)
+[rep] torus|E10|n10000 done (70400 cmp, 0 mism)
+[rep] trunc_gauss|E1|n1000 done (74800 cmp, 0 mism)
+[rep] trunc_gauss|E1|n10000 done (79200 cmp, 0 mism)
+[rep] trunc_gauss|E3|n1000 done (83600 cmp, 0 mism)
+[rep] trunc_gauss|E3|n10000 done (88000 cmp, 0 mism)
+[rep] trunc_gauss|E5|n1000 done (92400 cmp, 0 mism)
+[rep] trunc_gauss|E5|n10000 done (96800 cmp, 0 mism)
+[rep] trunc_gauss|E10|n1000 done (101200 cmp, 0 mism)
+[rep] trunc_gauss|E10|n10000 done (105600 cmp, 0 mism)
+[rep] bounded_uniform|E1|n1000 done (110000 cmp, 0 mism)
+[rep] bounded_uniform|E1|n10000 done (114400 cmp, 0 mism)
+[rep] bounded_uniform|E3|n1000 done (118800 cmp, 0 mism)
+[rep] bounded_uniform|E3|n10000 done (123200 cmp, 0 mism)
+[rep] bounded_uniform|E5|n1000 done (127600 cmp, 0 mism)
+[rep] bounded_uniform|E5|n10000 done (132000 cmp, 0 mism)
+[rep] bounded_uniform|E10|n1000 done (136400 cmp, 0 mism)
+[rep] bounded_uniform|E10|n10000 done (140800 cmp, 0 mism)
+[rep] wrapped_matched|E1|n1000 done (145200 cmp, 0 mism)
+[rep] wrapped_matched|E1|n10000 done (149600 cmp, 0 mism)
+[rep] wrapped_matched|E3|n1000 done (154000 cmp, 0 mism)
+[rep] wrapped_matched|E3|n10000 done (158400 cmp, 0 mism)
+[rep] wrapped_matched|E5|n1000 done (162800 cmp, 0 mism)
+[rep] wrapped_matched|E5|n10000 done (167200 cmp, 0 mism)
+[rep] wrapped_matched|E10|n1000 done (171600 cmp, 0 mism)
+[rep] wrapped_matched|E10|n10000 done (176000 cmp, 0 mism)
+{
+ "comparisons": 176000,
+ "mismatches": 0,
+ "registered_gates": {
+  "G5A": "NOT ESTABLISHED",
+  "G5B": "ESTABLISHED",
+  "G5C": "VIOLATION (2)",
+  "G5D": "NOT ESTABLISHED"
+ },
+ "replicated_gates": {
+  "G5A": "NOT ESTABLISHED",
+  "G5B": "ESTABLISHED",
+  "G5C": "VIOLATION (2)",
+  "G5D": "NOT ESTABLISHED"
+ },
+ "gates_match": true
+}
