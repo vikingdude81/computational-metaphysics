@@ -670,13 +670,13 @@
    "name": "v6.1-diag C7null E5|n1000",
    "lo": 3135000,
    "hi": 3139999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag C7pos E3|n10000",
    "lo": 3140000,
    "hi": 3144999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag A4 E3|n10000",
