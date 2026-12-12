@@ -628,13 +628,13 @@
    "name": "v6.1-diag A3 E3|n10000",
    "lo": 3058000,
    "hi": 3069999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag A3 E5|n1000",
    "lo": 3070000,
    "hi": 3081999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag A4 E3|n10000",

@@ -1,0 +1,258 @@
+{
+ "mode": "finalize",
+ "gates": {
+  "G6A.1": {
+   "all_identical": true,
+   "pass_gate": true
+  },
+  "G6A.2_items": [
+   {
+    "cell": "E3|n10000",
+    "obs": "O5",
+    "delta": -0.0055833333333332735,
+    "ci": [
+     -0.02199613205067301,
+     0.010832135423011893
+    ],
+    "verdict": "EQUIVALENCE_ESTABLISHED"
+   },
+   {
+    "cell": "E3|n10000",
+    "obs": "O7p",
+    "delta": -0.001083333333333325,
+    "ci": [
+     -0.01278370547899681,
+     0.010615481935821205
+    ],
+    "verdict": "EQUIVALENCE_ESTABLISHED"
+   },
+   {
+    "cell": "E5|n1000",
+    "obs": "O5",
+    "delta": -0.0013333333333334085,
+    "ci": [
+     -0.004119364396043511,
+     0.0013586922895006182
+    ],
+    "verdict": "EQUIVALENCE_ESTABLISHED"
+   },
+   {
+    "cell": "E5|n1000",
+    "obs": "O7p",
+    "delta": 0.0,
+    "ci": [
+     -0.0008670416697023065,
+     0.0008670416697023065
+    ],
+    "verdict": "EQUIVALENCE_ESTABLISHED"
+   }
+  ],
+  "G6A.3_descriptive": [
+   {
+    "cell": "E3|n10000",
+    "obs": "O5",
+    "delta": -0.006166666666666654,
+    "ci": [
+     -0.02256976514505546,
+     0.010239366629109934
+    ],
+    "verdict": "EQUIVALENCE_ESTABLISHED"
+   },
+   {
+    "cell": "E3|n10000",
+    "obs": "O7p",
+    "delta": -0.005833333333333357,
+    "ci": [
+     -0.017389989561379667,
+     0.00571435391513783
+    ],
+    "verdict": "EQUIVALENCE_ESTABLISHED"
+   },
+   {
+    "cell": "E5|n1000",
+    "obs": "O5",
+    "delta": -0.0008333333333333526,
+    "ci": [
+     -0.003677598904955181,
+     0.001955681506108197
+    ],
+    "verdict": "EQUIVALENCE_ESTABLISHED"
+   },
+   {
+    "cell": "E5|n1000",
+    "obs": "O7p",
+    "delta": 0.0,
+    "ci": [
+     -0.0008670416697023065,
+     0.0008670416697023065
+    ],
+    "verdict": "EQUIVALENCE_ESTABLISHED"
+   }
+  ],
+  "G6A.2": {
+   "pass_gate": true
+  },
+  "G6A.4": {
+   "items": [
+    {
+     "cell": "E3|n10000",
+     "obs": "O5",
+     "delta": -0.004666666666666597,
+     "ci": [
+      -0.021094663890093228,
+      0.011763579009803078
+     ],
+     "verdict": "EQUIVALENCE_ESTABLISHED"
+    },
+    {
+     "cell": "E3|n10000",
+     "obs": "O7p",
+     "delta": 0.0013333333333332975,
+     "ci": [
+      -0.010438993346945197,
+      0.013107511381699865
+     ],
+     "verdict": "EQUIVALENCE_ESTABLISHED"
+    },
+    {
+     "cell": "E5|n1000",
+     "obs": "O5",
+     "delta": -0.0017500000000000293,
+     "ci": [
+      -0.004487607408177483,
+      0.0008572174292337965
+     ],
+     "verdict": "EQUIVALENCE_ESTABLISHED"
+    },
+    {
+     "cell": "E5|n1000",
+     "obs": "O7p",
+     "delta": 0.0,
+     "ci": [
+      -0.0008670416697023065,
+      0.0008670416697023065
+     ],
+     "verdict": "EQUIVALENCE_ESTABLISHED"
+    }
+   ],
+   "pass_gate": true
+  },
+  "G6A.5": {
+   "items": [
+    {
+     "arm": "A1",
+     "cell": "E3|n10000",
+     "pass_all": true
+    },
+    {
+     "arm": "A1",
+     "cell": "E5|n1000",
+     "pass_all": true
+    },
+    {
+     "arm": "A2",
+     "cell": "E3|n10000",
+     "pass_all": true
+    },
+    {
+     "arm": "A2",
+     "cell": "E5|n1000",
+     "pass_all": true
+    },
+    {
+     "arm": "A3",
+     "cell": "E3|n10000",
+     "pass_all": true
+    },
+    {
+     "arm": "A3",
+     "cell": "E5|n1000",
+     "pass_all": true
+    },
+    {
+     "arm": "A4",
+     "cell": "E3|n10000",
+     "pass_all": true
+    },
+    {
+     "arm": "A4",
+     "cell": "E5|n1000",
+     "pass_all": true
+    },
+    {
+     "arm": "A5",
+     "cell": "E3|n10000",
+     "pass_all": true
+    },
+    {
+     "arm": "A5",
+     "cell": "E5|n1000",
+     "pass_all": true
+    }
+   ],
+   "pass_gate": true
+  },
+  "G6A.6": {
+   "frozen_all_bitmatch": true,
+   "freshnull_in": true,
+   "positivity": true,
+   "pass_gate": true
+  },
+  "G6A.7": {
+   "note": "illustrative limits paragraph only; no retroactive change",
+   "p_at_least_one_nominal_violation_in_40": 0.8714878434348969
+  },
+  "C3_permutation_diagnostic": [
+   {
+    "cell": "E3|n10000",
+    "obs": "O5",
+    "stat": 0.003666666666666596,
+    "p": 0.48265173482651735
+   },
+   {
+    "cell": "E3|n10000",
+    "obs": "O7p",
+    "stat": 0.0019166666666666776,
+    "p": 0.6035396460353964
+   },
+   {
+    "cell": "E5|n1000",
+    "obs": "O5",
+    "stat": 0.0012500000000000844,
+    "p": 0.1471852814718528
+   },
+   {
+    "cell": "E5|n1000",
+    "obs": "O7p",
+    "stat": 0.0,
+    "p": 1.0
+   }
+  ]
+ },
+ "manifest": {
+  "git_head": "42231d7e51c172dabc9413ac581164aa7158df57",
+  "clean_tree": true,
+  "host": "Ai",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "rng_components": {
+   "A5": "PCG64 SeedSequence([seed,21])",
+   "A1A2A3A4": "legacy default_rng(seed) verbatim",
+   "C3": "PCG64 SeedSequence([namespace,91])"
+  },
+  "sigma": 2.0,
+  "sigma_hex": "0x1.0000000000000p+1",
+  "z_primary": 3.227,
+  "margin": 0.03,
+  "reps": 12000,
+  "arm_files": {
+   "A1": "v61_arm_A1_alex-bone-X99.json",
+   "A2": "v61_arm_A2_alex-bone-X99.json",
+   "A3": "v61_arm_A3_alex-bone-X99.json",
+   "A4": "v61_arm_A4_DESKTOP-GPKJG35.json",
+   "A5": "v61_arm_A5_Ai.json"
+  }
+ }
+}
