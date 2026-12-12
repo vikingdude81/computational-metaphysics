@@ -272,3 +272,29 @@ identical rates) is re-run on freshly reserved contiguous blocks
 observer, margin, cell, statistic, or CI method is introduced; only
 the seed namespace moves. This is a dated amendment per the registry
 protocol, disclosed in the run report.
+
+---
+
+## AMENDMENT 3 — 2026-12-12 (Windows filename defect; A4 deterministic re-derivation)
+
+**Forensics.** The 4070Ti production run of A4 (fresh blocks 3150000–3161999,
+3162000–3173999 per AMENDMENT 2) completed the FULL computation of the
+E3|n10000 block and then crashed at artifact save: the decisions-npz path
+embeds the cell key `E3|n10000`, and `|` is an illegal filename character on
+Windows (OSError Errno 22). The E5|n1000 block was never drawn. No output
+artifact was produced; no decisions were ever observed by any agent.
+
+**Remedy (no statistical content changes).** (1) The harness now sanitizes
+artifact filenames (`|` -> `_` on save; finalize reads either variant). This
+touches no RNG stream, no draw order, no statistic. (2) A4 is RE-DERIVED on
+the SAME namespaces 3150000–3161999 / 3162000–3173999 via the new
+`--rederive` flag. Rationale: the block's output is a deterministic pure
+function of (arm spec, cell, recorded seed block, code hash). No outcomes
+from these seeds were ever observed, so re-derivation creates no
+selection/peeking opportunity — cherry-picking is logically excluded, unlike
+AMENDMENT 2 where the orphan startup state made identity unverifiable. The
+seed numbers themselves do not move. (3) A5 and C7 namespaces are untouched
+(status reserved) and run normally. No new observer, margin, cell,
+statistic, or CI method; only the artifact filename and the explicit
+recording that A4's two blocks were consumed by the crashed derivation and
+are re-derived bit-identically.

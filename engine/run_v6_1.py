@@ -278,10 +278,11 @@ def run_block(arm, cellkey, E, n, lo, hi, scorer, dry):
                    "".join(r0_hashes).encode()).hexdigest(),
                secs=time.time() - t0)
     if not dry:
+        # cellkey contains '|', illegal in Windows filenames — sanitize (AMENDMENT 3)
         np.savez_compressed(
-            os.path.join(RES, f"v61_{arm}_{cellkey}_decisions.npz"),
+            os.path.join(RES, f"v61_{arm}_{cellkey.replace('|', '_')}_decisions.npz"),
             **{a_: np.array(dec[a_], dtype=bool) for a_ in dec})
-        with open(os.path.join(RES, f"v61_{arm}_{cellkey}_r0.txt"), "w") as f:
+        with open(os.path.join(RES, f"v61_{arm}_{cellkey.replace('|', '_')}_r0.txt"), "w") as f:
             f.write("\n".join(r0_hashes))
     out["decisions_sha"] = {a_: hashlib.sha256(
         np.array(dec[a_], dtype=bool).tobytes()).hexdigest() for a_ in dec}
@@ -310,6 +311,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reserve-all", action="store_true")
     ap.add_argument("--arm", choices=ARMS)
+    ap.add_argument("--rederive", action="store_true",
+                    help="run --arm on a CONSUMED namespace (deterministic "
+                         "re-derivation, same seeds; AMENDMENT 3)")
     ap.add_argument("--c7", action="store_true")
     ap.add_argument("--finalize", action="store_true")
     ap.add_argument("--dry", action="store_true")
@@ -362,9 +366,11 @@ def main():
             reg = load_registry()
             ent = [e for e in reg["ranges"]
                    if e["lo"] == lo and e["hi"] == hi]
-            assert ent and ent[0]["status"] == "reserved", \
+            ok_status = ("reserved", "consumed") if a.rederive else ("reserved",)
+            assert ent and ent[0]["status"] in ok_status, \
                 f"{a.arm} {cellkey} not reserved — run --reserve-all first"
-            mark_consumed(ent[0]["name"])
+            if not a.rederive:
+                mark_consumed(ent[0]["name"])
             b, _dec = run_block(a.arm, cellkey, E, n, lo, hi, scorer, dry=False)
             blocks.append(b)
         out = dict(mode="arm", arm=a.arm, blocks=blocks, manifest=manifest({}))
@@ -491,9 +497,14 @@ def main():
             note="illustrative limits paragraph only; no retroactive change",
             p_at_least_one_nominal_violation_in_40=1 - 0.95 ** 40)
         c3 = []
+        def _npz(arm_, cellkey_):
+            p = os.path.join(RES, f"v61_{arm_}_{cellkey_.replace('|', '_')}_decisions.npz")
+            if not os.path.exists(p):  # pre-AMENDMENT-3 (Linux) filenames contain '|'
+                p = os.path.join(RES, f"v61_{arm_}_{cellkey_}_decisions.npz")
+            return np.load(p)
         for cellkey in ("E3|n10000", "E5|n1000"):
-            f1 = np.load(os.path.join(RES, f"v61_A1_{cellkey}_decisions.npz"))
-            f3 = np.load(os.path.join(RES, f"v61_A3_{cellkey}_decisions.npz"))
+            f1 = _npz("A1", cellkey)
+            f3 = _npz("A3", cellkey)
             lo, _hi = NS_LEDGER[("A1", cellkey)]
             rng = np.random.Generator(np.random.PCG64(
                 np.random.SeedSequence([lo, 91])))
