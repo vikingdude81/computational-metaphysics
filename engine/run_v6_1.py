@@ -40,7 +40,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from v3_common import SIGMA, L_of, reserve, mark_consumed, load_registry
-from v4_common import Logistic
+from v4_common import Logistic, CELLS
 from v5_common import CELL_KEY, arm_stream, base_row_stats, feats7p, wilson_lower
 from env import periodized_cdf_grid
 from v6_sampler import wm_hiprec_1d, pdm1, choose_K, envelope_M, mills_upper
@@ -81,6 +81,12 @@ def arm_draw(arm, E, n, seed, Lc):
         # legacy v5 calling convention verbatim (default_rng(seed) inside)
         from env import observer_stream
         return observer_stream(arm_env(arm), Lc, Lc * 2, SIGMA, n, "B", seed)[:, 0]
+    if arm == "C7null":
+        from env import observer_stream
+        return observer_stream("plane", Lc, Lc * 2, SIGMA, n, "B", seed)[:, 0]
+    if arm == "C7pos":
+        from env import observer_stream
+        return observer_stream("torus", Lc, Lc * 2, SIGMA, n, "B", seed)[:, 0]
     if arm == "A4":
         xs, cdf = periodized_cdf_grid(Lc, SIGMA, npts=64001)
         rng = np.random.default_rng(seed)
@@ -136,7 +142,10 @@ def r0_hash(x):
 
 def c6_tail_q(arm, Lc, t):
     """P(|X| >= t) for one coordinate under the arm's ANALYTIC target law
-    (periodized Gaussian; torus channel x-column has the same law)."""
+    (periodized Gaussian; torus channel x-column has the same law; plane
+    null is plain N(0,sigma))."""
+    if arm == "C7null":
+        return float(2.0 * mills_upper(t / SIGMA))
     if t >= Lc / 2.0:
         return 0.0
     # integrate periodized density over [t, L/2) and (-L/2, -t] via fine quad
@@ -168,6 +177,14 @@ def newcombe_ci(p1, n1, p2, n2, z):
     lo = diff - math.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2)
     hi = diff + math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2)
     return diff, [lo, hi]
+
+
+def wilson_band(p0, N, z):
+    """Wilson-style score interval centred at target p0 with N trials."""
+    c = 1.0 + z * z / N
+    ctr = p0 + z * z / (2.0 * N)
+    d = z * math.sqrt(p0 * (1 - p0) / N + z * z / (4.0 * N * N))
+    return [(ctr - d) / c, (ctr + d) / c]
 
 
 def adjudicate(ci):
@@ -225,6 +242,14 @@ def run_block(arm, cellkey, E, n, lo, hi, scorer, dry):
         lo_b, hi_b = cp_band(k, n_clouds, C6_ALPHA)
         bands[tag] = dict(k=k, p_exp=pexp, ci=[lo_b, hi_b],
                           pass_band=bool(lo_b <= pexp <= hi_b))
+    # top-10 anchor band: at t = 10th-largest cloud max|x|, the expected
+    # exceedance count must sit inside the exact CP band at k=10
+    t10 = stat["top10_anchor"]
+    q10 = c6_tail_q(arm, Lc, t10)
+    pexp10 = 1.0 - (1.0 - q10) ** n
+    lo10, hi10 = cp_band(10, n_clouds, C6_ALPHA)
+    bands["top10"] = dict(k=10, t=t10, p_exp=pexp10, ci=[lo10, hi10],
+                          pass_band=bool(lo10 <= pexp10 <= hi10))
     from scipy.optimize import brentq
 
     def pfx_block(t):
@@ -330,6 +355,154 @@ def main():
         p = os.path.join(RES, f"v61_arm_{a.arm}_{socket.gethostname()}.json")
         json.dump(out, open(p, "w"), indent=1)
         print("arm JSON:", p)
+        return
+
+    if a.c7:
+        out = dict(mode="c7", host=socket.gethostname(), frozen=[],
+                   blocks=[], freshnull_bands=[], manifest=manifest({}))
+        art = json.load(open(tau_path))
+        # C7-frozen: deterministic re-read of the consumed VAL2 pool (plane
+        # null), hot-cell strata, rescored via the SHARED score-and-decide path
+        for cellkey, E, n in HOT:
+            ci_ = CELLS.index((E, n))
+            base = VAL2_NS + ci_ * VAL2_R[n]
+            Lc = L_of(E, n)
+            cnt = dict(O1=0, O5=0, O7p=0)
+            for i in range(VAL2_R[n]):
+                seed = base + i
+                x = arm_draw("C7null", E, n, seed, Lc)
+                _b, _p, d, _m = scorer.score(x, seed, Lc, CELL_KEY(E, n))
+                for ob_ in cnt:
+                    cnt[ob_] += int(d[ob_])
+            for ob_ in ("O1", "O5"):
+                stored = [s for s in art["validation"]["strata"]
+                          if s["key"] == f"{ob_}|{cellkey}"][0]
+                exact = abs(stored["fpr"] * VAL2_R[n] - cnt[ob_]) < 1e-9
+                out["frozen"].append(dict(key=f"{ob_}|{cellkey}",
+                                          count=cnt[ob_],
+                                          stored_fpr=stored["fpr"],
+                                          bitwise_match=bool(exact)))
+        # C7-fresh-null + C7-positivity (new namespaces)
+        for name, cellkey, E, n in (("C7null", "E3|n10000", 3, 10000),
+                                    ("C7null", "E5|n1000", 5, 1000),
+                                    ("C7pos", "E3|n10000", 3, 10000)):
+            lo, hi = NS_LEDGER[(name, cellkey)]
+            reg = load_registry()
+            ent = [e for e in reg["ranges"] if e["lo"] == lo and e["hi"] == hi]
+            assert ent and ent[0]["status"] == "reserved", \
+                f"{name} {cellkey} not reserved — run --reserve-all first"
+            mark_consumed(ent[0]["name"])
+            b, _dec = run_block(name, cellkey, E, n, lo, hi, scorer, dry=False)
+            out["blocks"].append(b)
+        for cellkey in ("E3|n10000", "E5|n1000"):
+            blk = [b for b in out["blocks"]
+                   if b["arm"] == "C7null" and b["cell"] == cellkey][0]
+            band = wilson_band(0.05, blk["n_clouds"], Z_W99)
+            for ob_ in ("O1", "O5", "O7p"):
+                r = blk["rates"][ob_]
+                out["freshnull_bands"].append(
+                    dict(cell=cellkey, obs=ob_, rate=r, band=band,
+                         inside=bool(band[0] <= r <= band[1])))
+        pos = [b for b in out["blocks"] if b["arm"] == "C7pos"][0]
+        out["positivity"] = dict(O1_rate=pos["rates"]["O1"],
+                                 pass_gate=bool(pos["rates"]["O1"] > 0.50))
+        p = os.path.join(RES, f"v61_c7_{socket.gethostname()}.json")
+        json.dump(out, open(p, "w"), indent=1)
+        print("c7 JSON:", p)
+        return
+
+    if a.finalize:
+        import glob
+        arms = {}
+        for A in ARMS:
+            fs = glob.glob(os.path.join(RES, f"v61_arm_{A}_*.json"))
+            assert len(fs) == 1, f"need exactly one arm JSON for {A}: {fs}"
+            arms[A] = json.load(open(fs[0]))
+        c7s = glob.glob(os.path.join(RES, "v61_c7_*.json"))
+        assert len(c7s) == 1, f"need exactly one c7 JSON: {c7s}"
+        c7 = json.load(open(c7s[0]))
+        gates = {}
+        c1 = [b["c1_bitchecks"]["all_identical"] for b in arms["A1"]["blocks"]]
+        gates["G6A.1"] = dict(all_identical=all(c1), pass_gate=all(c1))
+
+        def rate(A, cell, ob):
+            for b in arms[A]["blocks"]:
+                if b["cell"] == cell:
+                    return b["rates"][ob], b["n_clouds"]
+
+        prim = []
+        g2items = []
+        g3desc = []
+        for cellkey in ("E3|n10000", "E5|n1000"):
+            for ob in ("O5", "O7p"):
+                p1, n1 = rate("A1", cellkey, ob)
+                p2, n2 = rate("A2", cellkey, ob)
+                d2, ci2 = newcombe_ci(p1, n1, p2, n2, Z_PRI)
+                g2items.append(
+                    dict(cell=cellkey, obs=ob, delta=d2, ci=ci2,
+                         verdict=adjudicate(ci2)))
+                p4, n4 = rate("A4", cellkey, ob)
+                d4, ci4 = newcombe_ci(p1, n1, p4, n4, Z_PRI)
+                g3desc.append(
+                    dict(cell=cellkey, obs=ob, delta=d4, ci=ci4,
+                         verdict=adjudicate(ci4)))
+                p5, n5 = rate("A5", cellkey, ob)
+                d5, ci5 = newcombe_ci(p1, n1, p5, n5, Z_PRI)
+                prim.append(dict(cell=cellkey, obs=ob, delta=d5, ci=ci5,
+                                 verdict=adjudicate(ci5)))
+        gates["G6A.2_items"] = g2items
+        gates["G6A.3_descriptive"] = g3desc
+        gates["G6A.2"] = dict(pass_gate=all(
+            x["verdict"] == "EQUIVALENCE_ESTABLISHED" for x in g2items))
+        gates["G6A.4"] = dict(items=prim, pass_gate=all(
+            x["verdict"] == "EQUIVALENCE_ESTABLISHED" for x in prim))
+        allb = []
+        for A in ARMS:
+            for b in arms[A]["blocks"]:
+                okc = all(v["pass_band"] for v in b["c6_bands"].values()) \
+                    and b["c6_maxabs_pass"]
+                allb.append(dict(arm=A, cell=b["cell"], pass_all=bool(okc)))
+        gates["G6A.5"] = dict(items=allb, pass_gate=all(
+            x["pass_all"] for x in allb))
+        gates["G6A.6"] = dict(
+            frozen_all_bitmatch=all(x["bitwise_match"] for x in c7["frozen"]),
+            freshnull_in=all(x["inside"] for x in c7["freshnull_bands"]),
+            positivity=c7["positivity"]["pass_gate"])
+        gates["G6A.6"]["pass_gate"] = all(
+            gates["G6A.6"][k] for k in
+            ("frozen_all_bitmatch", "freshnull_in", "positivity"))
+        gates["G6A.7"] = dict(
+            note="illustrative limits paragraph only; no retroactive change",
+            p_at_least_one_nominal_violation_in_40=1 - 0.95 ** 40)
+        c3 = []
+        for cellkey in ("E3|n10000", "E5|n1000"):
+            f1 = np.load(os.path.join(RES, f"v61_A1_{cellkey}_decisions.npz"))
+            f3 = np.load(os.path.join(RES, f"v61_A3_{cellkey}_decisions.npz"))
+            lo, _hi = NS_LEDGER[("A1", cellkey)]
+            rng = np.random.Generator(np.random.PCG64(
+                np.random.SeedSequence([lo, 91])))
+            lab = np.concatenate([np.zeros(f1["O5"].size, dtype=bool),
+                                  np.ones(f3["O5"].size, dtype=bool)])
+            for ob in ("O5", "O7p"):
+                dec = np.concatenate([f1[ob], f3[ob]])
+                t0 = abs(dec[lab].mean() - dec[~lab].mean())
+                cnt = 0
+                for _ in range(10000):
+                    lp = rng.permutation(lab)
+                    cnt += int(abs(dec[lp].mean() - dec[~lp].mean()) >= t0)
+                c3.append(dict(cell=cellkey, obs=ob, stat=float(t0),
+                               p=(cnt + 1) / 10001))
+        gates["C3_permutation_diagnostic"] = c3
+        out = dict(mode="finalize", gates=gates,
+                   manifest=manifest({
+                       "arm_files": {A: os.path.basename(glob.glob(
+                           os.path.join(RES, f"v61_arm_{A}_*.json"))[0])
+                           for A in ARMS}}))
+        pth = os.path.join(RES, "v61_finalize.json")
+        json.dump(out, open(pth, "w"), indent=1)
+        print("finalize JSON:", pth)
+        for k in ("G6A.1", "G6A.2", "G6A.4", "G6A.5", "G6A.6"):
+            print(k, "PASS" if gates[k]["pass_gate"] else "NOT-PASS")
         return
 
     print("usage: see module docstring")
