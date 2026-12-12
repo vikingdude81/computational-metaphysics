@@ -563,6 +563,42 @@
    "lo": 27000,
    "hi": 27399,
    "status": "consumed"
+  },
+  {
+   "name": "v6-diag densmatch E3 n10000 npts4001",
+   "lo": 3000000,
+   "hi": 3000999,
+   "status": "consumed"
+  },
+  {
+   "name": "v6-diag densmatch E3 n10000 npts16001",
+   "lo": 3001000,
+   "hi": 3001999,
+   "status": "consumed"
+  },
+  {
+   "name": "v6-diag densmatch E3 n10000 npts64001",
+   "lo": 3002000,
+   "hi": 3002999,
+   "status": "consumed"
+  },
+  {
+   "name": "v6-diag densmatch E5 n1000 npts4001",
+   "lo": 3003000,
+   "hi": 3003999,
+   "status": "consumed"
+  },
+  {
+   "name": "v6-diag densmatch E5 n1000 npts16001",
+   "lo": 3004000,
+   "hi": 3004999,
+   "status": "consumed"
+  },
+  {
+   "name": "v6-diag densmatch E5 n1000 npts64001",
+   "lo": 3005000,
+   "hi": 3005999,
+   "status": "consumed"
   }
  ]
 }
