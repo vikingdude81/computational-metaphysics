@@ -55,6 +55,18 @@ after the preceding gate-relevant battery is adjudicated.
   density-only negative-control classifier.
   Gates G6B.1–G6B.6 as in review §3 (thresholds design-only until
   prospective power calc freezes them).
+  Reviewer design notes (2026-12-12 ChatGPT thread, archived; adopt at
+  registration only after independent verification): learner ladder
+  starts at gradient-boosted trees, not deep nets; keep training,
+  hyperparameter selection, threshold fitting, calibration validation
+  and final test in SEPARATE namespaces; q95-style calibration
+  thresholds carry finite-pool uncertainty — prefer an order-statistic
+  threshold rule with an explicit finite-sample guarantee + tie
+  handling + independent conditional validation; paired-difference CIs
+  must use a pre-specified validated paired method (boundary-aware
+  score interval) when rates approach 0/1, not the (b+c)/N² plug-in
+  variance; bit-exact machine replication ≠ statistical confirmation
+  (fresh namespaces buy the latter).
 - **v6.3 — G6C O8+ challenger (DRAFT, unregistered).** O8 frozen exactly
   as in v5; challenger O8+ = gradient-boosted trees on richer L-blind
   statistics (extreme order stats + top spacings, empirical quantile
