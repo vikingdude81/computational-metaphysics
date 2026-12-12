@@ -604,25 +604,25 @@
    "name": "v6.1-diag A1 E3|n10000",
    "lo": 3010000,
    "hi": 3021999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag A1 E5|n1000",
    "lo": 3022000,
    "hi": 3033999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag A2 E3|n10000",
    "lo": 3034000,
    "hi": 3045999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag A2 E5|n1000",
    "lo": 3046000,
    "hi": 3057999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag A3 E3|n10000",
@@ -652,13 +652,13 @@
    "name": "v6.1-diag A5 E3|n10000",
    "lo": 3106000,
    "hi": 3117999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag A5 E5|n1000",
    "lo": 3118000,
    "hi": 3129999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag C7null E3|n10000",
@@ -682,13 +682,13 @@
    "name": "v6.1-diag A4 E3|n10000",
    "lo": 3150000,
    "hi": 3161999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag A4 E5|n1000",
    "lo": 3162000,
    "hi": 3173999,
-   "status": "reserved"
+   "status": "consumed"
   }
  ]
 }
