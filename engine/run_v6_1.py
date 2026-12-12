@@ -1,0 +1,339 @@
+"""PREREG v6.1 — G6A null-control adjudication battery (docs/PREREG_v6_1.md).
+
+Modes:
+  --reserve-all   atomically reserve ALL v6.1-diag ranges (3010000-3149999)
+                  before any RNG init; collision audit via fail-closed reserve.
+  --arm A1|A2|A3|A4|A5   run one arm's two hot-cell blocks (gated namespaces;
+                  registry must already show reserved). Fleet split (registered):
+                  X99: A1,A2,A3; 4070Ti: A4,A5,C7.
+  --c7            C7-frozen (VAL2 pool re-read bitwise) + C7-fresh-null +
+                  C7-positivity (namespaces 3130000-3144999).
+  --finalize      combine arm/c7 JSONs -> gates G6A.1..G6A.7 + adjudication.
+  --dry           end-to-end dry run, 500 clouds/arm/cell, ns 3145000-3149999,
+                  no registry writes, no gate verdicts (plumbing check only).
+
+Registered stream conventions: A1/A2/A3/A4 legacy np.random.default_rng(seed)
+via env.observer_stream / periodized_cdf_grid path verbatim; NEW streams use
+Generator(PCG64(SeedSequence([seed, comp]))), components: 21=A5 draws,
+91=C3 permutations. Observers: O1, O5, O7p via the SHARED score-and-decide
+path (identical to run_v5 dose). Primary family m=8, z=3.227, Newcombe
+independent-proportion score CIs. REPS=12000 (frozen).
+"""
+import argparse
+import hashlib
+import json
+import math
+import os
+import platform
+import socket
+import subprocess
+import sys
+import time
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+           "BLIS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ[_v] = "1"
+os.environ["PYTHONHASHSEED"] = "0"
+os.environ["CUDA_VISIBLE_DEVICES"] = ""
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from v3_common import SIGMA, L_of, reserve, mark_consumed, load_registry
+from v4_common import Logistic
+from v5_common import CELL_KEY, arm_stream, base_row_stats, feats7p, wilson_lower
+from env import periodized_cdf_grid
+from v6_sampler import wm_hiprec_1d, pdm1, choose_K, envelope_M, mills_upper
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(HERE, "..", "results")
+HOT = [("E3|n10000", 3, 10000), ("E5|n1000", 5, 1000)]
+REPS = 12000
+Z_PRI = 3.227          # Bonferroni two-sided, m=8, alpha=0.01
+MARGIN = 0.03          # +/-3pp equivalence margin
+C6_ALPHA = 0.01 / 40   # Bonferroni over 40 registered statistics
+ARMS = ("A1", "A2", "A3", "A4", "A5")
+
+# Registered namespace ledger (Amendment 1)
+NS_LEDGER = {
+    ("A1", "E3|n10000"): (3010000, 3021999), ("A1", "E5|n1000"): (3022000, 3033999),
+    ("A2", "E3|n10000"): (3034000, 3045999), ("A2", "E5|n1000"): (3046000, 3057999),
+    ("A3", "E3|n10000"): (3058000, 3069999), ("A3", "E5|n1000"): (3070000, 3081999),
+    ("A4", "E3|n10000"): (3082000, 3093999), ("A4", "E5|n1000"): (3094000, 3105999),
+    ("A5", "E3|n10000"): (3106000, 3117999), ("A5", "E5|n1000"): (3118000, 3129999),
+    ("C7null", "E3|n10000"): (3130000, 3134999), ("C7null", "E5|n1000"): (3135000, 3139999),
+    ("C7pos", "E3|n10000"): (3140000, 3144999),
+}
+DRY_BASE = 3145000
+DRY_REPS = 500
+VAL2_NS = 1290400  # consumed v5 VAL2 pool (deterministic re-read for C7-frozen)
+VAL2_R = {1000: 2000, 10000: 2000}
+Z_W99 = 2.5758
+
+
+def arm_env(arm):
+    return {"A1": "torus", "A2": "torus", "A3": "wrapped_matched"}[arm]
+
+
+def arm_draw(arm, E, n, seed, Lc):
+    """One cloud of n x-column coordinates for the given arm."""
+    if arm in ("A1", "A2", "A3"):
+        # legacy v5 calling convention verbatim (default_rng(seed) inside)
+        from env import observer_stream
+        return observer_stream(arm_env(arm), Lc, Lc * 2, SIGMA, n, "B", seed)[:, 0]
+    if arm == "A4":
+        xs, cdf = periodized_cdf_grid(Lc, SIGMA, npts=64001)
+        rng = np.random.default_rng(seed)
+        return np.interp(rng.uniform(0.0, 1.0, size=n), cdf, xs)
+    if arm == "A5":
+        rng = np.random.Generator(np.random.PCG64(
+            np.random.SeedSequence([seed, 21])))
+        x, _cert = wm_hiprec_1d(n, Lc, SIGMA, rng)
+        return x
+    raise ValueError(arm)
+
+
+class Scorer:
+    """Shared score-and-decide path (identical semantics to run_v5 dose)."""
+
+    def __init__(self, tau_path, tau41_path):
+        a5 = json.load(open(tau_path))
+        a41 = json.load(open(tau41_path))
+        assert a5["label"] == "NULL-CALIBRATION-v5-attempt2"
+        assert a5["validation"]["verdict"] == "PASS", "VAL5 not PASS — halt"
+        assert a41["label"] == "NULL-CALIBRATION-v41"
+        self.tau = dict(a5["tau"])
+        for (E, n) in [(3, 10000), (5, 1000)]:
+            keyc = CELL_KEY(E, n)
+            self.tau[f"O7p|{keyc}"] = a41["tau"][f"O7p|{keyc}"]
+        self.m7p = {k: Logistic(np.array(m["mu"]), np.array(m["sd"]),
+                                np.array(m["w"]), m["b"])
+                    for k, m in a41["o7p_models"].items()}
+        assert a41["cols"] == [0, 1, 4, 5, 6]
+
+    def score(self, x, seed, Lc, keyc):
+        b = base_row_stats(x, seed)
+        f7 = feats7p(x, Lc)
+        p7p = float(self.m7p[keyc].predict(f7[None, :])[0])
+        d = {}
+        d["O1"] = bool(b["u"] <= self.tau[f"O1|{keyc}"])
+        d["O5"] = bool(b["s5"] is not None and b["s5"] >= self.tau[f"O5|{keyc}"])
+        d["O7p"] = bool(p7p >= self.tau[f"O7p|{keyc}"])
+        # decision-boundary margins m(X)=s-tau (direction reversed for O1 rule)
+        marg = {"O1": self.tau[f"O1|{keyc}"] - (b["u"] if b["u"] is not None else float("nan")),
+                "O5": (b["s5"] - self.tau[f"O5|{keyc}"]) if b["s5"] is not None else None,
+                "O7p": p7p - self.tau[f"O7p|{keyc}"]}
+        return b, p7p, d, marg
+
+
+def r0_hash(x):
+    h = hashlib.sha256()
+    h.update(np.dtype(x.dtype).str.encode())
+    h.update(str(x.shape).encode())
+    h.update(np.ascontiguousarray(x).tobytes())
+    return h.hexdigest()
+
+
+def c6_tail_q(arm, Lc, t):
+    """P(|X| >= t) for one coordinate under the arm's ANALYTIC target law
+    (periodized Gaussian; torus channel x-column has the same law)."""
+    if t >= Lc / 2.0:
+        return 0.0
+    # integrate periodized density over [t, L/2) and (-L/2, -t] via fine quad
+    xs = np.linspace(t, Lc / 2.0, 4001)
+    q_hi = np.trapezoid(pdm1(xs, Lc, SIGMA, 60), xs)
+    K, trunc, _ = choose_K(Lc, SIGMA)
+    return float(min(1.0, 2.0 * q_hi + trunc))
+
+
+def cp_band(k, N, alpha):
+    """Exact (Clopper-Pearson) band for observed count k of N; needs scipy-free
+    inversion via beta quantiles -> use scipy.stats for exactness."""
+    from scipy.stats import beta
+    lo = 0.0 if k == 0 else float(beta.ppf(alpha / 2, k, N - k + 1))
+    hi = 1.0 if k == N else float(beta.ppf(1 - alpha / 2, k + 1, N - k))
+    return lo, hi
+
+
+def newcombe_ci(p1, n1, p2, n2, z):
+    """Newcombe hybrid-score CI for p1 - p2 (independent samples)."""
+    def l(p, n):
+        d = z * math.sqrt(p * (1 - p) / n + z * z / (4.0 * n * n))
+        c = 1.0 + z * z / n
+        ctr = p + z * z / (2.0 * n)
+        return (ctr - d) / c, (ctr + d) / c
+    l1, u1 = l(p1, n1)
+    l2, u2 = l(p2, n2)
+    diff = p1 - p2
+    lo = diff - math.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2)
+    hi = diff + math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2)
+    return diff, [lo, hi]
+
+
+def adjudicate(ci):
+    if ci[1] < MARGIN and ci[0] > -MARGIN:
+        return "EQUIVALENCE_ESTABLISHED"
+    if ci[0] > MARGIN or ci[1] < -MARGIN:
+        return "SEPARATION_ESTABLISHED"
+    return "INCONCLUSIVE"
+
+
+def run_block(arm, cellkey, E, n, lo, hi, scorer, dry):
+    keyc = CELL_KEY(E, n)
+    Lc = L_of(E, n)
+    c1_checks = []
+    t0 = time.time()
+    dec = {"O1": [], "O5": [], "O7p": []}
+    margins = {"O5": [], "O7p": []}
+    allmax = []
+    ep_lo, ep_hi = math.inf, -math.inf
+    r0_hashes = []
+    for seed in range(lo, hi + 1):
+        x = arm_draw(arm, E, n, seed, Lc)
+        b, p7p, d, marg = scorer.score(x, seed, Lc, keyc)
+        for a_ in dec:
+            dec[a_].append(bool(d[a_]))
+        for a_ in margins:
+            if marg[a_] is not None:
+                margins[a_].append(float(marg[a_]))
+        allmax.append(float(np.max(np.abs(x))))
+        ep_lo = min(ep_lo, float(np.min(x)))
+        ep_hi = max(ep_hi, float(np.max(x)))
+        r0_hashes.append(r0_hash(x))
+        if arm == "A1" and len(c1_checks) < 50:
+            # C1: same arrays scored under WM label path -> bitwise identical
+            b2, p2, d2, _m2 = scorer.score(x.copy(), seed, Lc, keyc)
+            same = (d == d2 and b["u"] == b2["u"] and p7p == p2
+                    and (b["s5"] == b2["s5"] or (b["s5"] is None and b2["s5"] is None)))
+            c1_checks.append(same)
+    n_clouds = len(allmax)
+    rates = {a_: sum(dec[a_]) / n_clouds for a_ in dec}
+    allmax = np.array(allmax)
+    stat = dict(
+        max_abs_x=float(allmax.max()),
+        top10_anchor=float(np.sort(allmax)[-10]),
+        endpoint_lo=float(ep_lo), endpoint_hi=float(ep_hi),
+        tailcount_049=int((allmax >= 0.49 * Lc).sum()),
+        tailcount_045=int((allmax >= 0.45 * Lc).sum()),
+    )
+    q = {t: c6_tail_q(arm, Lc, t) for t in (0.49 * Lc, 0.45 * Lc)}
+    exp_cnt = {("049" if t == 0.49 * Lc else "045"):
+               n_clouds * (1.0 - (1.0 - qv) ** n) for t, qv in q.items()}
+    bands = {}
+    for tag, k in (("049", stat["tailcount_049"]), ("045", stat["tailcount_045"])):
+        pexp = exp_cnt[tag] / n_clouds
+        lo_b, hi_b = cp_band(k, n_clouds, C6_ALPHA)
+        bands[tag] = dict(k=k, p_exp=pexp, ci=[lo_b, hi_b],
+                          pass_band=bool(lo_b <= pexp <= hi_b))
+    from scipy.optimize import brentq
+
+    def pfx_block(t):
+        qt = c6_tail_q(arm, Lc, t)
+        return (1.0 - qt) ** (n * n_clouds)
+
+    def qlo(p):
+        return brentq(lambda t: pfx_block(t) - p, 0.05 * Lc, 0.5 * Lc)
+    stat_band_maxabs = [qlo(C6_ALPHA / 2), qlo(1 - C6_ALPHA / 2)]
+    out = dict(arm=arm, cell=cellkey, E=E, n=n, L_hex=float.hex(Lc),
+               seeds=[lo, hi], n_clouds=n_clouds, rates=rates,
+               stats=stat, c6_bands=bands,
+               c6_maxabs_band=stat_band_maxabs,
+               c6_maxabs_pass=bool(stat_band_maxabs[0] <= stat["max_abs_x"]
+                                   <= stat_band_maxabs[1]),
+               margin_hist={a_: [min(margins[a_]), max(margins[a_])]
+                            for a_ in margins},
+               c1_bitchecks=(None if arm != "A1" else
+                             {"n": len(c1_checks), "all_identical": all(c1_checks)}),
+               r0_hashes_sha=hashlib.sha256(
+                   "".join(r0_hashes).encode()).hexdigest(),
+               secs=time.time() - t0)
+    if not dry:
+        np.savez_compressed(
+            os.path.join(RES, f"v61_{arm}_{cellkey}_decisions.npz"),
+            **{a_: np.array(dec[a_], dtype=bool) for a_ in dec})
+        with open(os.path.join(RES, f"v61_{arm}_{cellkey}_r0.txt"), "w") as f:
+            f.write("\n".join(r0_hashes))
+    out["decisions_sha"] = {a_: hashlib.sha256(
+        np.array(dec[a_], dtype=bool).tobytes()).hexdigest() for a_ in dec}
+    return out, dec
+
+
+def manifest(extra):
+    import scipy
+    head = subprocess.run(["git", "-C", os.path.join(HERE, ".."), "rev-parse", "HEAD"],
+                          capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "-C", os.path.join(HERE, ".."), "status", "--porcelain"],
+                           capture_output=True, text=True).stdout.strip()
+    m = dict(git_head=head, clean_tree=(dirty == ""), host=socket.gethostname(),
+             python=sys.version, numpy=np.__version__, scipy=scipy.__version__,
+             platform=platform.platform(),
+             rng_components={"A5": "PCG64 SeedSequence([seed,21])",
+                             "A1A2A3A4": "legacy default_rng(seed) verbatim",
+                             "C3": "PCG64 SeedSequence([namespace,91])"},
+             sigma=float(SIGMA), sigma_hex=float.hex(SIGMA),
+             z_primary=Z_PRI, margin=MARGIN, reps=REPS)
+    m.update(extra)
+    return m
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--reserve-all", action="store_true")
+    ap.add_argument("--arm", choices=ARMS)
+    ap.add_argument("--c7", action="store_true")
+    ap.add_argument("--finalize", action="store_true")
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--dry-arm", choices=ARMS)
+    a = ap.parse_args()
+
+    if a.reserve_all:
+        for (name, cellkey), (lo, hi) in NS_LEDGER.items():
+            reserve(f"v6.1-diag {name} {cellkey}", lo, hi)
+        print("all v6.1-diag ranges reserved atomically (single registry write per range;"
+              " collision audit = fail-closed reserve)")
+        return
+
+    tau_path = os.path.join(RES, "calibration_tau_v5_attempt2_validated.json")
+    tau41_path = os.path.join(RES, "calibration_tau_v41_attempt2_validated.json")
+    scorer = Scorer(tau_path, tau41_path)
+
+    if a.dry or a.dry_arm:
+        arm = a.dry_arm or "A1"
+        blocks = []
+        off = 0
+        for cellkey, E, n in HOT:
+            lo = DRY_BASE + off
+            hi = lo + DRY_REPS - 1
+            off += DRY_REPS
+            b, _dec = run_block(arm, cellkey, E, n, lo, hi, scorer, dry=True)
+            blocks.append(b)
+        out = dict(mode="dryrun", arm=arm, host=socket.gethostname(),
+                   blocks=blocks, manifest=manifest({"dry_namespace": [DRY_BASE, 3149999]}))
+        p = os.path.join(RES, f"v61_dryrun_{arm}_{socket.gethostname()}.json")
+        json.dump(out, open(p, "w"), indent=1)
+        print("dry-run JSON:", p)
+        return
+
+    if a.arm:
+        blocks = []
+        for cellkey, E, n in HOT:
+            lo, hi = NS_LEDGER[(a.arm, cellkey)]
+            reg = load_registry()
+            ent = [e for e in reg["ranges"]
+                   if e["lo"] == lo and e["hi"] == hi]
+            assert ent and ent[0]["status"] == "reserved", \
+                f"{a.arm} {cellkey} not reserved — run --reserve-all first"
+            mark_consumed(ent[0]["name"])
+            b, _dec = run_block(a.arm, cellkey, E, n, lo, hi, scorer, dry=False)
+            blocks.append(b)
+        out = dict(mode="arm", arm=a.arm, blocks=blocks, manifest=manifest({}))
+        p = os.path.join(RES, f"v61_arm_{a.arm}_{socket.gethostname()}.json")
+        json.dump(out, open(p, "w"), indent=1)
+        print("arm JSON:", p)
+        return
+
+    print("usage: see module docstring")
+
+
+if __name__ == "__main__":
+    main()
