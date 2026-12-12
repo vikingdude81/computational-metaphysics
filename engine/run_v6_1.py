@@ -76,21 +76,26 @@ def arm_env(arm):
 
 
 def arm_draw(arm, E, n, seed, Lc):
-    """One cloud of n x-column coordinates for the given arm."""
+    """One cloud of n x-column coordinates for the given arm. A1/A2/A3 and the
+    C7 controls call the v5 arm_stream VERBATIM (L2 = 5.0 from v4_common);
+    changing the stream arguments would change the legacy draws."""
     if arm in ("A1", "A2", "A3"):
-        # legacy v5 calling convention verbatim (default_rng(seed) inside)
-        from env import observer_stream
-        return observer_stream(arm_env(arm), Lc, Lc * 2, SIGMA, n, "B", seed)[:, 0]
+        # legacy v5 calling convention verbatim
+        return arm_stream(arm_env(arm), E, n, seed)
     if arm == "C7null":
-        from env import observer_stream
-        return observer_stream("plane", Lc, Lc * 2, SIGMA, n, "B", seed)[:, 0]
+        return arm_stream("plane", E, n, seed)
     if arm == "C7pos":
-        from env import observer_stream
-        return observer_stream("torus", Lc, Lc * 2, SIGMA, n, "B", seed)[:, 0]
+        return arm_stream("torus", E, n, seed)
     if arm == "A4":
-        xs, cdf = periodized_cdf_grid(Lc, SIGMA, npts=64001)
+        # WM grid ladder npts=64001, same rng/draw-order as the observer_stream
+        # wrapped_matched branch (L1 column draw then L2 column draw).
+        from v4_common import L2
         rng = np.random.default_rng(seed)
-        return np.interp(rng.uniform(0.0, 1.0, size=n), cdf, xs)
+        xs, cdf = periodized_cdf_grid(Lc, SIGMA, npts=64001)
+        xs2, cdf2 = periodized_cdf_grid(L2, SIGMA, npts=64001)
+        x = np.interp(rng.uniform(0.0, 1.0, size=n), cdf, xs)
+        np.interp(rng.uniform(0.0, 1.0, size=n), cdf2, xs2)
+        return x
     if arm == "A5":
         rng = np.random.Generator(np.random.PCG64(
             np.random.SeedSequence([seed, 21])))
