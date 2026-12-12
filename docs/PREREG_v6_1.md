@@ -298,3 +298,33 @@ seed numbers themselves do not move. (3) A5 and C7 namespaces are untouched
 statistic, or CI method; only the artifact filename and the explicit
 recording that A4's two blocks were consumed by the crashed derivation and
 are re-derived bit-identically.
+
+---
+
+## AMENDMENT 4 — 2026-12-12 (C6 maxabs band numeric defect; C7null re-derivation)
+
+**Forensics.** `--c7` on the hub crashed in `run_block` for C7null E3|n10000
+with `OverflowError` computing the C6 maxabs band. Two stacked defects,
+both confined to the band CALCULATION (post-draw code — no draw, scorer, or
+decision path touched):
+1. `c6_tail_q("C7null")` used a Mills-UPPER asymptotic series, which is
+   invalid for t/sigma < ~3: at the bracket end 0.05*Lc it returns a huge
+   value, making `(1-qt)**(n*n_clouds)` a negative-base power with exponent
+   up to 1.2e8 (errno 34).
+2. Even sign-safe, the bracket ceiling 0.5*Lc is torus-specific (wrapped
+   support bound); the plane null's band root lies near t/sigma ~ 6, beyond
+   it — brentq would have raised next.
+The C7null E3|n10000 block drew its full reserved namespace (3130000–3134999)
+then produced no artifact; no decisions were ever observed.
+
+**Remedy.** (1) C7null tail = exact 2*Phi(-t/sigma) (scipy norm.sf);
+(2) block prefix probability evaluated in log space
+(exp(N*log1p(-q))) — mathematically identical, cannot overflow;
+(3) C7null bracket ceiling 8*sigma; torus-arm bands unchanged (verified
+identical roots pre-run). (4) C7null E3|n10000 is RE-DERIVED on the same
+namespace via `--c7 --rederive` (deterministic pure function of recorded
+seeds; nothing observed — same rationale as AMENDMENT 3). C7null E5|n1000
+and C7pos E3|n10000 never started and run normally from their reserved
+blocks. No new observer, margin, cell, statistic, or CI method. Note: the
+v6.1 dry-gate covered arms A1–A5 only; future batteries must dry-gate the
+C7 path too (recorded as a process lesson, not a protocol change).

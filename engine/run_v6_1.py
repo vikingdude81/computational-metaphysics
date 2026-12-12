@@ -150,7 +150,12 @@ def c6_tail_q(arm, Lc, t):
     (periodized Gaussian; torus channel x-column has the same law; plane
     null is plain N(0,sigma))."""
     if arm == "C7null":
-        return float(2.0 * mills_upper(t / SIGMA))
+        # exact normal tail (AMENDMENT 4): the old Mills-UPPER asymptotic
+        # series is garbage for t/sigma < ~3 (diverges / goes negative at
+        # the bracket end 0.05*Lc) and the true root for a plane null lies
+        # BEYOND 0.5*Lc anyway (unbounded law).
+        from scipy.stats import norm
+        return float(min(1.0, 2.0 * norm.sf(t / SIGMA)))
     if t >= Lc / 2.0:
         return 0.0
     # integrate periodized density over [t, L/2) and (-L/2, -t] via fine quad
@@ -259,10 +264,18 @@ def run_block(arm, cellkey, E, n, lo, hi, scorer, dry):
 
     def pfx_block(t):
         qt = c6_tail_q(arm, Lc, t)
-        return (1.0 - qt) ** (n * n_clouds)
+        # log-space (AMENDMENT 4): exp(N*ln1p(-q)) cannot overflow/underflow
+        # like (1-qt)**(n*n_clouds) with N up to 1.2e8
+        if qt >= 1.0:
+            return 0.0
+        if qt <= 0.0:
+            return 1.0
+        import math
+        return math.exp(n * n_clouds * math.log1p(-qt))
 
+    qhi = 8.0 * SIGMA if arm == "C7null" else 0.5 * Lc  # AMENDMENT 4: unbounded-law bracket
     def qlo(p):
-        return brentq(lambda t: pfx_block(t) - p, 0.05 * Lc, 0.5 * Lc)
+        return brentq(lambda t: pfx_block(t) - p, 0.05 * Lc, qhi)
     stat_band_maxabs = [qlo(C6_ALPHA / 2), qlo(1 - C6_ALPHA / 2)]
     out = dict(arm=arm, cell=cellkey, E=E, n=n, L_hex=float.hex(Lc),
                seeds=[lo, hi], n_clouds=n_clouds, rates=rates,
@@ -411,9 +424,13 @@ def main():
             lo, hi = NS_LEDGER[(name, cellkey)]
             reg = load_registry()
             ent = [e for e in reg["ranges"] if e["lo"] == lo and e["hi"] == hi]
-            assert ent and ent[0]["status"] == "reserved", \
-                f"{name} {cellkey} not reserved — run --reserve-all first"
-            mark_consumed(ent[0]["name"])
+            assert ent, f"{name} {cellkey} missing from registry"
+            if ent[0]["status"] == "consumed":  # AMENDMENT 4 deterministic re-derivation
+                assert a.rederive, f"{name} {cellkey} consumed — use --rederive"
+            else:
+                assert ent[0]["status"] == "reserved", \
+                    f"{name} {cellkey} not reserved — run --reserve-all first"
+                mark_consumed(ent[0]["name"])
             b, _dec = run_block(name, cellkey, E, n, lo, hi, scorer, dry=False)
             out["blocks"].append(b)
         for cellkey in ("E3|n10000", "E5|n1000"):

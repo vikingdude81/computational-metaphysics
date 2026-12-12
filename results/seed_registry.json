@@ -664,7 +664,7 @@
    "name": "v6.1-diag C7null E3|n10000",
    "lo": 3130000,
    "hi": 3134999,
-   "status": "reserved"
+   "status": "consumed"
   },
   {
    "name": "v6.1-diag C7null E5|n1000",
