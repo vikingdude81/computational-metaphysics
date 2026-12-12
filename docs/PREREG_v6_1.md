@@ -253,3 +253,22 @@ on both hosts before any gated namespace is touched.
 - G6A.1 or G6A.6 failure mid-run ⇒ full disclosure, namespace consumed.
 - No new observer, margin, cell, statistic or CI method may be added
   post-draw.
+
+## AMENDMENT 2 (dated 2026-12-12) — A4 namespace void, re-reserved
+
+Forensics: the first detached launch of arm A4 on the 4070Ti box
+(192.168.50.3) died silently at startup (console teardown during ssh
+detach). The process had already marked its reserved blocks
+3082000-3093999 and 3094000-3105999 consumed in the box-local registry
+copy; no arm JSON artifact and no R0 stream hashes were produced.
+Under the one-shot rule those blocks are VOID: they are recorded
+consumed in the canonical hub registry and their seed space is
+considered spent (a partial-startup may have begun draws).
+
+Remedy: arm A4 (arm spec, scorer, dry-gate artifacts all unchanged;
+dry-gate passed on this box for A4 pre- and post-amendment with
+identical rates) is re-run on freshly reserved contiguous blocks
+3150000-3161999 (E3|n10000) and 3162000-3173999 (E5|n1000). No new
+observer, margin, cell, statistic, or CI method is introduced; only
+the seed namespace moves. This is a dated amendment per the registry
+protocol, disclosed in the run report.

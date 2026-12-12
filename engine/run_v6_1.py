@@ -59,7 +59,7 @@ NS_LEDGER = {
     ("A1", "E3|n10000"): (3010000, 3021999), ("A1", "E5|n1000"): (3022000, 3033999),
     ("A2", "E3|n10000"): (3034000, 3045999), ("A2", "E5|n1000"): (3046000, 3057999),
     ("A3", "E3|n10000"): (3058000, 3069999), ("A3", "E5|n1000"): (3070000, 3081999),
-    ("A4", "E3|n10000"): (3082000, 3093999), ("A4", "E5|n1000"): (3094000, 3105999),
+    ("A4", "E3|n10000"): (3150000, 3161999), ("A4", "E5|n1000"): (3162000, 3173999),
     ("A5", "E3|n10000"): (3106000, 3117999), ("A5", "E5|n1000"): (3118000, 3129999),
     ("C7null", "E3|n10000"): (3130000, 3134999), ("C7null", "E5|n1000"): (3135000, 3139999),
     ("C7pos", "E3|n10000"): (3140000, 3144999),
@@ -314,13 +314,24 @@ def main():
     ap.add_argument("--finalize", action="store_true")
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--dry-arm", choices=ARMS)
+    ap.add_argument("--void", nargs="+", metavar="NAME",
+                    help="mark named registry ranges consumed (amendment VOID)")
     a = ap.parse_args()
 
     if a.reserve_all:
+        reg_existing = {(e["name"], e["lo"], e["hi"]) for e in load_registry()["ranges"]}
         for (name, cellkey), (lo, hi) in NS_LEDGER.items():
+            if (f"v6.1-diag {name} {cellkey}", lo, hi) in reg_existing:
+                continue  # idempotent across amendments (VOIDed entries persist)
             reserve(f"v6.1-diag {name} {cellkey}", lo, hi)
         print("all v6.1-diag ranges reserved atomically (single registry write per range;"
               " collision audit = fail-closed reserve)")
+        return
+
+    if a.void:
+        for nm in a.void:
+            mark_consumed(nm)
+            print(f"registry: VOID-consumed {nm}")
         return
 
     tau_path = os.path.join(RES, "calibration_tau_v5_attempt2_validated.json")
