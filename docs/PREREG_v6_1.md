@@ -1,6 +1,11 @@
 # PREREG v6.1 — G6A null-control adjudication battery (registered 2026-12-12)
 
-Status: REGISTERED, not yet executed (engine implementation pending).
+Status: REGISTERED with AMENDMENT 1 (2026-12-12, pre-reservation), not
+yet executed (engine implementation pending). Amendment 1 implements the
+ChatGPT pre-execution adversarial review (docs/reviews/
+chatgpt-review-v61-preexec-2026-12-12.md) — every defect accepted only
+after independent verification against the code, the registry, and
+recomputation.
 Diagnostic battery: consumes DIAG-series namespaces only. No confirmatory
 namespace is consumed by v6.1, and v6.2+ confirmatory ranges remain
 unassigned per docs/PREREG_v6_OVERVIEW.md policy.
@@ -17,30 +22,62 @@ under exact equivalence, or (d) information leakage beyond the
 registered interface? No mechanism claim is licensed before this
 battery adjudicates.
 
-## Prior diagnostic (v6.0b, already run, no gates)
+## Prior diagnostic (v6.0, already run, no gates) — CORRECTED by Amendment 1
 
-results/density_match_audit_v6.json: H²₁=3.36e-8 (E3|n10000, 4001-grid),
-cloud-level systematic-offset bound ≈1.83pp, O(step²) ladder
-convergence, KS non-rejection at 250k draws.
+results/density_match_audit_v6.json (recomputed 2026-12-12 with corrected
+tensorization; --recompute mode, same frozen DIAG seeds): H²₁=3.363e-8
+(E3|n10000, 4001-grid). The originally reported "≈1.83pp cloud bound"
+was the JOINT HELLINGER DISTANCE H_n, not a TV upper bound. Correct
+bound: TV_n ≤ √(1−(1−H₁²)^(2n)) ⇒
+- E3|n10000: TV_cloud ≤ 2.59pp (4001) / 0.65pp (16001) / 0.16pp (64001)
+- E5|n1000:  TV_cloud ≤ 0.60pp (4001) / 0.15pp (16001) / 0.04pp (64001)
+O(step²) ladder convergence; KS non-rejection at 250k draws (corrected
+α=0.01 two-sample coefficient 1.628; max KS 0.00320 < crit 0.00460).
+These bound POPULATION law differences; they do not quantify what
+fraction of any particular observed sample offset is causal. The
+v6.0-era phrase "numerical bias accounts for at most ~one-third of the
+offset" is WITHDRAWN (see dated correction in RESULTS_v5 ERRATUM).
 
 ## Arms and controls
 
 Primary cells: E3|n10000, E5|n1000 (the two G5C hot cells).
 Observers: O5, O7′ (the two violating arms) + O1 (indifferent in v5;
 positive control that the pipeline is alive).
-REPS = 4000 clouds per (arm, cell) (review §2 planning target).
+
+REPS = 12000 clouds per (arm, cell). Frozen 2026-12-12 by prospective
+power analysis (Monte-Carlo, planning rates from v5 dose JSON hot cells
+p≈0.78–0.89, true difference 0, independent-proportion score CIs,
+z=3.227, margin ±3pp): per-test equivalence power ≥0.99 at p=0.8–0.9;
+joint 8-comparison family power ≥0.93 at p=0.8. If observed rates land
+in the intermediate range (p≈0.5–0.65), registered gates may honestly
+return INCONCLUSIVE — a permitted outcome, never grounds for post-hoc
+N inflation.
 
 Arms (all B-class x-column streams, SIGMA=2.0, L_of as v5):
-- A1 torus (reference)
+- A1 torus (reference; legacy v5 generator path preserved exactly)
 - A2 torus, independent second draw (C2 same-law control)
-- A3 WM grid 4001 (as v5)
+- A3 WM grid 4001 (as v5; legacy v5 generator path preserved exactly)
 - A4 WM grid 64001 (C4 ladder rung)
-- A5 WM-HIPREC: independent high-precision sampler — periodized
-  Gaussian CDF by adaptive quadrature (absolute error ≤1e-12),
-  inverse sampled by Brent root-find per uniform draw (bracket
-  tolerance ≤1e-12). Whole-cloud law error bounded by
-  n·TV(dose-arm, true periodized) with TV from the quadrature
-  certificate.
+- A5 WM-HIPREC: INDEPENDENTLY IMPLEMENTED rejection sampler
+  (Amendment 1; supersedes the adaptive-quadrature + Brent inverse-CDF
+  design, which cannot certify induced-law TV from quadrature/root
+  tolerances alone): propose X ~ U[−L/2, L/2), U ~ U[0,1]; accept iff
+  U ≤ f̂_L(X)/M, where f̂_L is the periodized Gaussian density
+  f_L(x) = Σ_k φ((x+kL)/σ)/L evaluated with analytically bounded
+  Gaussian-image truncation (omitted-image mass bounded via stable
+  Mills-ratio tail bounds; truncation index set chosen so residual
+  mass ≤ 1e-10), and M is a proven upper bound on f_L (M = f_L(0),
+  log-concavity of the periodized Gaussian on [−L/2, L/2), asserted
+  in code with a certified numeric check).
+  Induced-law error certificate: ½∫|f̂_L − f_L| dx ≤ ε₁ with
+  REGISTERED BUDGET ε₁ ≤ 1e-8 per sample ⇒ TV_cloud ≤ n·ε₁ ≤ 1e-4
+  ≪ the 3pp margin. The certificate applies to IDEAL continuous laws;
+  the machine-level statement is made on a common finite-precision
+  observation space (float64): A1 and A5 coordinates pass through the
+  identical double-precision observation channel and the certificate
+  reports bin-wise probability differences on that channel. A
+  same-law claim about ideal samplers is NOT claimed as bit-level
+  same-law for the implementations.
 
 Controls without dose draws:
 - C1 exact identity: feed A1's arrays under the WM label; scores and
@@ -48,59 +85,171 @@ Controls without dose draws:
   Any difference ⇒ implementation broken or out-of-interface info.
 - C3 label permutation: permute environment labels over pooled
   (A1∪A3) clouds; permutation test of detector-label association,
-  B=10,000 permutations, diagnostic p reported (no gate).
+  B=10,000 permutations. (Amendment 1:) permutation driven by an
+  explicit Generator(PCG64(SeedSequence([namespace, 91]))) substream;
+  labels permuted JOINTLY across observers to preserve their
+  dependence structure; diagnostic p reported (no gate); interpreted
+  as exchangeability evidence only, never causal identification.
 - C6 tail audit: per (arm,cell): support endpoints, max|x|, top-10
-  order statistics, tail counts at 0.49L/0.45L; differences must be
-  consistent with the registered numerical bounds + binomial noise
-  (2-sided 99% bands).
+  order statistics, tail counts at 0.49L/0.45L. (Amendment 1:) the
+  registered statistic set is FIXED at 4 statistics × 5 arms × 2
+  cells = 40; per-statistic consistency band is a two-sided exact
+  binomial band at 1 − 0.01/40 (Bonferroni over 40) against analytic
+  periodized-Gaussian tail probabilities with truncation error added
+  to the band endpoints; PASS iff all 40 fall in band.
 - C7 calibration replay: rerun the v5 tau calibration decision path
   through the SHARED score-and-decision function used by dose;
   threshold semantics must be identical (bitwise on scores).
+  (Amendment 1:) C7-frozen establishes computational consistency only,
+  NOT null false-positive control. Therefore also registered:
+  - C7-fresh-null: fresh null draws at both hot cells (namespaces
+    below); observed O5/O7′/O1 null FP rates must fall inside Wilson
+    99% bands around the calibration target 0.05.
+  - C7-positivity: O1 positive control on a fresh torus E3|n10000
+    draw — observed detection rate must exceed 0.50 (detector
+    sensitivity demonstrated on a genuine positive).
 
-## Gates (all pre-registered; Bonferroni over the 8 listed comparisons,
-z = 2.638 for family-wise 0.01 two-sided)
+## Gates (all pre-registered)
 
-Equivalence is asserted ONLY when the adjusted CI lies entirely inside
-the registered margin ±0.03 (3pp) — never from p>0.05.
+(Amendment 1:) PRIMARY FAMILY = 8 simultaneous two-sided intervals:
+G6A.2 (4) + G6A.4 (4). Bonferroni critical value
+z = Φ⁻¹(1 − α/(2m)) = 3.227 (m=8, family-wise α=0.01, two-sided
+simultaneous coverage; corrects the previously written z=2.638 and the
+miscount of the comparison family). Guarantee registered: simultaneous
+confidence coverage of the 8 primary comparisons (not an
+intersection-union claim). Secondary contrasts (A1−A3, A1−A4, A3−A5)
+are DESCRIPTIVE DIAGNOSTICS with unadjusted CIs and carry no
+inferential claim unless a later dated amendment allocates them error
+budget.
 
+(Amendment 1:) Environment arms use independent seed blocks ⇒ all
+primary contrasts use INDEPENDENT-PROPORTION score CIs (Newcombe
+hybrid Wilson). Paired methods are used ONLY for legitimately paired
+comparisons (C1 identical-cloud bit checks). A coupled common-uniforms
+A3−A5 mechanism study would need its own registered sampling design.
+
+Three-outcome adjudication for every equivalence contrast (Amendment 1
+— failure to establish equivalence ≠ establishment of separation):
+- CI entirely inside ±0.03 ⇒ EQUIVALENCE ESTABLISHED
+- CI entirely beyond one margin ⇒ SEPARATION ESTABLISHED
+- otherwise ⇒ INCONCLUSIVE
+
+Gates:
 - G6A.1 (identity): C1 bit-identity. PASS iff exact.
-- G6A.2 (same-law): O5, O7′ Δp(A1−A2) per hot cell (4 comparisons)
-  with boundary-aware paired-score CIs ⊂ ±0.03.
-- G6A.3 (grid refinement): Δp(A1−A3) vs Δp(A1−A4): |Δ(A4)| < |Δ(A3)|
-  at both cells for BOTH observers (descriptive ladder direction) AND
-  Δp(A1−A4) CIs ⊂ ±0.03 (2 of the 8 adjusted comparisons).
-- G6A.4 (hiprec decisive): Δp(A1−A5) CIs ⊂ ±0.03 for O5 and O7′ at
-  both cells (4 of the 8 adjusted comparisons).
-- G6A.5 (tails): C6 consistency at every (arm,cell).
-- G6A.6 (calibration replay): C7 bitwise identity.
+- G6A.2 (same-law): O5, O7′ Δp(A1−A2) per hot cell (4 of 8 primary)
+  ⇒ EQUIVALENCE ESTABLISHED required.
+- G6A.3 (grid refinement): Δp(A1−A4) CIs ⊂ ±0.03 (descriptive; 2
+  secondary comparisons). The registered ladder requirement is the
+  ANALYTIC error-bound ladder (v6.0 audit: H²₁ and TV bounds decrease
+  at O(step²) with grid resolution) — a design requirement, already
+  demonstrated. Observed-rate monotonicity |Δ(A4)| < |Δ(A3)| is
+  DESCRIPTIVE only, never a gate (finite-sample detector rates need
+  not converge monotonically).
+- G6A.4 (hiprec decisive): Δp(A1−A5) for O5 and O7′ at both cells
+  (4 of 8 primary) ⇒ EQUIVALENCE ESTABLISHED required.
+- G6A.5 (tails): C6 all-40-statistic band consistency.
+- G6A.6 (calibration): C7-frozen bitwise identity AND C7-fresh-null
+  Wilson bands AND C7-positivity > 0.50.
 - G6A.7 (multiplicity sanity): report P(≥1 nominal violation in 40
   v5-G5C comparisons | exact nulls) ≈ 1−0.95⁴⁰ = 87.1% under the
   independence illustration as a limits-of-inference paragraph; no
   retroactive change to any v5 verdict.
 
 Adjudication map (registered):
-- G6A.2 PASS + G6A.4 PASS ⇒ numerical-artifact + fluctuation reading
-  SUPPORTED for the G5C violation; the form-sensing reading gets NO
-  support from v5.
-- G6A.4 FAIL (torus vs HIPREC still separated beyond margin) ⇒
-  leakage/out-of-interface mechanism NOT excluded; before any
-  mechanism claim, v6.2's strict-I0 equivalence construction is the
-  next registered step.
+- G6A.2 + G6A.4 EQUIVALENCE ESTABLISHED ⇒ numerical-artifact +
+  fluctuation reading SUPPORTED for the G5C violation; the
+  form-sensing reading gets NO support from v5. Per the claim ceiling
+  this does NOT establish that approximation CAUSED the v5 offset.
+- G6A.4 SEPARATION ESTABLISHED (CI beyond margin) ⇒ leakage /
+  out-of-interface mechanism NOT excluded; before any mechanism claim,
+  v6.2's strict-I0 equivalence construction is the next registered
+  step.
+- G6A.4 INCONCLUSIVE ⇒ no mechanism verdict from this battery; a
+  higher-REPS rerun requires a dated amendment + fresh namespaces.
 - Any FAIL of G6A.1/G6A.6 ⇒ engine defect: halt, fix, re-run v6.1 in
   fresh namespaces; no v6.2 until clean.
 
-## Seed namespaces (reserved before drawing; crashed attempts stay consumed)
+## Reproducibility tiers (Amendment 1)
 
-Registry series "v6.1-diag": 3010000–3099999.
-Per arm-cell block of 4000, order A1,A2,A3,A4,A5 × (E3|n10000,
-E5|n1000): 8 blocks × 4000 = 32,000 seeds → 3010000–3041999.
-Permutation control uses deterministic relabeling of dose draws
-(no new seeds). Collision audit vs full registry run at launch
-(CHECKLIST item 11).
+Replication must separately report:
+- R0 random-input identity: per-cloud SHA-256 over canonical
+  little-endian float64 bytes (shape header + C-order bytes) of raw
+  generated arrays.
+- R1 numerical identity: bitwise comparison of scores, features,
+  fitted parameters (NaN/Inf compared as bit patterns; a tolerance
+  mode additionally reports abs/rel/ULP differences and MUST NOT let
+  NaN comparisons escape mismatch detection).
+- R2 decision identity: per-cloud decision equality for every observer.
+- R3 inferential identity: rates, CIs, gate verdicts.
+Same-seed replication = computational reproducibility only; fresh-seed
+confirmation is a separate statistical result and is what the
+namespace discipline buys.
+
+Engine requirements: explicit Generator(PCG64(SeedSequence([namespace,
+component]))) with registered distinct component ids (uniforms,
+proposals, acceptance tests, permutations) for all NEW v6 streams; A1
+and A3 keep the legacy v5 calling convention verbatim (changing the
+stream would change the draws even under the same nominal law).
+Thread env (OMP_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1,
+MKL_NUM_THREADS=1, BLIS_NUM_THREADS=1, NUMEXPR_NUM_THREADS=1,
+PYTHONHASHSEED=0, CUDA_VISIBLE_DEVICES="") exported before numpy/
+scipy import; v6.1 is CPU-only on all hosts (GPU lanes separate).
+Manifest records: git commit + clean-tree status; python/numpy/scipy
+versions and file hashes; BLAS vendor and build config; CPU model and
+SIMD feature set; RNG component map; exact binary values (hex float)
+of L, sigma, grids, thresholds; sampler certificate hashes; per-cloud
+input hashes; outputs (scores, decisions, CIs, gate results).
+Replication harness exits NONZERO on registered failure. Record
+decision-boundary margins m(X) = s(X) − τ per cloud (direction
+reversed for O1's ≤-rule) so 1e-12-scale score differences are
+assessed against actual decision margins.
+
+## Claim ceiling (Amendment 1)
+
+Disappearance of the v5 offset under corrected sampling supports
+observational equivalence at the registered experimental resolution;
+it does NOT establish that numerical approximation caused the original
+discrepancy. No form-sensing, topology-sensing, or violation of the
+mathematical TV ceiling may be inferred from failure to establish
+equivalence.
+
+## Seed namespaces (Amendment 1 — corrected ledger, atomic reservation)
+
+Registry series "v6.1-diag": 3010000–3149999. Reservation is ATOMIC:
+all ranges below are written to the registry (status reserved) BEFORE
+any RNG initialization or sample generation; status flips to consumed
+at launch. A crash after reservation still consumes them. (Amendment 1
+correction: five arms × two cells = TEN 12,000-seed blocks, not eight
+× 4,000.)
+
+- A1  E3|n10000: 3010000–3021999   A1  E5|n1000: 3022000–3033999
+- A2  E3|n10000: 3034000–3045999   A2  E5|n1000: 3046000–3057999
+- A3  E3|n10000: 3058000–3069999   A3  E5|n1000: 3070000–3081999
+- A4  E3|n10000: 3082000–3093999   A4  E5|n1000: 3094000–3105999
+- A5  E3|n10000: 3106000–3117999   A5  E5|n1000: 3118000–3129999
+
+- C7-fresh-null E3|n10000: 3130000–3134999
+- C7-fresh-null E5|n1000:  3135000–3139999
+- C7-positivity (torus E3|n10000): 3140000–3144999
+- Development dry-run (end-to-end, no gates, 500 clouds/arm/cell,
+  must pass on both hosts before any gated namespace is touched):
+  3145000–3149999.
+Permutation control (C3) relabels dose draws plus its registered
+permutation component (no new seeds). Collision audit vs full registry
+executed at reservation (CHECKLIST item 11).
+
+## Execution split (registered)
+
+Dose split across fleet hosts BY ARM (keeps per-arm streams
+contiguous): X99 (192.168.50.167) runs A1, A2, A3; 4070Ti
+(192.168.50.3) runs A4, A5 + C7 controls. Dry run must pass end-to-end
+on both hosts before any gated namespace is touched.
 
 ## Halt rules
 
 - Any gate infrastructure error (import, hash, registry) ⇒ halt before
-  first draw; namespace unreserved until first cloud drawn.
+  first draw; reserved namespaces are nevertheless consumed if any
+  generation call has begun.
 - G6A.1 or G6A.6 failure mid-run ⇒ full disclosure, namespace consumed.
-- No new observer, margin, cell or statistic may be added post-draw.
+- No new observer, margin, cell, statistic or CI method may be added
+  post-draw.

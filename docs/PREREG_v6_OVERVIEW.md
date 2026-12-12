@@ -31,9 +31,11 @@ after the preceding gate-relevant battery is adjudicated.
   findings.
   (b) WM sampler density-match audit — DONE,
   results/density_match_audit_v6.json: H²₁ = 3.36e-8 at E3|n10000 @4001
-  grid; cloud-level systematic-offset bound ≈1.83pp (Hellinger
-  tensorisation); O(step²) convergence on the 4001/16001/64001 ladder;
-  250k-draw two-sample KS never rejects at α=0.01.
+  grid; cloud-level TV upper bound ≈2.6pp (corrected 2026-12-12:
+  √(1−(1−H²₁)^{2n}); the earlier 1.83pp figure was the joint Hellinger
+  distance, not a TV bound); O(step²) convergence on the
+  4001/16001/64001 ladder; 250k-draw two-sample KS never rejects at
+  α=0.01 (coefficient corrected to 1.628).
 - **v6.1 — G6A null-control adjudication battery.** Registered in
   docs/PREREG_v6_1.md. Diagnostic-namespace draws only.
 - **v6.2 — G6B geometry/topology battery (DRAFT, unregistered).**

@@ -13,10 +13,19 @@ Outputs: results/density_match_audit_v6.json
 """
 import json
 import os
+import sys
 import numpy as np
 
-from v3_common import SIGMA, L_of, reserve, mark_consumed
+from v3_common import SIGMA, L_of, reserve, mark_consumed, load_registry
 from env import periodized_cdf_grid
+
+
+def registry_consumed_exact(name, lo, hi):
+    for e in load_registry()["ranges"]:
+        if e["name"] == name and e["lo"] == lo and e["hi"] == hi \
+                and e["status"] == "consumed":
+            return True
+    return False
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "results", "density_match_audit_v6.json")
@@ -52,11 +61,15 @@ def analytic_audit(E, n, npts):
     tv = 0.5 * np.trapezoid(np.abs(ftrue - fsam), xq)
     h2 = 0.5 * np.trapezoid((np.sqrt(ftrue) - np.sqrt(fsam)) ** 2, xq)
     # tensorised bounds on joint TV for n i.i.d. clouds:
-    bound_hellinger = float(np.sqrt(max(0.0, 1.0 - (1.0 - h2) ** n)))
+    # AMENDED 2026-12-12 (ChatGPT pre-exec review, defect 1): the previous
+    # sqrt(1-(1-h2)**n) is the JOINT HELLINGER DISTANCE H_n, not a TV bound.
+    # Valid bound: TV_n <= sqrt(1-(1-H1^2)^(2n)). Stable forms below.
+    h_n2 = float(-np.expm1(n * np.log1p(-h2)))            # H_n^2
+    bound_tv = float(np.sqrt(max(0.0, -np.expm1(2.0 * n * np.log1p(-h2)))))
     bound_linear = float(min(1.0, n * tv))
     return dict(E=E, n=n, npts=npts, L=L, grid_step=step,
                 tv_1=float(tv), h2_1=float(h2),
-                tv_n_bound_hellinger=bound_hellinger,
+                h_n=h_n2, tv_n_bound=bound_tv,
                 tv_n_bound_linear=bound_linear)
 
 
@@ -74,7 +87,9 @@ def empirical_audit(E, n, npts, seed_lo):
     cdf_t = np.searchsorted(np.sort(xt), allv, side="right") / N_EMP
     cdf_w = np.searchsorted(np.sort(xw), allv, side="right") / N_EMP
     ks = float(np.max(np.abs(cdf_t - cdf_w)))
-    ks_crit = float(1.36 * np.sqrt(2.0 / N_EMP))  # alpha=0.01 two-sample
+    # AMENDED 2026-12-12: 1.36 is the alpha=0.05 two-sample coefficient;
+    # alpha=0.01 asymptotic coefficient is 1.628. Non-rejection unchanged.
+    ks_crit = float(1.628 * np.sqrt(2.0 / N_EMP))  # alpha=0.01 two-sample
     edge = 0.49 * L
     tail_t = int(np.sum(np.abs(xt) >= edge))
     tail_w = int(np.sum(np.abs(xw) >= edge))
@@ -94,20 +109,29 @@ def main():
         for npts in LADDER:
             out["analytic"].append(analytic_audit(E, n, npts))
     # empirical ladder: registered DIAG draws
+    recompute = "--recompute" in sys.argv
     lo = DIAG_NS
     for (E, n) in CELLS:
         for npts in LADDER:
             name = f"v6-diag densmatch E{E} n{n} npts{npts}"
-            reserve(name, lo, lo + DIAG_SPAN - 1)
+            if recompute:
+                # pure recompute on the SAME frozen seeds: allowed only when
+                # the namespace is already consumed under this exact label.
+                if not registry_consumed_exact(name, lo, lo + DIAG_SPAN - 1):
+                    raise SystemExit("RECOMPUTE REFUSED: no matching consumed "
+                                     f"entry for {name} [{lo},{lo+DIAG_SPAN-1}]")
+            else:
+                reserve(name, lo, lo + DIAG_SPAN - 1)
             out["empirical"].append(empirical_audit(E, n, npts, lo))
-            mark_consumed(name)
+            if not recompute:
+                mark_consumed(name)
             lo += DIAG_SPAN
     with open(OUT, "w") as f:
         json.dump(out, f, indent=1)
     for a in out["analytic"]:
         print(f"ANALYTIC E{a['E']}|n{a['n']} npts={a['npts']}: "
               f"TV1={a['tv_1']:.3e} H2_1={a['h2_1']:.3e} "
-              f"TVn<Hell {a['tv_n_bound_hellinger']:.4f} "
+              f"TVn<bound {a['tv_n_bound']:.4f} "
               f"/ <lin {a['tv_n_bound_linear']:.4f}")
     for e in out["empirical"]:
         print(f"EMPIRICAL E{e['E']}|n{e['n']} npts={e['npts']}: "
