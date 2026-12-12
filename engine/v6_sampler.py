@@ -44,16 +44,26 @@ def image_mass_on_domain(L, sigma, k):
 
 
 def choose_K(L, sigma, budget=TRUNC_BUDGET):
-    """Smallest K whose omitted-image mass on the domain is <= budget,
-    verified EXACTLY via NormalDist.cdf (Mills bound only seeds the start)."""
-    K = max(1, int(math.ceil(sigma / L * (2.0 * math.log(2.0 * L / (sigma * budget)) ) ** 0.5)))
+    """Smallest K whose omitted-image mass on the domain is <= budget.
+    Bound is the Mills-ratio upper bound per image (mass_k <= Q(a_k),
+    a_k = (|k|L - L/2)/sigma), guaranteed >= true mass and never
+    underflows to a false zero; exact sf-difference mass is reported
+    for diagnostics only."""
+    K = max(1, int(math.ceil(sigma / L * (2.0 * math.log(2.0 * L / (sigma * budget))) ** 0.5)))
     while True:
-        trunc = sum(image_mass_on_domain(L, sigma, k) for k in
-                    [-(K + j) for j in range(1, 4)] + [K + j for j in range(1, 4)])
-        # upper-bound the remaining tail by the next image (geometric-ish)
-        nxt = image_mass_on_domain(L, sigma, K + 4)
-        if trunc + 3.0 * nxt <= budget:
-            return K, trunc + 3.0 * nxt
+        # tail sum over |k| >= K+1, both signs: bound by 2*sum of Mills tails
+        trunc = 0.0
+        kk = K + 1
+        while True:
+            term = 2.0 * mills_upper((kk * L - L / 2.0) / sigma)
+            trunc += term
+            if term <= budget * 1e-3 or kk > K + 50:
+                break
+            kk += 1
+        if trunc <= budget:
+            exact = sum(image_mass_on_domain(L, sigma, k)
+                        for k in range(-(K + 3), K + 4) if abs(k) > K)
+            return K, trunc, exact
         K += 1
 
 
@@ -79,7 +89,7 @@ def envelope_M(L, sigma, K):
 def wm_hiprec_1d(n, L, sigma, rng):
     """Rejection sampler for the periodized Gaussian on [-L/2, L/2).
     Returns (samples, cert). rng: numpy Generator (explicit stream)."""
-    K, trunc = choose_K(L, sigma)
+    K, trunc, exact = choose_K(L, sigma)
     M, dmax = envelope_M(L, sigma, K)
     out = np.empty(n)
     filled = 0
@@ -95,7 +105,8 @@ def wm_hiprec_1d(n, L, sigma, rng):
         filled += take
         nacc += int(acc.sum())
         ntot += m
-    cert = dict(K=K, truncation_mass_bound=trunc, M=M, grid_max=dmax,
+    cert = dict(K=K, truncation_mass_bound=trunc, truncation_mass_exact=exact,
+                M=M, grid_max=dmax,
                 eps1=trunc,  # 1/2 int|fhat - f| <= omitted mass on domain
                 accept_frac=nacc / ntot, theory_accept=1.0 / (M * L))
     return out, cert
@@ -106,11 +117,11 @@ def selftest():
     ok = True
     for name, E, n in cells:
         L = 2.0 * SIGMA_DEFAULT * ND.inv_cdf(1.0 - E / (2.0 * n))
-        K, trunc = choose_K(L, SIGMA_DEFAULT)
+        K, trunc, exact = choose_K(L, SIGMA_DEFAULT)
         M, dmax = envelope_M(L, SIGMA_DEFAULT, K)
         print(f"{name}: L={L:.6f} L/sigma={L/SIGMA_DEFAULT:.3f} K={K} "
-              f"trunc_bound={trunc:.2e} M={M:.6f} theory_accept="
-              f"{1.0/(M*L):.4f}")
+              f"trunc_bound={trunc:.2e} trunc_exact={exact:.2e} M={M:.6f} "
+              f"theory_accept={1.0/(M*L):.4f}")
         if trunc > TRUNC_BUDGET:
             ok = False
             print("  FAIL truncation budget")
