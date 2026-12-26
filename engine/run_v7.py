@@ -91,7 +91,8 @@ def fidelity_gate(dev):
     r = subprocess.run(
         [sys.executable, os.path.join(HERE, "warp_cm.py"), "--mode",
          "verify", "--device", str(dev), "--limit", "400",
-         "--expect-rows", str(VERIFY_ROWS), "--tag", "v7pre"],
+         "--expect-rows", str(VERIFY_ROWS),
+         "--tag", os.environ.get("V7_GATE_TAG", "v7pre")],
         capture_output=True, text=True)
     print(r.stdout[-500:], r.stderr[-300:], flush=True)
     if r.returncode != 0:
