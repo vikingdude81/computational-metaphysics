@@ -82,17 +82,20 @@ def host_id():
 
 def fidelity_gate(dev):
     """Registered-row fidelity verify; returns (artifact path, sha)."""
+    gp = os.path.join(RES, f"warp_fidelity_v7pre_"
+                         f"{datetime.date.today().isoformat()}.json")
+    # gate evidence is NOT a one-shot dose artifact: re-runs overwrite it
+    if os.path.exists(gp):
+        os.remove(gp)
     r = subprocess.run(
         [sys.executable, os.path.join(HERE, "warp_cm.py"), "--mode",
-         "verify", "--device", dev, "--limit", "400",
+         "verify", "--device", str(dev), "--rows", str(VERIFY_ROWS),
          "--expect-rows", str(VERIFY_ROWS), "--tag", "v7pre"],
         capture_output=True, text=True)
     print(r.stdout[-500:], r.stderr[-300:], flush=True)
     if r.returncode != 0:
         raise SystemExit("FIDELITY GATE FAIL/absent — aborting before "
                          "any reserve (fail-closed, PREREG_v7)")
-    gp = os.path.join(RES, f"warp_fidelity_v7pre_"
-                         f"{datetime.date.today().isoformat()}.json")
     g = json.load(open(gp))
     assert g["verdict"] == "PASS"
     return gp, sha256_file(gp)
