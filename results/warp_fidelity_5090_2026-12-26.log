@@ -1,0 +1,52 @@
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, Driver 13.5
+   Devices:
+     "cpu"      : "AMD64 Family 25 Model 8 Stepping 2, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+     "cuda:1"   : "NVIDIA GeForce RTX 5070 Ti" (16 GiB, sm_120, mempool enabled)
+   CUDA peer access:
+     Not supported
+   Kernel cache:
+     \\?\C:\Users\akbon\AppData\Local\NVIDIA\warp\Cache\1.20.1
+Module __main__ 67632ae load on device 'cuda:0' took 9.52 ms  (cached)
+[verify] bounded_uniform|E10|n1000 done (0s)
+[verify] bounded_uniform|E10|n10000 done (1s)
+[verify] bounded_uniform|E1|n1000 done (1s)
+[verify] bounded_uniform|E1|n10000 done (2s)
+[verify] bounded_uniform|E3|n1000 done (2s)
+[verify] bounded_uniform|E3|n10000 done (3s)
+[verify] bounded_uniform|E5|n1000 done (3s)
+[verify] bounded_uniform|E5|n10000 done (3s)
+[verify] plane|E10|n1000 done (3s)
+[verify] plane|E10|n10000 done (4s)
+[verify] plane|E1|n1000 done (4s)
+[verify] plane|E1|n10000 done (5s)
+[verify] plane|E3|n1000 done (5s)
+[verify] plane|E3|n10000 done (6s)
+[verify] plane|E5|n1000 done (6s)
+[verify] plane|E5|n10000 done (7s)
+[verify] torus|E10|n1000 done (7s)
+[verify] torus|E10|n10000 done (8s)
+[verify] torus|E1|n1000 done (8s)
+[verify] torus|E1|n10000 done (9s)
+[verify] torus|E3|n1000 done (9s)
+[verify] torus|E3|n10000 done (10s)
+[verify] torus|E5|n1000 done (10s)
+[verify] torus|E5|n10000 done (11s)
+[verify] trunc_gauss|E10|n1000 done (11s)
+[verify] trunc_gauss|E10|n10000 done (12s)
+[verify] trunc_gauss|E1|n1000 done (12s)
+[verify] trunc_gauss|E1|n10000 done (13s)
+[verify] trunc_gauss|E3|n1000 done (13s)
+[verify] trunc_gauss|E3|n10000 done (14s)
+[verify] trunc_gauss|E5|n1000 done (14s)
+[verify] trunc_gauss|E5|n10000 done (15s)
+[verify] wrapped_matched|E10|n1000 done (15s)
+[verify] wrapped_matched|E10|n10000 done (17s)
+[verify] wrapped_matched|E1|n1000 done (17s)
+[verify] wrapped_matched|E1|n10000 done (19s)
+[verify] wrapped_matched|E3|n1000 done (19s)
+[verify] wrapped_matched|E3|n10000 done (21s)
+[verify] wrapped_matched|E5|n1000 done (21s)
+[verify] wrapped_matched|E5|n10000 done (23s)
+VERIFY rows=16000 stat-mismatch(atol 1e-09)=0 decision-flips=0 worst|ds2|=2.55e-14 worst|ds5|=2.62e-14 wall=22.6s
