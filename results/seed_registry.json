@@ -929,6 +929,666 @@
    "lo": 4097500,
    "hi": 4099999,
    "status": "consumed"
+  },
+  {
+   "name": "warp-plan-smoke1 TAUPOOL E1.5 n1000",
+   "lo": 4100000,
+   "hi": 4101999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-smoke1 TAUPOOL E1.5 n10000",
+   "lo": 4102000,
+   "hi": 4103999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-smoke2 TAUPOOL E1.5 n1000",
+   "lo": 4104000,
+   "hi": 4105999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-smoke2 TAUPOOL E1.5 n10000",
+   "lo": 4106000,
+   "hi": 4107999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-smoke3 TAUPOOL E1.5 n1000",
+   "lo": 4108000,
+   "hi": 4109999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-smoke3 TAUPOOL E1.5 n10000",
+   "lo": 4110000,
+   "hi": 4111999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-smoke3 plane E1.5 n1000",
+   "lo": 4112000,
+   "hi": 4112063,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-smoke3 plane E1.5 n10000",
+   "lo": 4112064,
+   "hi": 4112127,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-smoke3 torus E1.5 n1000",
+   "lo": 4112128,
+   "hi": 4112191,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-smoke3 torus E1.5 n10000",
+   "lo": 4112192,
+   "hi": 4112255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier TAUPOOL E1.0 n1000",
+   "lo": 4112256,
+   "hi": 4114255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier TAUPOOL E1.0 n10000",
+   "lo": 4114256,
+   "hi": 4116255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier TAUPOOL E1.5 n1000",
+   "lo": 4116256,
+   "hi": 4118255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier TAUPOOL E1.5 n10000",
+   "lo": 4118256,
+   "hi": 4120255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier TAUPOOL E2.0 n1000",
+   "lo": 4120256,
+   "hi": 4122255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier TAUPOOL E2.0 n10000",
+   "lo": 4122256,
+   "hi": 4124255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier TAUPOOL E2.5 n1000",
+   "lo": 4124256,
+   "hi": 4126255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier TAUPOOL E2.5 n10000",
+   "lo": 4126256,
+   "hi": 4128255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier TAUPOOL E3.0 n1000",
+   "lo": 4128256,
+   "hi": 4130255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier TAUPOOL E3.0 n10000",
+   "lo": 4130256,
+   "hi": 4132255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier plane E1.0 n1000",
+   "lo": 4132256,
+   "hi": 4136255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier plane E1.0 n10000",
+   "lo": 4136256,
+   "hi": 4140255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier plane E1.5 n1000",
+   "lo": 4140256,
+   "hi": 4144255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier plane E1.5 n10000",
+   "lo": 4144256,
+   "hi": 4148255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier plane E2.0 n1000",
+   "lo": 4148256,
+   "hi": 4152255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier plane E2.0 n10000",
+   "lo": 4152256,
+   "hi": 4156255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier plane E2.5 n1000",
+   "lo": 4156256,
+   "hi": 4160255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier plane E2.5 n10000",
+   "lo": 4160256,
+   "hi": 4164255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier plane E3.0 n1000",
+   "lo": 4164256,
+   "hi": 4168255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier plane E3.0 n10000",
+   "lo": 4168256,
+   "hi": 4172255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier torus E1.0 n1000",
+   "lo": 4172256,
+   "hi": 4176255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier torus E1.0 n10000",
+   "lo": 4176256,
+   "hi": 4180255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier torus E1.5 n1000",
+   "lo": 4180256,
+   "hi": 4184255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier torus E1.5 n10000",
+   "lo": 4184256,
+   "hi": 4188255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier torus E2.0 n1000",
+   "lo": 4188256,
+   "hi": 4192255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier torus E2.0 n10000",
+   "lo": 4192256,
+   "hi": 4196255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier torus E2.5 n1000",
+   "lo": 4196256,
+   "hi": 4200255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier torus E2.5 n10000",
+   "lo": 4200256,
+   "hi": 4204255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier torus E3.0 n1000",
+   "lo": 4204256,
+   "hi": 4208255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier torus E3.0 n10000",
+   "lo": 4208256,
+   "hi": 4212255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier trunc_gauss E1.0 n1000",
+   "lo": 4212256,
+   "hi": 4216255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier trunc_gauss E1.0 n10000",
+   "lo": 4216256,
+   "hi": 4220255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier trunc_gauss E1.5 n1000",
+   "lo": 4220256,
+   "hi": 4224255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier trunc_gauss E1.5 n10000",
+   "lo": 4224256,
+   "hi": 4228255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier trunc_gauss E2.0 n1000",
+   "lo": 4228256,
+   "hi": 4232255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier trunc_gauss E2.0 n10000",
+   "lo": 4232256,
+   "hi": 4236255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier trunc_gauss E2.5 n1000",
+   "lo": 4236256,
+   "hi": 4240255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier trunc_gauss E2.5 n10000",
+   "lo": 4240256,
+   "hi": 4244255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier trunc_gauss E3.0 n1000",
+   "lo": 4244256,
+   "hi": 4248255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier trunc_gauss E3.0 n10000",
+   "lo": 4248256,
+   "hi": 4252255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier bounded_uniform E1.0 n1000",
+   "lo": 4252256,
+   "hi": 4256255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier bounded_uniform E1.0 n10000",
+   "lo": 4256256,
+   "hi": 4260255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier bounded_uniform E1.5 n1000",
+   "lo": 4260256,
+   "hi": 4264255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier bounded_uniform E1.5 n10000",
+   "lo": 4264256,
+   "hi": 4268255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier bounded_uniform E2.0 n1000",
+   "lo": 4268256,
+   "hi": 4272255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier bounded_uniform E2.0 n10000",
+   "lo": 4272256,
+   "hi": 4276255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier bounded_uniform E2.5 n1000",
+   "lo": 4276256,
+   "hi": 4280255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier bounded_uniform E2.5 n10000",
+   "lo": 4280256,
+   "hi": 4284255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier bounded_uniform E3.0 n1000",
+   "lo": 4284256,
+   "hi": 4288255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier bounded_uniform E3.0 n10000",
+   "lo": 4288256,
+   "hi": 4292255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier wrapped_matched E1.0 n1000",
+   "lo": 4292256,
+   "hi": 4296255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier wrapped_matched E1.0 n10000",
+   "lo": 4296256,
+   "hi": 4300255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier wrapped_matched E1.5 n1000",
+   "lo": 4300256,
+   "hi": 4304255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier wrapped_matched E1.5 n10000",
+   "lo": 4304256,
+   "hi": 4308255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier wrapped_matched E2.0 n1000",
+   "lo": 4308256,
+   "hi": 4312255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier wrapped_matched E2.0 n10000",
+   "lo": 4312256,
+   "hi": 4316255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier wrapped_matched E2.5 n1000",
+   "lo": 4316256,
+   "hi": 4320255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier wrapped_matched E2.5 n10000",
+   "lo": 4320256,
+   "hi": 4324255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier wrapped_matched E3.0 n1000",
+   "lo": 4324256,
+   "hi": 4328255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-e1frontier wrapped_matched E3.0 n10000",
+   "lo": 4328256,
+   "hi": 4332255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower TAUPOOL E1.0 n1000",
+   "lo": 4332256,
+   "hi": 4334255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower TAUPOOL E1.0 n10000",
+   "lo": 4334256,
+   "hi": 4336255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower TAUPOOL E2.0 n1000",
+   "lo": 4336256,
+   "hi": 4338255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower TAUPOOL E2.0 n10000",
+   "lo": 4338256,
+   "hi": 4340255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower TAUPOOL E3.0 n1000",
+   "lo": 4340256,
+   "hi": 4342255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower TAUPOOL E3.0 n10000",
+   "lo": 4342256,
+   "hi": 4344255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower TAUPOOL E4.0 n1000",
+   "lo": 4344256,
+   "hi": 4346255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower TAUPOOL E4.0 n10000",
+   "lo": 4346256,
+   "hi": 4348255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower TAUPOOL E5.0 n1000",
+   "lo": 4348256,
+   "hi": 4350255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower TAUPOOL E5.0 n10000",
+   "lo": 4350256,
+   "hi": 4352255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower plane E1.0 n1000",
+   "lo": 4352256,
+   "hi": 4360255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower plane E1.0 n10000",
+   "lo": 4360256,
+   "hi": 4368255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower plane E2.0 n1000",
+   "lo": 4368256,
+   "hi": 4376255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower plane E2.0 n10000",
+   "lo": 4376256,
+   "hi": 4384255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower plane E3.0 n1000",
+   "lo": 4384256,
+   "hi": 4392255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower plane E3.0 n10000",
+   "lo": 4392256,
+   "hi": 4400255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower plane E4.0 n1000",
+   "lo": 4400256,
+   "hi": 4408255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower plane E4.0 n10000",
+   "lo": 4408256,
+   "hi": 4416255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower plane E5.0 n1000",
+   "lo": 4416256,
+   "hi": 4424255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower plane E5.0 n10000",
+   "lo": 4424256,
+   "hi": 4432255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower torus E1.0 n1000",
+   "lo": 4432256,
+   "hi": 4440255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower torus E1.0 n10000",
+   "lo": 4440256,
+   "hi": 4448255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower torus E2.0 n1000",
+   "lo": 4448256,
+   "hi": 4456255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower torus E2.0 n10000",
+   "lo": 4456256,
+   "hi": 4464255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower torus E3.0 n1000",
+   "lo": 4464256,
+   "hi": 4472255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower torus E3.0 n10000",
+   "lo": 4472256,
+   "hi": 4480255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower torus E4.0 n1000",
+   "lo": 4480256,
+   "hi": 4488255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower torus E4.0 n10000",
+   "lo": 4488256,
+   "hi": 4496255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower torus E5.0 n1000",
+   "lo": 4496256,
+   "hi": 4504255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower torus E5.0 n10000",
+   "lo": 4504256,
+   "hi": 4512255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower trunc_gauss E1.0 n1000",
+   "lo": 4512256,
+   "hi": 4520255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower trunc_gauss E1.0 n10000",
+   "lo": 4520256,
+   "hi": 4528255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower trunc_gauss E2.0 n1000",
+   "lo": 4528256,
+   "hi": 4536255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower trunc_gauss E2.0 n10000",
+   "lo": 4536256,
+   "hi": 4544255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower trunc_gauss E3.0 n1000",
+   "lo": 4544256,
+   "hi": 4552255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower trunc_gauss E3.0 n10000",
+   "lo": 4552256,
+   "hi": 4560255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower trunc_gauss E4.0 n1000",
+   "lo": 4560256,
+   "hi": 4568255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower trunc_gauss E4.0 n10000",
+   "lo": 4568256,
+   "hi": 4576255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower trunc_gauss E5.0 n1000",
+   "lo": 4576256,
+   "hi": 4584255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower trunc_gauss E5.0 n10000",
+   "lo": 4584256,
+   "hi": 4592255,
+   "status": "reserved"
   }
  ]
 }

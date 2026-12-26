@@ -1,0 +1,108 @@
+{
+ "label": "WARP-PLAN-BATTERY",
+ "status": "EXPLORATORY-PLANNING",
+ "date": "2026-12-26",
+ "reps": 64,
+ "ns_base": 4108000,
+ "device": "cuda:0",
+ "egrid": [
+  1.5,
+  1.5
+ ],
+ "taus_src": {
+  "E1.5|n1000": "planning-pool ns[4108000,4109999] reps=2000",
+  "E1.5|n10000": "planning-pool ns[4110000,4111999] reps=2000"
+ },
+ "note": "planning lane: streams are numpy-exact PCG64 on a FRESH reserved namespace; used only for prospective power analysis, never quoted as registered evidence; pat = joint 8-pattern histogram, bit0=O1 hit, bit1=O2, bit2=O5 (enables union/AND rule power from one battery)",
+ "cells": {
+  "plane|E1.5|n1000": {
+   "ns": [
+    4112000,
+    4112063
+   ],
+   "reps": 64,
+   "inv2": 0,
+   "inv5": 0,
+   "o1": 5,
+   "o2": 8,
+   "o5": 6,
+   "pat": [
+    55,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    4
+   ]
+  },
+  "plane|E1.5|n10000": {
+   "ns": [
+    4112064,
+    4112127
+   ],
+   "reps": 64,
+   "inv2": 0,
+   "inv5": 0,
+   "o1": 1,
+   "o2": 1,
+   "o5": 2,
+   "pat": [
+    60,
+    1,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "torus|E1.5|n1000": {
+   "ns": [
+    4112128,
+    4112191
+   ],
+   "reps": 64,
+   "inv2": 0,
+   "inv5": 0,
+   "o1": 3,
+   "o2": 3,
+   "o5": 10,
+   "pat": [
+    51,
+    1,
+    2,
+    0,
+    7,
+    2,
+    1,
+    0
+   ]
+  },
+  "torus|E1.5|n10000": {
+   "ns": [
+    4112192,
+    4112255
+   ],
+   "reps": 64,
+   "inv2": 0,
+   "inv5": 0,
+   "o1": 9,
+   "o2": 7,
+   "o5": 16,
+   "pat": [
+    48,
+    0,
+    0,
+    0,
+    7,
+    2,
+    0,
+    7
+   ]
+  }
+ },
+ "wall_s": 0.6
+}

@@ -1,6 +1,7 @@
 """v5 shared machinery: five-arm environment streams, blind pooled learner
 features, unified O5 stat+Lhat, McNemar helpers. See docs/PREREG_v5.md.
 """
+import fractions
 import math
 import os
 import sys
@@ -73,12 +74,21 @@ def base_row_stats(x, seed):
 # ---------------- paired statistics (registered) ----------------
 
 def mcnemar_p(b, c):
+    # Exact two-sided exact-binomial McNemar. Fixed 2026-12-26 after external
+    # review flagged that sum(comb)*0.5**n underflows to 0 (OverflowError via
+    # int*0.0 handling / spurious p=0) for discordant counts >~1000, i.e. the
+    # scale of the Warp planning batteries. math.ldexp scales the exact
+    # integer tail by 2^-n without float underflow. Small-count values are
+    # bit-identical to the old implementation, so all registered v5/v6
+    # adjudications are unchanged.
     n = b + c
     if n == 0:
         return 1.0
     k = min(b, c)
-    tail = sum(math.comb(n, i) for i in range(k + 1)) * (0.5 ** n)
-    return min(1.0, 2.0 * tail)
+    tail_int = sum(math.comb(n, i) for i in range(k + 1))
+    # Fraction keeps the exact integer/2^n ratio; float() rounds correctly and
+    # underflows to 0.0 only when p < 5e-324 (true zero for all inference).
+    return min(1.0, 2.0 * float(fractions.Fraction(tail_int, 1 << n)))
 
 
 def paired_ci(b, c, N, z=1.96):

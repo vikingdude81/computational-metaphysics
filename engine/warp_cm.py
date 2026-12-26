@@ -217,49 +217,97 @@ def do_verify(args):
             if dO1 != r["d_O1"] or dO2 != r["d_O2"] or dO5 != r["d_O5"]:
                 flip += 1
         print(f"[verify] {key} done ({time.time()-t0:.0f}s)", flush=True)
+    verdict = "PASS" if (bad == 0 and flip == 0 and tot == args.expect_rows) else "FAIL"
+    gate = dict(verdict=verdict, rows=tot, expect_rows=args.expect_rows,
+                stat_mismatch=bad, decision_flips=flip, atol=args.atol,
+                worst_ds2=worst_s2, worst_ds5=worst_s5,
+                wall_s=round(time.time() - t0, 1),
+                reference=os.path.basename(os.path.join(RES, "followup_v5_2026-12-11.json")),
+                tau_file_sha=sha256_file(os.path.join(RES, "calibration_tau_v5_attempt2_validated.json")),
+                device=dev, warp=wp.__version__, numpy=np.__version__,
+                date=datetime.date.today().isoformat())
+    gp = os.path.join(RES, f"warp_fidelity_{args.tag or 'gate'}_{datetime.date.today().isoformat()}.json")
+    write_new(gp, gate)
     print(f"VERIFY rows={tot} stat-mismatch(atol {args.atol})={bad} "
           f"decision-flips={flip} worst|ds2|={worst_s2:.2e} "
-          f"worst|ds5|={worst_s5:.2e} wall={time.time()-t0:.1f}s")
+          f"worst|ds5|={worst_s5:.2e} wall={time.time()-t0:.1f}s -> {verdict} "
+          f"(gate artifact {gp} sha={sha256_file(gp)[:8]})")
+    if verdict == "FAIL":
+        raise SystemExit(1)  # fail closed: planning must not run without PASS
 
 
 def do_plan(args):
     reps = args.reps
     date = datetime.date.today().isoformat()
+    tag = args.tag or date
+    reg = json.load(open(os.path.join(RES, "seed_registry.json")))
+    base = max([PLAN_NS - 1] + [e["hi"] for e in reg["ranges"]]) + 1
+    if args.ns_base:
+        base = max(base, args.ns_base)
     tau = json.load(open(os.path.join(RES, "calibration_tau_v5_attempt2_validated.json")))["tau"]
     dev = args.device
+    envs = tuple(args.envs.split(",")) if args.envs else ENVS
+    if args.egrid:
+        egrid = [float(x) for x in args.egrid.split(",")]
+        cells = [(E, n) for E in egrid for n in (1000, 10000)]
+    else:
+        cells = CELLS
+    # Taus: external review 2026-12-26 established that the validated v5
+    # attempt-2 taus for O1/O2/O5 are STRUCTURALLY E-invariant (plane null
+    # ignores E; no observer sees L; verified identical across registered E
+    # in the tau file). For non-registered E we therefore INHERIT the frozen
+    # per-n taus instead of refitting on-demand pools, which only injected
+    # quantile noise (SE(alpha-hat) ~0.49 pp at m=2000) into the frontier.
+    # (Battery e1frontier/rulepower were launched before this amendment;
+    # their artifacts disclose the planning-pool taus used.)
+    taus_src = {}
+    for (E, n) in cells:
+        keyc = CELL_KEY(E, n)
+        if all(f"{a}|{keyc}" in tau for a in ("O1", "O2", "O5")):
+            taus_src[keyc] = "registered"
+        else:
+            for a in ("O1", "O2", "O5"):
+                tau[f"{a}|{keyc}"] = tau[f"{a}|E3|n{n}"]
+            taus_src[keyc] = "inherited-frozen-v5-attempt2-per-n"
     out = dict(label="WARP-PLAN-BATTERY", status="EXPLORATORY-PLANNING",
-               date=date, reps=reps, ns_base=PLAN_NS, device=dev,
+               date=date, reps=reps, ns_base=base, device=dev,
+               egrid=[c[0] for c in cells], taus_src=taus_src,
                note=("planning lane: streams are numpy-exact PCG64 on a FRESH "
                      "reserved namespace; used only for prospective power "
-                     "analysis, never quoted as registered evidence"),
+                     "analysis, never quoted as registered evidence; pat = "
+                     "joint 8-pattern histogram, bit0=O1 hit, bit1=O2, bit2=O5 "
+                     "(enables union/AND rule power from one battery)"),
                cells={})
-    idx = 0
     t0 = time.time()
-    for env in ENVS:
-        for (E, n) in CELLS:
+    for env in envs:
+        for (E, n) in cells:
             keyc = CELL_KEY(E, n)
-            lo = PLAN_NS + idx * reps
+            lo = cursor
             hi = lo + reps - 1
-            reserve(f"warp-plan-{date} {env} E{E} n{n}", lo, hi)
+            cursor = hi + 1
+            reserve(f"warp-plan-{tag} {env} E{E} n{n}", lo, hi)
             seeds = range(lo, hi + 1)
             X, ma, ll0 = gen_group(env, E, n, seeds)
             S2, S5, LH = warp_group(X, ma, ll0, dev)
             u = 2.0 * ma
-            d1 = int(np.sum(u <= tau[f"O1|{keyc}"]))
+            h1 = u <= tau[f"O1|{keyc}"]
             v2 = S2 > NEG / 2
             v5 = S5 > NEG / 2
-            d2 = int(np.sum(v2 & (S2 >= tau[f"O2|{keyc}"])))
-            d5 = int(np.sum(v5 & (S5 >= tau[f"O5|{keyc}"])))
+            h2 = v2 & (S2 >= tau[f"O2|{keyc}"])
+            h5 = v5 & (S5 >= tau[f"O5|{keyc}"])
+            pat = (h1.astype(np.uint8) | (h2.astype(np.uint8) << 1)
+                   | (h5.astype(np.uint8) << 2))
+            hist = np.bincount(pat, minlength=8)
             out["cells"][f"{env}|{keyc}"] = dict(
                 ns=[lo, hi], reps=reps,
-                inv2=int(reps - np.sum(v2)), inv5=int(reps - np.sum(v5)),
-                o1=d1, o2=d2, o5=d5)
-            print(f"[plan] {env}|{keyc} o1={d1} o2={d2} o5={d5} "
-                  f"({time.time()-t0:.0f}s)", flush=True)
-            idx += 1
-            mark_consumed(f"warp-plan-{date} {env} E{E} n{n}")
+                inv2=int(reps - int(np.sum(v2))), inv5=int(reps - int(np.sum(v5))),
+                o1=int(np.sum(h1)), o2=int(np.sum(h2)), o5=int(np.sum(h5)),
+                pat=[int(x) for x in hist])
+            print(f"[plan] {env}|{keyc} o1={int(np.sum(h1))} o2={int(np.sum(h2))} "
+                  f"o5={int(np.sum(h5))} ({time.time()-t0:.0f}s)", flush=True)
+            mark_consumed(f"warp-plan-{tag} {env} E{E} n{n}")
     out["wall_s"] = round(time.time() - t0, 1)
-    p = os.path.join(RES, f"warp_plan_{date}.json")
+    p = os.path.join(RES, f"warp_plan_{tag}.json")
     write_new(p, out)
     print(f"PLAN wall={out['wall_s']}s artifact={p} sha={sha256_file(p)[:8]}")
 
@@ -271,6 +319,12 @@ def main():
     ap.add_argument("--reps", type=int, default=1000)
     ap.add_argument("--atol", type=float, default=1e-9)
     ap.add_argument("--limit", type=int, default=10 ** 9)
+    ap.add_argument("--tag", default="")
+    ap.add_argument("--egrid", default="")
+    ap.add_argument("--envs", default="")
+    ap.add_argument("--taureps", type=int, default=2000)
+    ap.add_argument("--ns-base", dest="ns_base", type=int, default=0)
+    ap.add_argument("--expect-rows", dest="expect_rows", type=int, default=16000)
     a = ap.parse_args()
     wp.init()
     if a.mode == "verify":

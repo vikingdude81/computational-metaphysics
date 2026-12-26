@@ -10,6 +10,7 @@ import json
 import math
 import os
 import statistics
+import time
 
 SIGMA = 2.0
 GRID_NAME = "exp-linspace(1,32,40)"
@@ -26,41 +27,86 @@ HISTORICAL = [
 ]
 
 
+_REG_SEEN = False
+
+
 def load_registry():
+    global _REG_SEEN
     if os.path.exists(REGISTRY):
+        _REG_SEEN = True
         with open(REGISTRY) as f:
             return json.load(f)
+    if _REG_SEEN:
+        # external review 2026-12-26: refuse silent re-initialization after
+        # the production registry vanished mid-process (data-loss guard).
+        raise SystemExit("REGISTRY VANISHED mid-session; refusing to "
+                         "reinitialize from HISTORICAL — investigate.")
     reg = {"ranges": [dict(name=n, lo=lo, hi=hi, status="consumed")
                       for (n, lo, hi) in HISTORICAL]}
     return reg
 
 
+def _reg_lock():
+    """Exclusive cross-process lock around read-check-update (reserve and
+    mark_consumed): the os.replace is atomic but the read-check-write cycle
+    is not, so two writers could both pass the overlap check. O_EXCL spin
+    lock; 30 s timeout then fail closed."""
+    lock = REGISTRY + ".lock"
+    t0 = time.time()
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode())
+            return fd, lock
+        except FileExistsError:
+            try:
+                if time.time() - os.path.getmtime(lock) > 120:
+                    os.remove(lock)  # stale lock from a dead writer
+                    continue
+            except OSError:
+                pass
+            if time.time() - t0 > 30:
+                raise SystemExit("REGISTRY LOCK TIMEOUT (30 s): another "
+                                 "writer active or stale lock.")
+            time.sleep(0.1)
+
+
 def reserve(name, lo, hi):
     """Atomically reserve a seed range; fail closed on ANY overlap.
     Reservation before execution = one-shot enforcement."""
-    reg = load_registry()
-    for e in reg["ranges"]:
-        if not (hi < e["lo"] or lo > e["hi"]):
-            raise SystemExit(
-                f"REGISTRY COLLISION: {name} [{lo},{hi}] overlaps "
-                f"{e['name']} [{e['lo']},{e['hi']}] status={e['status']}")
-    reg["ranges"].append(dict(name=name, lo=lo, hi=hi, status="reserved"))
-    tmp = REGISTRY + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(reg, f, indent=1)
-    os.replace(tmp, REGISTRY)
+    fd, lock = _reg_lock()
+    try:
+        reg = load_registry()
+        for e in reg["ranges"]:
+            if not (hi < e["lo"] or lo > e["hi"]):
+                raise SystemExit(
+                    f"REGISTRY COLLISION: {name} [{lo},{hi}] overlaps "
+                    f"{e['name']} [{e['lo']},{e['hi']}] status={e['status']}")
+        reg["ranges"].append(dict(name=name, lo=lo, hi=hi, status="reserved"))
+        tmp = f"{REGISTRY}.tmp.{os.getpid()}"
+        with open(tmp, "w") as f:
+            json.dump(reg, f, indent=1)
+        os.replace(tmp, REGISTRY)
+    finally:
+        os.close(fd)
+        os.remove(lock)
     print(f"registry: reserved {name} [{lo},{hi}]")
 
 
 def mark_consumed(name):
-    reg = load_registry()
-    for e in reg["ranges"]:
-        if e["name"] == name:
-            e["status"] = "consumed"
-    tmp = REGISTRY + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(reg, f, indent=1)
-    os.replace(tmp, REGISTRY)
+    fd, lock = _reg_lock()
+    try:
+        reg = load_registry()
+        for e in reg["ranges"]:
+            if e["name"] == name:
+                e["status"] = "consumed"
+        tmp = f"{REGISTRY}.tmp.{os.getpid()}"
+        with open(tmp, "w") as f:
+            json.dump(reg, f, indent=1)
+        os.replace(tmp, REGISTRY)
+    finally:
+        os.close(fd)
+        os.remove(lock)
 
 
 def L_of(E, n, sigma=SIGMA):
