@@ -1709,6 +1709,18 @@
    "lo": 4744256,
    "hi": 4752255,
    "status": "consumed"
+  },
+  {
+   "name": "calib-v5-val TAIL backfill (ledger correction 2026-12-26)",
+   "lo": 1276800,
+   "hi": 1288799,
+   "status": "consumed"
+  },
+  {
+   "name": "calib-v5-val2 TAIL backfill (ledger correction 2026-12-26)",
+   "lo": 1294400,
+   "hi": 1306399,
+   "status": "consumed"
   }
  ]
 }

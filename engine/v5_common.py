@@ -77,8 +77,8 @@ def mcnemar_p(b, c):
     # Exact two-sided exact-binomial McNemar. Fixed 2026-12-26 after external
     # review flagged that sum(comb)*0.5**n underflows to 0 (OverflowError via
     # int*0.0 handling / spurious p=0) for discordant counts >~1000, i.e. the
-    # scale of the Warp planning batteries. math.ldexp scales the exact
-    # integer tail by 2^-n without float underflow. Small-count values are
+    # scale of the Warp planning batteries. The exact Fraction integer/2^n
+    # ratio replaces the former float scaling; small-count values are
     # bit-identical to the old implementation, so all registered v5/v6
     # adjudications are unchanged.
     n = b + c

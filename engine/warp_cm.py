@@ -244,6 +244,9 @@ def do_plan(args):
     base = max([PLAN_NS - 1] + [e["hi"] for e in reg["ranges"]]) + 1
     if args.ns_base:
         base = max(base, args.ns_base)
+    cursor = base  # regression fix 2026-12-26 (external review): cursor was
+                   # referenced in the cell loop but never initialized after
+                   # on-demand tau pools were removed.
     tau = json.load(open(os.path.join(RES, "calibration_tau_v5_attempt2_validated.json")))["tau"]
     dev = args.device
     envs = tuple(args.envs.split(",")) if args.envs else ENVS

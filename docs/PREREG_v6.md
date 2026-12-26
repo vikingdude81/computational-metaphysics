@@ -1,4 +1,9 @@
-# PREREG v6 — composite-rule promotion battery (O5 ∨ (O1 ∧ O2))
+# PREREG_v6 — Composite-rule promotion battery (DRAFT — SUPERSEDED)
+
+**SUPERSEDED 2026-12-26 by docs/PREREG_v7.md** after pre-lock external
+review (verdict BLOCKER). This draft was never frozen and no namespaces
+were reserved. See docs/reviews/chatgpt-review-prereg-v6-2026-12-26.md.
+
 
 Status: DRAFT — committed before any registered draw. Registered run is
 HOLD until the pre-lock review flow (ChatGPT/Gemini reviewer lanes on the
