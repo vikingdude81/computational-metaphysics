@@ -134,3 +134,28 @@ exercises wiring only and is never used for inference).
 
 sha256 of this file is recorded in the run artifact; the run proceeds only
 with this exact text committed at a clean HEAD.
+
+---
+
+## AMENDMENT 1 — 2026-12-26 (post-draw, pre-adjudication): VAL key collision
+
+Forensics (registered draw warp_v7_2026-12-26.json, sha 07665f53): the two
+`cal7val` ledger rows (seeds 1,308,000-1,347,999, reserved+consumed) shared
+artifact cell keys `plane|E3|n{1000,10000}` with the dose confirmatory plane
+cells; later dose writes silently overwrote the VAL rows (70 cells instead
+of 72). Consequence: the artifact's G7A numbers were adjudicated on the
+1,100-row dose plane streams, not the 20,000/20,000 VAL streams — G7A and
+the run's `final` field are VOID as stated. A second defect is disclosed:
+`out["final"]` gated only on G7B, ignoring the prereg G7A PASS conjunct
+(both fixed in engine/run_v7.py; original artifact left untouched).
+
+Scope intact: dose cells unaffected (8x1800 + 42x1100 + 20x2200 verified);
+G7B/G7C/G7D stand as drawn. VAL remedy: engine/run_v7_val1.py re-draws the
+same reserved VAL namespace bit-identically (AMEND-3 precedent: deterministic
+function of recorded seeds, zero cherry-pick; constants G7A_CEIL_K=1242 /
+G7A_FLOOR_FLAG=658 frozen before any VAL outcome was ever inspected —
+the overwritten 1,100-row dose-plane overlap showed 71 hits/1100, a
+dose-namespace cell, never treated as VAL evidence). Companion artifact
+warp_v7_val1_<date>.json carries the fidelity-gate re-run, dose-artifact
+sha binding, and G7A_rederived; final promotion = G7A_rederived PASS AND
+dose G7B ESTABLISHED. No new namespace consumed.

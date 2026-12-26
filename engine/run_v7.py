@@ -217,7 +217,11 @@ def main():
 
     t0 = time.time()
     for nm, env, E, n, lo, reps in ledger:
-        key = f"{env}|{CELL_KEY(E, n)}"
+        # AMENDMENT-1 (see docs/PREREG_v7.md): VAL cells share env/E/n with
+        # dose confirmatory cells; without a distinct key they silently
+        # overwrote each other in out["cells"].
+        pref = "VAL7|" if nm.startswith("cal7val") else ""
+        key = f"{pref}{env}|{CELL_KEY(E, n)}"
         raw = cell_run(env, E, n, lo, reps, tau_of, dev)
         raw["ns"] = [lo, lo + reps - 1]
         raw["reps"] = reps
@@ -234,7 +238,7 @@ def main():
     # ---- G7A ----
     g7a = {}
     for n in (1000, 10000):
-        e = out["cells"][f"plane|E3|n{n}"]
+        e = out["cells"][f"VAL7|plane|E3|n{n}"]
         kC, k5, N = e["n_c"], e["n_o5"], e["reps"]
         d = kC - k5
         lo95, hi95 = wilson_ci(d, N, 1.96)
@@ -299,7 +303,8 @@ def main():
     out["G7D_exploratory"] = g7d
     out["o1_saturation_boundary"] = O1_SAT_E
 
-    out["final"] = ("C_PROMOTED" if g7b == "ESTABLISHED"
+    out["final"] = ("C_PROMOTED" if (g7a["verdict"] == "PASS"
+                                     and g7b == "ESTABLISHED")
                     else "C_NOT_PROMOTED")
 
     p = os.path.join(RES, f"warp_v7_{'QA_' if QA else ''}{date}.json")
@@ -307,8 +312,8 @@ def main():
     print(f"V7 wall={out['wall_s']}s artifact={p} "
           f"sha={sha256_file(p)[:8]}")
     print("G7A", g7a["verdict"],
-          {f"n{n}": (out['cells'][f'plane|E3|n{n}']['n_c'],
-                     out['cells'][f'plane|E3|n{n}']['reps'])
+          {f"n{n}": (out['cells'][f'VAL7|plane|E3|n{n}']['n_c'],
+                     out['cells'][f'VAL7|plane|E3|n{n}']['reps'])
            for n in (1000, 10000)})
     print("G7B", g7b, f"{n_win}/8 primaries cov={cov}")
     print("FINAL", out["final"])
