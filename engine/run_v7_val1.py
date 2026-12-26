@@ -27,6 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 os.environ.setdefault("V7_QA", "1" if os.environ.get("V7QA") else "")
 
+import os as _os
+_os.environ.setdefault("V7_GATE_TAG", "v7val1")
 import warp as wp  # noqa: E402
 
 import run_v7 as r7  # noqa: E402  (reads V7_QA at import)

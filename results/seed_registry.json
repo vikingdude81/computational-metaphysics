@@ -1721,6 +1721,438 @@
    "lo": 1294400,
    "hi": 1306399,
    "status": "consumed"
+  },
+  {
+   "name": "cal7val plane E3 n1000",
+   "lo": 1308000,
+   "hi": 1327999,
+   "status": "consumed"
+  },
+  {
+   "name": "cal7val plane E3 n10000",
+   "lo": 1328000,
+   "hi": 1347999,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose plane E1 n1000",
+   "lo": 27400,
+   "hi": 28499,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose plane E1 n10000",
+   "lo": 28500,
+   "hi": 29599,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose plane E2 n1000",
+   "lo": 29600,
+   "hi": 30699,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose plane E2 n10000",
+   "lo": 30700,
+   "hi": 31799,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose plane E3 n1000",
+   "lo": 31800,
+   "hi": 32899,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose plane E3 n10000",
+   "lo": 32900,
+   "hi": 33999,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose plane E4 n1000",
+   "lo": 34000,
+   "hi": 35099,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose plane E4 n10000",
+   "lo": 35100,
+   "hi": 36199,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose plane E5 n1000",
+   "lo": 36200,
+   "hi": 37299,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose plane E5 n10000",
+   "lo": 37300,
+   "hi": 38399,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose torus E1 n1000",
+   "lo": 38400,
+   "hi": 39499,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose torus E1 n10000",
+   "lo": 39500,
+   "hi": 40599,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose torus E2 n1000",
+   "lo": 40600,
+   "hi": 41699,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose torus E2 n10000",
+   "lo": 41700,
+   "hi": 42799,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose torus E3 n1000",
+   "lo": 42800,
+   "hi": 44599,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose torus E3 n10000",
+   "lo": 44600,
+   "hi": 46399,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose torus E4 n1000",
+   "lo": 46400,
+   "hi": 48199,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose torus E4 n10000",
+   "lo": 48200,
+   "hi": 49999,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose torus E5 n1000",
+   "lo": 50000,
+   "hi": 51099,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose torus E5 n10000",
+   "lo": 51100,
+   "hi": 52199,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose trunc_gauss E1 n1000",
+   "lo": 52200,
+   "hi": 53299,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose trunc_gauss E1 n10000",
+   "lo": 53300,
+   "hi": 54399,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose trunc_gauss E2 n1000",
+   "lo": 54400,
+   "hi": 55499,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose trunc_gauss E2 n10000",
+   "lo": 55500,
+   "hi": 56599,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose trunc_gauss E3 n1000",
+   "lo": 56600,
+   "hi": 57699,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose trunc_gauss E3 n10000",
+   "lo": 57700,
+   "hi": 58799,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose trunc_gauss E4 n1000",
+   "lo": 58800,
+   "hi": 59899,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose trunc_gauss E4 n10000",
+   "lo": 59900,
+   "hi": 60999,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose trunc_gauss E5 n1000",
+   "lo": 61000,
+   "hi": 62099,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose trunc_gauss E5 n10000",
+   "lo": 62100,
+   "hi": 63199,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose bounded_uniform E1 n1000",
+   "lo": 63200,
+   "hi": 64299,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose bounded_uniform E1 n10000",
+   "lo": 64300,
+   "hi": 65399,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose bounded_uniform E2 n1000",
+   "lo": 65400,
+   "hi": 66499,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose bounded_uniform E2 n10000",
+   "lo": 66500,
+   "hi": 67599,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose bounded_uniform E3 n1000",
+   "lo": 67600,
+   "hi": 68699,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose bounded_uniform E3 n10000",
+   "lo": 68700,
+   "hi": 69799,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose bounded_uniform E4 n1000",
+   "lo": 69800,
+   "hi": 70899,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose bounded_uniform E4 n10000",
+   "lo": 70900,
+   "hi": 71999,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose bounded_uniform E5 n1000",
+   "lo": 72000,
+   "hi": 73099,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose bounded_uniform E5 n10000",
+   "lo": 73100,
+   "hi": 74199,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose wrapped_matched E1 n1000",
+   "lo": 74200,
+   "hi": 75299,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose wrapped_matched E1 n10000",
+   "lo": 75300,
+   "hi": 76399,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose wrapped_matched E2 n1000",
+   "lo": 76400,
+   "hi": 77499,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose wrapped_matched E2 n10000",
+   "lo": 77500,
+   "hi": 78599,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose wrapped_matched E3 n1000",
+   "lo": 78600,
+   "hi": 80399,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose wrapped_matched E3 n10000",
+   "lo": 80400,
+   "hi": 82199,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose wrapped_matched E4 n1000",
+   "lo": 82200,
+   "hi": 83999,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose wrapped_matched E4 n10000",
+   "lo": 84000,
+   "hi": 85799,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose wrapped_matched E5 n1000",
+   "lo": 85800,
+   "hi": 86899,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-dose wrapped_matched E5 n10000",
+   "lo": 86900,
+   "hi": 87999,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front plane E2.5 n1000",
+   "lo": 88000,
+   "hi": 90199,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front plane E2.5 n10000",
+   "lo": 90200,
+   "hi": 92399,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front plane E3.25 n1000",
+   "lo": 92400,
+   "hi": 94599,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front plane E3.25 n10000",
+   "lo": 94600,
+   "hi": 96799,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front torus E2.5 n1000",
+   "lo": 96800,
+   "hi": 98999,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front torus E2.5 n10000",
+   "lo": 99000,
+   "hi": 101199,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front torus E3.25 n1000",
+   "lo": 101200,
+   "hi": 103399,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front torus E3.25 n10000",
+   "lo": 103400,
+   "hi": 105599,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front trunc_gauss E2.5 n1000",
+   "lo": 105600,
+   "hi": 107799,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front trunc_gauss E2.5 n10000",
+   "lo": 107800,
+   "hi": 109999,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front trunc_gauss E3.25 n1000",
+   "lo": 110000,
+   "hi": 112199,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front trunc_gauss E3.25 n10000",
+   "lo": 112200,
+   "hi": 114399,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front bounded_uniform E2.5 n1000",
+   "lo": 114400,
+   "hi": 116599,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front bounded_uniform E2.5 n10000",
+   "lo": 116600,
+   "hi": 118799,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front bounded_uniform E3.25 n1000",
+   "lo": 118800,
+   "hi": 120999,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front bounded_uniform E3.25 n10000",
+   "lo": 121000,
+   "hi": 123199,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front wrapped_matched E2.5 n1000",
+   "lo": 123200,
+   "hi": 125399,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front wrapped_matched E2.5 n10000",
+   "lo": 125400,
+   "hi": 127599,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front wrapped_matched E3.25 n1000",
+   "lo": 127600,
+   "hi": 129799,
+   "status": "consumed"
+  },
+  {
+   "name": "v7-front wrapped_matched E3.25 n10000",
+   "lo": 129800,
+   "hi": 131999,
+   "status": "consumed"
   }
  ]
 }

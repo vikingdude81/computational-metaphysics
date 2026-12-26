@@ -82,8 +82,9 @@ def host_id():
 
 def fidelity_gate(dev):
     """Registered-row fidelity verify; returns (artifact path, sha)."""
-    gp = os.path.join(RES, f"warp_fidelity_v7pre_"
-                         f"{datetime.date.today().isoformat()}.json")
+    gp = os.path.join(RES, f"warp_fidelity_"
+                          f"{os.environ.get('V7_GATE_TAG', 'v7pre')}_"
+                          f"{datetime.date.today().isoformat()}.json")
     # gate evidence is NOT a one-shot dose artifact: re-runs overwrite it
     if os.path.exists(gp):
         os.remove(gp)
