@@ -1,0 +1,43 @@
+{
+ "label": "WARP-V7-ADJ1",
+ "purpose": "adjudication addendum: corrects run_v7_val1.py combined_final key-lookup typo (dose artifact stores G7B verdict under 'G7B_gate'); no data redone",
+ "date": "2026-12-26",
+ "dose_artifact": "warp_v7_2026-12-26.json",
+ "dose_sha256": "07665f53e3a0d74bbead19f61034556d2b90fadba08b9151022e678613922430",
+ "val1_artifact": "warp_v7_val1_2026-12-26.json",
+ "val1_sha256": "6d1224f066c5ac0332dc401079ab708bdee0b8b11b4f35925cb0d1a535d48368",
+ "G7A_rederived": {
+  "n1000": {
+   "c_hits": 1075,
+   "o5_hits": 982,
+   "c_fpr": 0.05375,
+   "o5_fpr": 0.0491,
+   "increment": 0.00465,
+   "increment_ci95": [
+    0.0037975540402291237,
+    0.005692703071184916
+   ],
+   "reject_H0": true,
+   "floor_flag": false
+  },
+  "n10000": {
+   "c_hits": 1237,
+   "o5_hits": 1055,
+   "c_fpr": 0.06185,
+   "o5_fpr": 0.05275,
+   "increment": 0.0091,
+   "increment_ci95": [
+    0.007874964745897273,
+    0.010513583181816773
+   ],
+   "reject_H0": true,
+   "floor_flag": false
+  },
+  "verdict": "PASS"
+ },
+ "G7B_gate": "ESTABLISHED",
+ "G7B_n_win": 6,
+ "G7B_coverage_ok": true,
+ "rule": "final = G7A_rederived PASS AND G7B ESTABLISHED (PREREG_v7 freeze + AMENDMENT 1)",
+ "combined_final_corrected": "C_PROMOTED"
+}

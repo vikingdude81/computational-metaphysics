@@ -30,6 +30,8 @@ def tau_of(arm, E, n):
 tot = flips = 0
 per_cell = {}
 for key, e in art["cells"].items():
+    if key.startswith("VAL7|"):
+        key = key[len("VAL7|"):]
     env, rest = key.split("|", 1)
     Es, ns = rest.split("|")
     E = float(Es[1:])

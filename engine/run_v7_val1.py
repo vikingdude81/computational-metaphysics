@@ -95,7 +95,8 @@ def main():
                       and g7a["n10000"]["reject_H0"] else "FAIL")
     out["G7A_rederived"] = g7a
 
-    dose_g7b = dose.get("G7B", {}).get("verdict", dose.get("G7B_verdict"))
+    dose_g7b = dose.get("G7B", {}).get("G7B_gate",
+                                       dose.get("G7B_verdict"))
     out["combined_final"] = (
         "C_PROMOTED" if (g7a["verdict"] == "PASS"
                          and dose_g7b == "ESTABLISHED")
