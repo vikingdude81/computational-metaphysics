@@ -1,0 +1,93 @@
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, Driver 13.5
+   Devices:
+     "cpu"      : "AMD64 Family 25 Model 8 Stepping 2, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+     "cuda:1"   : "NVIDIA GeForce RTX 5070 Ti" (16 GiB, sm_120, mempool enabled)
+   CUDA peer access:
+     Not supported
+   Kernel cache:
+     \\?\C:\Users\akbon\AppData\Local\NVIDIA\warp\Cache\1.20.1
+registry: reserved warp-plan-2026-12-26 plane E1 n1000 [4000000,4002499]
+Module __main__ 67632ae load on device 'cuda:0' took 5.30 ms  (cached)
+[plan] plane|E1|n1000 o1=130 o2=138 o5=127 (1s)
+registry: reserved warp-plan-2026-12-26 plane E1 n10000 [4002500,4004999]
+[plan] plane|E1|n10000 o1=123 o2=134 o5=131 (11s)
+registry: reserved warp-plan-2026-12-26 plane E3 n1000 [4005000,4007499]
+[plan] plane|E3|n1000 o1=126 o2=133 o5=123 (12s)
+registry: reserved warp-plan-2026-12-26 plane E3 n10000 [4007500,4009999]
+[plan] plane|E3|n10000 o1=116 o2=116 o5=137 (25s)
+registry: reserved warp-plan-2026-12-26 plane E5 n1000 [4010000,4012499]
+[plan] plane|E5|n1000 o1=127 o2=138 o5=116 (27s)
+registry: reserved warp-plan-2026-12-26 plane E5 n10000 [4012500,4014999]
+[plan] plane|E5|n10000 o1=125 o2=124 o5=124 (38s)
+registry: reserved warp-plan-2026-12-26 plane E10 n1000 [4015000,4017499]
+[plan] plane|E10|n1000 o1=141 o2=124 o5=135 (38s)
+registry: reserved warp-plan-2026-12-26 plane E10 n10000 [4017500,4019999]
+[plan] plane|E10|n10000 o1=124 o2=122 o5=134 (43s)
+registry: reserved warp-plan-2026-12-26 torus E1 n1000 [4020000,4022499]
+[plan] torus|E1|n1000 o1=152 o2=375 o5=239 (43s)
+registry: reserved warp-plan-2026-12-26 torus E1 n10000 [4022500,4024999]
+[plan] torus|E1|n10000 o1=156 o2=235 o5=265 (49s)
+registry: reserved warp-plan-2026-12-26 torus E3 n1000 [4025000,4027499]
+[plan] torus|E3|n1000 o1=2292 o2=1901 o5=1955 (49s)
+registry: reserved warp-plan-2026-12-26 torus E3 n10000 [4027500,4029999]
+[plan] torus|E3|n10000 o1=2264 o2=1520 o5=2020 (54s)
+registry: reserved warp-plan-2026-12-26 torus E5 n1000 [4030000,4032499]
+[plan] torus|E5|n1000 o1=2500 o2=996 o5=2491 (55s)
+registry: reserved warp-plan-2026-12-26 torus E5 n10000 [4032500,4034999]
+[plan] torus|E5|n10000 o1=2500 o2=2335 o5=2492 (60s)
+registry: reserved warp-plan-2026-12-26 torus E10 n1000 [4035000,4037499]
+[plan] torus|E10|n1000 o1=2500 o2=2500 o5=2500 (60s)
+registry: reserved warp-plan-2026-12-26 torus E10 n10000 [4037500,4039999]
+[plan] torus|E10|n10000 o1=2500 o2=2380 o5=2500 (65s)
+registry: reserved warp-plan-2026-12-26 trunc_gauss E1 n1000 [4040000,4042499]
+[plan] trunc_gauss|E1|n1000 o1=366 o2=361 o5=349 (66s)
+registry: reserved warp-plan-2026-12-26 trunc_gauss E1 n10000 [4042500,4044999]
+[plan] trunc_gauss|E1|n10000 o1=320 o2=265 o5=351 (71s)
+registry: reserved warp-plan-2026-12-26 trunc_gauss E3 n1000 [4045000,4047499]
+[plan] trunc_gauss|E3|n1000 o1=2394 o2=1173 o5=1632 (72s)
+registry: reserved warp-plan-2026-12-26 trunc_gauss E3 n10000 [4047500,4049999]
+[plan] trunc_gauss|E3|n10000 o1=2381 o2=1773 o5=1661 (77s)
+registry: reserved warp-plan-2026-12-26 trunc_gauss E5 n1000 [4050000,4052499]
+[plan] trunc_gauss|E5|n1000 o1=2500 o2=1058 o5=2434 (78s)
+registry: reserved warp-plan-2026-12-26 trunc_gauss E5 n10000 [4052500,4054999]
+[plan] trunc_gauss|E5|n10000 o1=2500 o2=1588 o5=2428 (83s)
+registry: reserved warp-plan-2026-12-26 trunc_gauss E10 n1000 [4055000,4057499]
+[plan] trunc_gauss|E10|n1000 o1=2500 o2=2478 o5=2500 (84s)
+registry: reserved warp-plan-2026-12-26 trunc_gauss E10 n10000 [4057500,4059999]
+[plan] trunc_gauss|E10|n10000 o1=2500 o2=2420 o5=2500 (89s)
+registry: reserved warp-plan-2026-12-26 bounded_uniform E1 n1000 [4060000,4062499]
+[plan] bounded_uniform|E1|n1000 o1=0 o2=2500 o5=2500 (90s)
+registry: reserved warp-plan-2026-12-26 bounded_uniform E1 n10000 [4062500,4064999]
+[plan] bounded_uniform|E1|n10000 o1=0 o2=2500 o5=2500 (94s)
+registry: reserved warp-plan-2026-12-26 bounded_uniform E3 n1000 [4065000,4067499]
+[plan] bounded_uniform|E3|n1000 o1=510 o2=2500 o5=2500 (94s)
+registry: reserved warp-plan-2026-12-26 bounded_uniform E3 n10000 [4067500,4069999]
+[plan] bounded_uniform|E3|n10000 o1=0 o2=2500 o5=2500 (98s)
+registry: reserved warp-plan-2026-12-26 bounded_uniform E5 n1000 [4070000,4072499]
+[plan] bounded_uniform|E5|n1000 o1=2500 o2=2500 o5=2500 (99s)
+registry: reserved warp-plan-2026-12-26 bounded_uniform E5 n10000 [4072500,4074999]
+[plan] bounded_uniform|E5|n10000 o1=2500 o2=2500 o5=2500 (102s)
+registry: reserved warp-plan-2026-12-26 bounded_uniform E10 n1000 [4075000,4077499]
+[plan] bounded_uniform|E10|n1000 o1=2500 o2=2500 o5=2500 (103s)
+registry: reserved warp-plan-2026-12-26 bounded_uniform E10 n10000 [4077500,4079999]
+[plan] bounded_uniform|E10|n10000 o1=2500 o2=2500 o5=2500 (107s)
+registry: reserved warp-plan-2026-12-26 wrapped_matched E1 n1000 [4080000,4082499]
+[plan] wrapped_matched|E1|n1000 o1=166 o2=326 o5=206 (110s)
+registry: reserved warp-plan-2026-12-26 wrapped_matched E1 n10000 [4082500,4084999]
+[plan] wrapped_matched|E1|n10000 o1=164 o2=228 o5=251 (118s)
+registry: reserved warp-plan-2026-12-26 wrapped_matched E3 n1000 [4085000,4087499]
+[plan] wrapped_matched|E3|n1000 o1=2288 o2=1934 o5=1919 (121s)
+registry: reserved warp-plan-2026-12-26 wrapped_matched E3 n10000 [4087500,4089999]
+[plan] wrapped_matched|E3|n10000 o1=2243 o2=1511 o5=2019 (130s)
+registry: reserved warp-plan-2026-12-26 wrapped_matched E5 n1000 [4090000,4092499]
+[plan] wrapped_matched|E5|n1000 o1=2500 o2=952 o5=2490 (133s)
+registry: reserved warp-plan-2026-12-26 wrapped_matched E5 n10000 [4092500,4094999]
+[plan] wrapped_matched|E5|n10000 o1=2500 o2=2327 o5=2496 (141s)
+registry: reserved warp-plan-2026-12-26 wrapped_matched E10 n1000 [4095000,4097499]
+[plan] wrapped_matched|E10|n1000 o1=2500 o2=2500 o5=2500 (144s)
+registry: reserved warp-plan-2026-12-26 wrapped_matched E10 n10000 [4097500,4099999]
+[plan] wrapped_matched|E10|n10000 o1=2500 o2=2374 o5=2500 (153s)
+wrote E:\computational-metaphysics\results\warp_plan_2026-12-26.json  sha256=a2452a4ecbdbb9bc84ee834464b81fbcc969d2b57a04a6f1d4b3105ef9772d6b
+PLAN wall=153.0s artifact=E:\computational-metaphysics\results\warp_plan_2026-12-26.json sha=a2452a4e

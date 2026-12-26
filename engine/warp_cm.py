@@ -260,7 +260,7 @@ def do_plan(args):
             mark_consumed(f"warp-plan-{date} {env} E{E} n{n}")
     out["wall_s"] = round(time.time() - t0, 1)
     p = os.path.join(RES, f"warp_plan_{date}.json")
-    write_new(p, json.dumps(out, indent=1))
+    write_new(p, out)
     print(f"PLAN wall={out['wall_s']}s artifact={p} sha={sha256_file(p)[:8]}")
 
 

@@ -689,6 +689,246 @@
    "lo": 3162000,
    "hi": 3173999,
    "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 plane E1 n1000",
+   "lo": 4000000,
+   "hi": 4002499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 plane E1 n10000",
+   "lo": 4002500,
+   "hi": 4004999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 plane E3 n1000",
+   "lo": 4005000,
+   "hi": 4007499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 plane E3 n10000",
+   "lo": 4007500,
+   "hi": 4009999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 plane E5 n1000",
+   "lo": 4010000,
+   "hi": 4012499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 plane E5 n10000",
+   "lo": 4012500,
+   "hi": 4014999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 plane E10 n1000",
+   "lo": 4015000,
+   "hi": 4017499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 plane E10 n10000",
+   "lo": 4017500,
+   "hi": 4019999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 torus E1 n1000",
+   "lo": 4020000,
+   "hi": 4022499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 torus E1 n10000",
+   "lo": 4022500,
+   "hi": 4024999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 torus E3 n1000",
+   "lo": 4025000,
+   "hi": 4027499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 torus E3 n10000",
+   "lo": 4027500,
+   "hi": 4029999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 torus E5 n1000",
+   "lo": 4030000,
+   "hi": 4032499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 torus E5 n10000",
+   "lo": 4032500,
+   "hi": 4034999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 torus E10 n1000",
+   "lo": 4035000,
+   "hi": 4037499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 torus E10 n10000",
+   "lo": 4037500,
+   "hi": 4039999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 trunc_gauss E1 n1000",
+   "lo": 4040000,
+   "hi": 4042499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 trunc_gauss E1 n10000",
+   "lo": 4042500,
+   "hi": 4044999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 trunc_gauss E3 n1000",
+   "lo": 4045000,
+   "hi": 4047499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 trunc_gauss E3 n10000",
+   "lo": 4047500,
+   "hi": 4049999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 trunc_gauss E5 n1000",
+   "lo": 4050000,
+   "hi": 4052499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 trunc_gauss E5 n10000",
+   "lo": 4052500,
+   "hi": 4054999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 trunc_gauss E10 n1000",
+   "lo": 4055000,
+   "hi": 4057499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 trunc_gauss E10 n10000",
+   "lo": 4057500,
+   "hi": 4059999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 bounded_uniform E1 n1000",
+   "lo": 4060000,
+   "hi": 4062499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 bounded_uniform E1 n10000",
+   "lo": 4062500,
+   "hi": 4064999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 bounded_uniform E3 n1000",
+   "lo": 4065000,
+   "hi": 4067499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 bounded_uniform E3 n10000",
+   "lo": 4067500,
+   "hi": 4069999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 bounded_uniform E5 n1000",
+   "lo": 4070000,
+   "hi": 4072499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 bounded_uniform E5 n10000",
+   "lo": 4072500,
+   "hi": 4074999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 bounded_uniform E10 n1000",
+   "lo": 4075000,
+   "hi": 4077499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 bounded_uniform E10 n10000",
+   "lo": 4077500,
+   "hi": 4079999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 wrapped_matched E1 n1000",
+   "lo": 4080000,
+   "hi": 4082499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 wrapped_matched E1 n10000",
+   "lo": 4082500,
+   "hi": 4084999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 wrapped_matched E3 n1000",
+   "lo": 4085000,
+   "hi": 4087499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 wrapped_matched E3 n10000",
+   "lo": 4087500,
+   "hi": 4089999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 wrapped_matched E5 n1000",
+   "lo": 4090000,
+   "hi": 4092499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 wrapped_matched E5 n10000",
+   "lo": 4092500,
+   "hi": 4094999,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 wrapped_matched E10 n1000",
+   "lo": 4095000,
+   "hi": 4097499,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-2026-12-26 wrapped_matched E10 n10000",
+   "lo": 4097500,
+   "hi": 4099999,
+   "status": "consumed"
   }
  ]
 }
