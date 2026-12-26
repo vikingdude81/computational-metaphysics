@@ -1,0 +1,17 @@
+{
+ "verdict": "PASS",
+ "rows": 16000,
+ "expect_rows": 16000,
+ "stat_mismatch": 0,
+ "decision_flips": 0,
+ "atol": 1e-09,
+ "worst_ds2": 2.5465740627339528e-14,
+ "worst_ds5": 2.6190855040297834e-14,
+ "wall_s": 23.0,
+ "reference": "followup_v5_2026-12-11.json",
+ "tau_file_sha": "a66a06fd3ec1e543a4ef700d758da4bd3e3626f8011389db0df3ea150ef6e520",
+ "device": "cuda:0",
+ "warp": "1.20.1",
+ "numpy": "2.5.5",
+ "date": "2026-12-26"
+}

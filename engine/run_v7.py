@@ -199,7 +199,7 @@ def main():
             for n in (1000, 10000):
                 ledger.append((f"v7-front {env} E{E} n{n}", env, E, n,
                                dcur, FRONT_REPS))
-                dcur += reps
+                dcur += FRONT_REPS
     dose_span = [DOSE_NS, dcur - 1]
     dose_total = dcur - DOSE_NS
     assert dose_total == (8 * PRIMARY_REPS + 42 * CONF_REPS
