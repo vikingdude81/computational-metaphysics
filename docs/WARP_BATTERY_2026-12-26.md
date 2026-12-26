@@ -122,3 +122,30 @@ calibrated observer, NO-GO as raw confirmatory superiority claims.
    default for future planning batteries so thresholds/rules can be
    re-derived without new draws (the 8-pattern histogram alone cannot
    reconstruct alternative thresholds or max-T statistics).
+
+### Battery B results — composite-rule power (DONE, exploratory, EXPLORATORY-PLANNING)
+`warp_plan_rulepower.json` sha 5c571844: plane/torus/wrapped_matched/trunc_gauss/
+bounded_uniform x E{1..5} x {n1000,n10000}, reps=8000, wall 717 s. Rule rates
+computed from the committed joint 8-pattern histograms (all pairwise paired
+discordances between rules are exact from the same histogram; McNemar exact).
+
+Plane-null FPR per rule (band [3.5,6.5]%):
+- union3 (O1 or O2 or O5): 7.1-8.7% — OUT of band, ~1.6x alpha inflation.
+  Highest raw power but NO-GO as a confirmatory rule.
+- union15 (O1 or O5): 6.1-7.1% — marginal; out of band at E3/E4 n10000.
+- maj3 (2-of-3): 3.8-4.6% — in band, conservative, but power LOSES to O5
+  at low dose (negative discordance up to -22pp at E2|n10000).
+- and15: 2.7-3.5% — below band (too conservative).
+- **o5_or_o1and2 = O5 or (O1 and O2): 4.7-6.4% — in band at all 10 cells.**
+  Strictly nests O5: paired discordance vs O5 is (k,0) in EVERY torus/WM
+  cell — never a loss, +0.3 to +9.3pp gain; biggest wins mid-dose
+  (E3|n10000: .901 vs .811, +715/-0 discordance).
+trunc_gauss/BU controls behave as in v5 (BU: O2/O5 trap-fire 1.0, O1
+cleanly 0 until E4 — support arms stay honest).
+
+Planning verdict: if a composite goes into a future confirmatory prereg,
+the candidate is `O5 ∨ (O1 ∧ O2)` with its OWN plane-τ calibration pass
+(the histogram-based band check here is planning-scale, reps=8000,
+planning namespaces 4,352,256-4,656,255 consumed). The rule's alpha is
+in-band per cell but was NOT frozen from a registered calibration pool.
+union3 stays as a diagnostic upper envelope only.

@@ -1588,7 +1588,127 @@
    "name": "warp-plan-rulepower trunc_gauss E5.0 n10000",
    "lo": 4584256,
    "hi": 4592255,
-   "status": "reserved"
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower bounded_uniform E1.0 n1000",
+   "lo": 4592256,
+   "hi": 4600255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower bounded_uniform E1.0 n10000",
+   "lo": 4600256,
+   "hi": 4608255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower bounded_uniform E2.0 n1000",
+   "lo": 4608256,
+   "hi": 4616255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower bounded_uniform E2.0 n10000",
+   "lo": 4616256,
+   "hi": 4624255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower bounded_uniform E3.0 n1000",
+   "lo": 4624256,
+   "hi": 4632255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower bounded_uniform E3.0 n10000",
+   "lo": 4632256,
+   "hi": 4640255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower bounded_uniform E4.0 n1000",
+   "lo": 4640256,
+   "hi": 4648255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower bounded_uniform E4.0 n10000",
+   "lo": 4648256,
+   "hi": 4656255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower bounded_uniform E5.0 n1000",
+   "lo": 4656256,
+   "hi": 4664255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower bounded_uniform E5.0 n10000",
+   "lo": 4664256,
+   "hi": 4672255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower wrapped_matched E1.0 n1000",
+   "lo": 4672256,
+   "hi": 4680255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower wrapped_matched E1.0 n10000",
+   "lo": 4680256,
+   "hi": 4688255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower wrapped_matched E2.0 n1000",
+   "lo": 4688256,
+   "hi": 4696255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower wrapped_matched E2.0 n10000",
+   "lo": 4696256,
+   "hi": 4704255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower wrapped_matched E3.0 n1000",
+   "lo": 4704256,
+   "hi": 4712255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower wrapped_matched E3.0 n10000",
+   "lo": 4712256,
+   "hi": 4720255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower wrapped_matched E4.0 n1000",
+   "lo": 4720256,
+   "hi": 4728255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower wrapped_matched E4.0 n10000",
+   "lo": 4728256,
+   "hi": 4736255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower wrapped_matched E5.0 n1000",
+   "lo": 4736256,
+   "hi": 4744255,
+   "status": "consumed"
+  },
+  {
+   "name": "warp-plan-rulepower wrapped_matched E5.0 n10000",
+   "lo": 4744256,
+   "hi": 4752255,
+   "status": "consumed"
   }
  ]
 }
